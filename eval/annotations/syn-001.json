@@ -1,0 +1,14 @@
+{"image": "syn-001.jpg", "width": 1536, "height": 1024, "scene": "室外管廊，阴天，法兰、闸阀、球阀、活接、带帽排凝口", "source": "Image 2.6 合成", "annotator": "大模型标注，叠图逐点复核（非人工）",
+ "points":[
+  {"component": "flange", "x": 0.196, "y": 0.225, "insulated": false, "occluded": false, "small": false, "note": "黄色管左侧法兰对"},
+  {"component": "flange", "x": 0.819, "y": 0.225, "insulated": false, "occluded": false, "small": false, "note": "黄色管右侧法兰对"},
+  {"component": "valve", "x": 0.525, "y": 0.31, "insulated": false, "occluded": false, "small": false, "note": "闸阀盘根"},
+  {"component": "flange", "x": 0.442, "y": 0.515, "insulated": false, "occluded": false, "small": false, "note": "闸阀左端法兰"},
+  {"component": "flange", "x": 0.612, "y": 0.515, "insulated": false, "occluded": false, "small": false, "note": "闸阀右端法兰"},
+  {"component": "valve", "x": 0.273, "y": 0.357, "insulated": false, "occluded": false, "small": true, "note": "三通球阀阀杆"},
+  {"component": "open_ended", "x": 0.307, "y": 0.389, "insulated": false, "occluded": false, "small": true, "note": "球阀右侧敞口端"},
+  {"component": "open_ended", "x": 0.238, "y": 0.39, "insulated": false, "occluded": false, "small": true, "note": "球阀左侧端口，端面朝左看不到，按开口计"},
+  {"component": "connector", "x": 0.274, "y": 0.416, "insulated": false, "occluded": false, "small": true, "note": "球阀下端螺纹接口"},
+  {"component": "connector", "x": 0.34, "y": 0.7, "insulated": false, "occluded": false, "small": false, "note": "活接"},
+  {"component": "open_ended", "x": 0.659, "y": 0.868, "insulated": false, "occluded": false, "small": false, "note": "排凝短管丝帽"}
+ ]}

@@ -1,0 +1,38 @@
+# 内置“通用”模板包：装置模板与设备类别库（docs/design-templates.md 5）。三份报告模板（检测报告、
+# 维修工单、仪器与本底记录）由程序生成（server/internal/report/builtin.go），不放 .docx 文件。
+# 装置模板只给出常见的区域划分和设备类别，按通用工艺分区命名，净室编写，不是标准规定；
+# 不预填执行标准和核算行业，也没有任何数量。建档时按实际调整。
+key: generic
+name: 通用模板包
+name_en: Generic templates
+kind: template
+version: "2026.12.2"
+publisher: 蜂元科技
+summary: >-
+  设备类别库和一个装置模板示例（常减压）；内置检测报告、维修工单、仪器与本底记录三份 Word 模板。
+  炼化常见装置模板（催化裂化、加氢、重整等 11 种）在商业版的炼化装置模板包里。
+
+equipment_kinds:
+  - {key: centrifugal_pump, name: 离心泵, name_en: Centrifugal pump, components: [pump, flange, valve, connector, open_ended]}
+  - {key: reciprocating_pump, name: 往复泵（计量泵）, name_en: Reciprocating pump, components: [pump, flange, valve, connector, relief, open_ended]}
+  - {key: compressor, name: 压缩机, name_en: Compressor, components: [compressor, flange, valve, connector, relief, open_ended]}
+  - {key: column, name: 塔, name_en: Column, components: [flange, valve, relief, sampling, open_ended, connector]}
+  - {key: heat_exchanger, name: 换热器, name_en: Heat exchanger, components: [flange, valve, connector, open_ended]}
+  - {key: air_cooler, name: 空冷器, name_en: Air cooler, components: [flange, valve, connector, open_ended]}
+  - {key: vessel, name: 容器（罐、分液罐）, name_en: Vessel, components: [flange, valve, relief, sampling, open_ended, connector]}
+  - {key: reactor, name: 反应器, name_en: Reactor, components: [flange, valve, relief, sampling, connector]}
+  - {key: agitated_vessel, name: 搅拌釜, name_en: Agitated vessel, components: [agitator, flange, valve, relief, sampling, connector]}
+  - {key: furnace, name: 加热炉, name_en: Fired heater, components: [flange, valve, connector]}
+  - {key: storage_tank, name: 储罐, name_en: Storage tank, components: [flange, valve, relief, open_ended, connector, other]}
+  - {key: loading_arm, name: 装卸鹤管, name_en: Loading arm, components: [flange, valve, connector, open_ended]}
+  - {key: filter, name: 过滤器, name_en: Filter, components: [flange, valve, connector, open_ended]}
+  - {key: pipe_rack, name: 管廊管线, name_en: Pipe rack, components: [flange, valve, connector, open_ended, sampling]}
+
+unit_types:
+  - key: cdu
+    name: 常减压蒸馏
+    name_en: Crude distillation
+    unit_type: petrochemical
+    areas: [{code: "01", name: 塔区}, {code: "02", name: 机泵区}, {code: "03", name: 换热器区}, {code: "04", name: 加热炉区}, {code: "05", name: 管廊}]
+    equipment_kinds: [column, centrifugal_pump, heat_exchanger, air_cooler, vessel, furnace, pipe_rack]
+    source: 示例，按通用工艺分区命名，净室编写；不是标准规定，建档时按实际调整

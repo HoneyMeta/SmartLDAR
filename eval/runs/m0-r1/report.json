@@ -1,0 +1,5773 @@
+{
+ "images": [
+  {
+   "name": "syn-001",
+   "scene": "室外管廊，阴天，法兰、闸阀、球阀、活接、带帽排凝口",
+   "gt": 11,
+   "pred": 10,
+   "matched": 0,
+   "on_component": 0,
+   "type_ok": 0,
+   "by_type": {
+    "connector": [
+     0,
+     2
+    ],
+    "flange": [
+     0,
+     4
+    ],
+    "open_ended": [
+     0,
+     3
+    ],
+    "valve": [
+     0,
+     2
+    ]
+   },
+   "by_flag": {
+    "small": [
+     0,
+     4
+    ]
+   },
+   "latency_ms": 17119,
+   "tokens": 6317,
+   "predicted": [
+    {
+     "index": 0,
+     "x": 0.196,
+     "y": 0.383,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "上方黄色管线左侧法兰接合缝"
+    },
+    {
+     "index": 1,
+     "x": 0.521,
+     "y": 0.417,
+     "component": "valve",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "上方阀门阀杆填料函"
+    },
+    {
+     "index": 2,
+     "x": 0.802,
+     "y": 0.383,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "上方黄色管线右侧法兰接合缝"
+    },
+    {
+     "index": 3,
+     "x": 0.66,
+     "y": 0.556,
+     "component": "connector",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "中部阀门右侧管线小支管螺纹接头"
+    },
+    {
+     "index": 4,
+     "x": 0.269,
+     "y": 0.713,
+     "component": "valve",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧小型阀门阀杆填料函"
+    },
+    {
+     "index": 5,
+     "x": 0.272,
+     "y": 0.754,
+     "component": "connector",
+     "confidence": 0.97,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧小型阀门与下方管线连接处螺纹接口"
+    },
+    {
+     "index": 6,
+     "x": 0.512,
+     "y": 0.699,
+     "component": "flange",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "中部阀门左侧法兰接合缝"
+    },
+    {
+     "index": 7,
+     "x": 0.619,
+     "y": 0.699,
+     "component": "flange",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "中部阀门右侧法兰接合缝"
+    },
+    {
+     "index": 8,
+     "x": 0.333,
+     "y": 0.828,
+     "component": "flange",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "最下方管线活接头两片连接件接合处"
+    },
+    {
+     "index": 9,
+     "x": 0.679,
+     "y": 0.941,
+     "component": "connector",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "下方管线支管底部螺纹接头"
+    }
+   ]
+  },
+  {
+   "name": "syn-002",
+   "scene": "阀组（分配集合管）：五条支线各一台法兰闸阀，集合管端头盲板",
+   "gt": 16,
+   "pred": 16,
+   "matched": 3,
+   "on_component": 1,
+   "type_ok": 3,
+   "by_type": {
+    "flange": [
+     3,
+     11
+    ],
+    "valve": [
+     0,
+     5
+    ]
+   },
+   "by_flag": {
+    "occluded": [
+     1,
+     2
+    ]
+   },
+   "latency_ms": 37801,
+   "tokens": 7155,
+   "predicted": [
+    {
+     "index": 0,
+     "x": 0.119,
+     "y": 0.263,
+     "component": "valve",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "最左侧阀门阀杆填料函"
+    },
+    {
+     "index": 1,
+     "x": 0.284,
+     "y": 0.258,
+     "component": "valve",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "左起第二个阀门阀杆填料函"
+    },
+    {
+     "index": 2,
+     "x": 0.475,
+     "y": 0.269,
+     "component": "valve",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "中间阀门阀杆填料函"
+    },
+    {
+     "index": 3,
+     "x": 0.657,
+     "y": 0.284,
+     "component": "valve",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "左起第四个阀门阀杆填料函"
+    },
+    {
+     "index": 4,
+     "x": 0.843,
+     "y": 0.299,
+     "component": "valve",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "最右侧阀门阀杆填料函"
+    },
+    {
+     "index": 5,
+     "x": 0.966,
+     "y": 0.322,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "主管右端法兰接合缝"
+    },
+    {
+     "index": 6,
+     "x": 0.17,
+     "y": 0.508,
+     "component": "flange",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "最左侧阀门下游管道法兰"
+    },
+    {
+     "index": 7,
+     "x": 0.184,
+     "y": 0.469,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "最左侧阀门与斜支管连接法兰"
+    },
+    {
+     "index": 8,
+     "x": 0.342,
+     "y": 0.471,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "左起第二个阀门与斜支管连接法兰"
+    },
+    {
+     "index": 9,
+     "x": 0.52,
+     "y": 0.485,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "中间阀门与斜支管连接法兰"
+    },
+    {
+     "index": 10,
+     "x": 0.7,
+     "y": 0.504,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "左起第四个阀门与斜支管连接法兰"
+    },
+    {
+     "index": 11,
+     "x": 0.879,
+     "y": 0.528,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "最右侧阀门与斜支管连接法兰"
+    },
+    {
+     "index": 12,
+     "x": 0.35,
+     "y": 0.548,
+     "component": "flange",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "左起第二个阀门下游管道法兰"
+    },
+    {
+     "index": 13,
+     "x": 0.503,
+     "y": 0.568,
+     "component": "flange",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "中间阀门下游管道法兰"
+    },
+    {
+     "index": 14,
+     "x": 0.683,
+     "y": 0.597,
+     "component": "flange",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "左起第四个阀门下游管道法兰"
+    },
+    {
+     "index": 15,
+     "x": 0.866,
+     "y": 0.627,
+     "component": "flange",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "最右侧阀门下游管道法兰"
+    }
+   ]
+  },
+  {
+   "name": "syn-003",
+   "scene": "离心泵：机械密封、进出口法兰、出口止回阀与闸阀",
+   "gt": 14,
+   "pred": 17,
+   "matched": 12,
+   "on_component": 12,
+   "type_ok": 12,
+   "by_type": {
+    "connector": [
+     3,
+     3
+    ],
+    "flange": [
+     7,
+     7
+    ],
+    "pump": [
+     1,
+     1
+    ],
+    "valve": [
+     1,
+     3
+    ]
+   },
+   "by_flag": {
+    "occluded": [
+     0,
+     1
+    ],
+    "small": [
+     6,
+     7
+    ]
+   },
+   "latency_ms": 34243,
+   "tokens": 3137,
+   "predicted": [
+    {
+     "index": 0,
+     "x": 0.411,
+     "y": 0.22,
+     "component": "flange",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": false,
+     "note": "阀盖上部法兰接合缝"
+    },
+    {
+     "index": 1,
+     "x": 0.412,
+     "y": 0.181,
+     "component": "valve",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "顶部手轮阀门的阀杆填料函"
+    },
+    {
+     "index": 2,
+     "x": 0.493,
+     "y": 0.202,
+     "component": "connector",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "压力表底部螺纹接口"
+    },
+    {
+     "index": 3,
+     "x": 0.493,
+     "y": 0.241,
+     "component": "connector",
+     "confidence": 0.91,
+     "insulated": false,
+     "occluded": false,
+     "note": "仪表引压管上端连接接头"
+    },
+    {
+     "index": 4,
+     "x": 0.411,
+     "y": 0.263,
+     "component": "flange",
+     "confidence": 0.93,
+     "insulated": false,
+     "occluded": false,
+     "note": "阀盖与球形阀体连接法兰"
+    },
+    {
+     "index": 5,
+     "x": 0.462,
+     "y": 0.279,
+     "component": "connector",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": false,
+     "note": "仪表引压管与阀体侧面连接处"
+    },
+    {
+     "index": 6,
+     "x": 0.411,
+     "y": 0.391,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "阀门下端与立管连接法兰"
+    },
+    {
+     "index": 7,
+     "x": 0.607,
+     "y": 0.429,
+     "component": "flange",
+     "confidence": 0.58,
+     "insulated": false,
+     "occluded": true,
+     "note": "背景中部水平支管疑似法兰连接"
+    },
+    {
+     "index": 8,
+     "x": 0.641,
+     "y": 0.428,
+     "component": "flange",
+     "confidence": 0.57,
+     "insulated": false,
+     "occluded": true,
+     "note": "背景中部偏右小口径水平管道疑似法兰"
+    },
+    {
+     "index": 9,
+     "x": 0.838,
+     "y": 0.436,
+     "component": "flange",
+     "confidence": 0.87,
+     "insulated": false,
+     "occluded": true,
+     "note": "右后方立管弯头下端法兰，部分被立柱遮挡"
+    },
+    {
+     "index": 10,
+     "x": 0.245,
+     "y": 0.478,
+     "component": "flange",
+     "confidence": 0.58,
+     "insulated": false,
+     "occluded": true,
+     "note": "左后方低位弯管与水平管段疑似法兰连接"
+    },
+    {
+     "index": 11,
+     "x": 0.411,
+     "y": 0.48,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "泵出口与上方立管连接法兰"
+    },
+    {
+     "index": 12,
+     "x": 0.928,
+     "y": 0.517,
+     "component": "flange",
+     "confidence": 0.78,
+     "insulated": false,
+     "occluded": true,
+     "note": "电机后方水平管道左侧法兰，部分被电机遮挡"
+    },
+    {
+     "index": 13,
+     "x": 0.974,
+     "y": 0.553,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "照片右侧背景水平管道法兰接合缝"
+    },
+    {
+     "index": 14,
+     "x": 0.289,
+     "y": 0.696,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "泵入口与左侧水平管道连接法兰"
+    },
+    {
+     "index": 15,
+     "x": 0.395,
+     "y": 0.694,
+     "component": "other",
+     "confidence": 0.92,
+     "insulated": false,
+     "occluded": false,
+     "note": "泵壳与前端盖的静密封接合缝"
+    },
+    {
+     "index": 16,
+     "x": 0.478,
+     "y": 0.667,
+     "component": "pump",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": true,
+     "note": "离心泵轴封位于泵壳后侧轴伸处，部分被支架遮挡"
+    }
+   ]
+  },
+  {
+   "name": "syn-004",
+   "scene": "调节阀组：调节阀+前后切断阀+旁路阀+排凝阀",
+   "gt": 21,
+   "pred": 24,
+   "matched": 20,
+   "on_component": 20,
+   "type_ok": 20,
+   "by_type": {
+    "connector": [
+     4,
+     4
+    ],
+    "flange": [
+     8,
+     8
+    ],
+    "open_ended": [
+     2,
+     3
+    ],
+    "valve": [
+     6,
+     6
+    ]
+   },
+   "by_flag": {
+    "occluded": [
+     0,
+     1
+    ],
+    "small": [
+     6,
+     7
+    ]
+   },
+   "latency_ms": 49492,
+   "tokens": 4288,
+   "predicted": [
+    {
+     "index": 0,
+     "x": 0.498,
+     "y": 0.117,
+     "component": "valve",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "上部旁通手动阀阀杆填料函"
+    },
+    {
+     "index": 1,
+     "x": 0.499,
+     "y": 0.142,
+     "component": "flange",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": false,
+     "note": "旁通阀阀体与阀盖法兰密封面"
+    },
+    {
+     "index": 2,
+     "x": 0.433,
+     "y": 0.209,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "旁通阀左端法兰接合缝"
+    },
+    {
+     "index": 3,
+     "x": 0.569,
+     "y": 0.209,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "旁通阀右端法兰接合缝"
+    },
+    {
+     "index": 4,
+     "x": 0.155,
+     "y": 0.454,
+     "component": "valve",
+     "confidence": 0.97,
+     "insulated": false,
+     "occluded": true,
+     "note": "左侧手动阀阀杆填料函，部分被支架遮挡"
+    },
+    {
+     "index": 5,
+     "x": 0.849,
+     "y": 0.456,
+     "component": "valve",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": true,
+     "note": "右侧手动阀阀杆填料函，部分被支架遮挡"
+    },
+    {
+     "index": 6,
+     "x": 0.155,
+     "y": 0.515,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧手动阀阀体与阀盖法兰接合缝"
+    },
+    {
+     "index": 7,
+     "x": 0.5,
+     "y": 0.528,
+     "component": "valve",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "中央气动调节阀阀杆进入阀盖处的填料函"
+    },
+    {
+     "index": 8,
+     "x": 0.5,
+     "y": 0.557,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "中央调节阀阀体与阀盖螺栓连接密封面"
+    },
+    {
+     "index": 9,
+     "x": 0.847,
+     "y": 0.519,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧手动阀阀体与阀盖法兰接合缝"
+    },
+    {
+     "index": 10,
+     "x": 0.071,
+     "y": 0.659,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧手动阀左端管道法兰"
+    },
+    {
+     "index": 11,
+     "x": 0.214,
+     "y": 0.66,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧手动阀右端管道法兰"
+    },
+    {
+     "index": 12,
+     "x": 0.412,
+     "y": 0.66,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "中央调节阀左端管道法兰"
+    },
+    {
+     "index": 13,
+     "x": 0.59,
+     "y": 0.66,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "中央调节阀右端管道法兰"
+    },
+    {
+     "index": 14,
+     "x": 0.785,
+     "y": 0.66,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧手动阀左端管道法兰"
+    },
+    {
+     "index": 15,
+     "x": 0.933,
+     "y": 0.661,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧手动阀右端管道法兰"
+    },
+    {
+     "index": 16,
+     "x": 0.33,
+     "y": 0.797,
+     "component": "valve",
+     "confidence": 0.92,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧底部小排放阀阀杆密封处"
+    },
+    {
+     "index": 17,
+     "x": 0.334,
+     "y": 0.771,
+     "component": "connector",
+     "confidence": 0.91,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧底部排放支管与小阀之间的活接头"
+    },
+    {
+     "index": 18,
+     "x": 0.335,
+     "y": 0.811,
+     "component": "connector",
+     "confidence": 0.76,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧小排放阀下端疑似螺纹连接处"
+    },
+    {
+     "index": 19,
+     "x": 0.664,
+     "y": 0.772,
+     "component": "connector",
+     "confidence": 0.91,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧底部排放支管与小阀之间的活接头"
+    },
+    {
+     "index": 20,
+     "x": 0.664,
+     "y": 0.81,
+     "component": "connector",
+     "confidence": 0.76,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧小排放阀下端疑似螺纹连接处"
+    },
+    {
+     "index": 21,
+     "x": 0.666,
+     "y": 0.797,
+     "component": "valve",
+     "confidence": 0.93,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧底部小排放阀阀杆密封处"
+    },
+    {
+     "index": 22,
+     "x": 0.344,
+     "y": 0.854,
+     "component": "open_ended",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧排放管末端带防丢链的封帽"
+    },
+    {
+     "index": 23,
+     "x": 0.672,
+     "y": 0.853,
+     "component": "open_ended",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧排放管末端带防丢链的封帽"
+    }
+   ]
+  },
+  {
+   "name": "syn-005",
+   "scene": "储罐罐顶：呼吸阀、紧急泄放阀、法兰接管",
+   "gt": 11,
+   "pred": 16,
+   "matched": 11,
+   "on_component": 11,
+   "type_ok": 8,
+   "by_type": {
+    "flange": [
+     8,
+     8
+    ],
+    "open_ended": [
+     1,
+     1
+    ],
+    "relief": [
+     2,
+     2
+    ]
+   },
+   "by_flag": {},
+   "latency_ms": 40088,
+   "tokens": 3461,
+   "predicted": [
+    {
+     "index": 0,
+     "x": 0.651,
+     "y": 0.212,
+     "component": "relief",
+     "confidence": 0.83,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧带金属网罩的疑似呼吸泄压设备"
+    },
+    {
+     "index": 1,
+     "x": 0.371,
+     "y": 0.293,
+     "component": "valve",
+     "confidence": 0.81,
+     "insulated": false,
+     "occluded": false,
+     "note": "中央大型阀门顶部疑似阀杆填料函"
+    },
+    {
+     "index": 2,
+     "x": 0.372,
+     "y": 0.275,
+     "component": "flange",
+     "confidence": 0.78,
+     "insulated": false,
+     "occluded": false,
+     "note": "中央阀杆上部小型法兰接合处"
+    },
+    {
+     "index": 3,
+     "x": 0.372,
+     "y": 0.32,
+     "component": "flange",
+     "confidence": 0.88,
+     "insulated": false,
+     "occluded": false,
+     "note": "中央阀杆机构底部连接法兰"
+    },
+    {
+     "index": 4,
+     "x": 0.65,
+     "y": 0.287,
+     "component": "flange",
+     "confidence": 0.83,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧网罩式设备底座连接法兰"
+    },
+    {
+     "index": 5,
+     "x": 0.11,
+     "y": 0.38,
+     "component": "relief",
+     "confidence": 0.93,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧蘑菇帽式呼吸阀"
+    },
+    {
+     "index": 6,
+     "x": 0.649,
+     "y": 0.369,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧竖直管段上部法兰接合缝"
+    },
+    {
+     "index": 7,
+     "x": 0.373,
+     "y": 0.458,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "中央大型阀门穹顶阀盖法兰接合缝"
+    },
+    {
+     "index": 8,
+     "x": 0.647,
+     "y": 0.513,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧竖直管段下部法兰接合缝"
+    },
+    {
+     "index": 9,
+     "x": 0.11,
+     "y": 0.539,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧呼吸阀底部法兰接合缝"
+    },
+    {
+     "index": 10,
+     "x": 0.373,
+     "y": 0.59,
+     "component": "flange",
+     "confidence": 0.76,
+     "insulated": false,
+     "occluded": false,
+     "note": "中央阀体中下部疑似环形连接法兰"
+    },
+    {
+     "index": 11,
+     "x": 0.873,
+     "y": 0.588,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "最右侧大型盲盖与接管法兰接合缝"
+    },
+    {
+     "index": 12,
+     "x": 0.283,
+     "y": 0.628,
+     "component": "flange",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "中央大型阀门左端管道连接法兰"
+    },
+    {
+     "index": 13,
+     "x": 0.47,
+     "y": 0.62,
+     "component": "flange",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "中央大型阀门右端管道连接法兰"
+    },
+    {
+     "index": 14,
+     "x": 0.606,
+     "y": 0.614,
+     "component": "flange",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧三通左端管道连接法兰"
+    },
+    {
+     "index": 15,
+     "x": 0.708,
+     "y": 0.615,
+     "component": "flange",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧三通右端管道连接法兰"
+    }
+   ]
+  },
+  {
+   "name": "syn-006",
+   "scene": "往复式压缩机撬：活塞杆填料、缸体进出口法兰、缓冲罐、出口闸阀",
+   "gt": 21,
+   "pred": 37,
+   "matched": 19,
+   "on_component": 19,
+   "type_ok": 19,
+   "by_type": {
+    "compressor": [
+     2,
+     2
+    ],
+    "flange": [
+     14,
+     15
+    ],
+    "open_ended": [
+     2,
+     2
+    ],
+    "valve": [
+     1,
+     2
+    ]
+   },
+   "by_flag": {
+    "occluded": [
+     2,
+     3
+    ],
+    "small": [
+     8,
+     10
+    ]
+   },
+   "latency_ms": 51962,
+   "tokens": 4425,
+   "predicted": [
+    {
+     "index": 0,
+     "x": 0.238,
+     "y": 0.071,
+     "component": "open_ended",
+     "confidence": 0.61,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧立罐顶盖中央疑似丝堵"
+    },
+    {
+     "index": 1,
+     "x": 0.24,
+     "y": 0.103,
+     "component": "flange",
+     "confidence": 0.92,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧立罐顶盖法兰接合处"
+    },
+    {
+     "index": 2,
+     "x": 0.5,
+     "y": 0.113,
+     "component": "valve",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "顶部手轮阀的阀杆填料函"
+    },
+    {
+     "index": 3,
+     "x": 0.771,
+     "y": 0.072,
+     "component": "open_ended",
+     "confidence": 0.61,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧立罐顶盖中央疑似丝堵"
+    },
+    {
+     "index": 4,
+     "x": 0.772,
+     "y": 0.106,
+     "component": "flange",
+     "confidence": 0.92,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧立罐顶盖法兰接合处"
+    },
+    {
+     "index": 5,
+     "x": 0.5,
+     "y": 0.136,
+     "component": "other",
+     "confidence": 0.88,
+     "insulated": false,
+     "occluded": false,
+     "note": "顶部手轮阀的阀体与阀盖接合缝"
+    },
+    {
+     "index": 6,
+     "x": 0.301,
+     "y": 0.211,
+     "component": "flange",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧立罐横管接管法兰"
+    },
+    {
+     "index": 7,
+     "x": 0.462,
+     "y": 0.212,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "顶部手轮阀左端法兰接合缝"
+    },
+    {
+     "index": 8,
+     "x": 0.54,
+     "y": 0.211,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "顶部手轮阀右端法兰接合缝"
+    },
+    {
+     "index": 9,
+     "x": 0.706,
+     "y": 0.212,
+     "component": "flange",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧立罐横管接管法兰"
+    },
+    {
+     "index": 10,
+     "x": 0.848,
+     "y": 0.29,
+     "component": "flange",
+     "confidence": 0.51,
+     "insulated": false,
+     "occluded": true,
+     "note": "右侧立罐与立柱之间上层背景管道疑似法兰"
+    },
+    {
+     "index": 11,
+     "x": 0.021,
+     "y": 0.477,
+     "component": "flange",
+     "confidence": 0.63,
+     "insulated": false,
+     "occluded": true,
+     "note": "画面左缘同一横管的另一处疑似法兰"
+    },
+    {
+     "index": 12,
+     "x": 0.058,
+     "y": 0.477,
+     "component": "flange",
+     "confidence": 0.78,
+     "insulated": false,
+     "occluded": false,
+     "note": "画面左侧大弯管下部横向接管法兰"
+    },
+    {
+     "index": 13,
+     "x": 0.24,
+     "y": 0.429,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧立罐下接管法兰接合缝"
+    },
+    {
+     "index": 14,
+     "x": 0.39,
+     "y": 0.484,
+     "component": "flange",
+     "confidence": 0.79,
+     "insulated": false,
+     "occluded": false,
+     "note": "机组后方左侧弯管下端法兰"
+    },
+    {
+     "index": 15,
+     "x": 0.416,
+     "y": 0.455,
+     "component": "flange",
+     "confidence": 0.77,
+     "insulated": false,
+     "occluded": true,
+     "note": "机组后方左侧弯管接水平管处法兰"
+    },
+    {
+     "index": 16,
+     "x": 0.496,
+     "y": 0.438,
+     "component": "connector",
+     "confidence": 0.53,
+     "insulated": false,
+     "occluded": false,
+     "note": "中央壳体后上方小立管顶部疑似螺纹接头"
+    },
+    {
+     "index": 17,
+     "x": 0.659,
+     "y": 0.454,
+     "component": "flange",
+     "confidence": 0.81,
+     "insulated": false,
+     "occluded": false,
+     "note": "机组后方水平总管右侧法兰"
+    },
+    {
+     "index": 18,
+     "x": 0.77,
+     "y": 0.43,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧立罐下接管法兰接合缝"
+    },
+    {
+     "index": 19,
+     "x": 0.826,
+     "y": 0.486,
+     "component": "flange",
+     "confidence": 0.73,
+     "insulated": false,
+     "occluded": true,
+     "note": "右侧立罐后方弯管下端法兰"
+    },
+    {
+     "index": 20,
+     "x": 0.851,
+     "y": 0.452,
+     "component": "flange",
+     "confidence": 0.63,
+     "insulated": false,
+     "occluded": true,
+     "note": "右侧立柱左缘后方管段疑似法兰"
+    },
+    {
+     "index": 21,
+     "x": 0.323,
+     "y": 0.579,
+     "component": "flange",
+     "confidence": 0.54,
+     "insulated": false,
+     "occluded": true,
+     "note": "左侧往复杆后上方管段疑似法兰"
+    },
+    {
+     "index": 22,
+     "x": 0.64,
+     "y": 0.52,
+     "component": "flange",
+     "confidence": 0.67,
+     "insulated": false,
+     "occluded": true,
+     "note": "中央壳体右后方弯管左端疑似法兰"
+    },
+    {
+     "index": 23,
+     "x": 0.692,
+     "y": 0.58,
+     "component": "flange",
+     "confidence": 0.54,
+     "insulated": false,
+     "occluded": true,
+     "note": "右侧往复杆后上方管段疑似法兰"
+    },
+    {
+     "index": 24,
+     "x": 0.133,
+     "y": 0.614,
+     "component": "other",
+     "confidence": 0.92,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧气缸外端盖密封缝"
+    },
+    {
+     "index": 25,
+     "x": 0.231,
+     "y": 0.617,
+     "component": "other",
+     "confidence": 0.86,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧气缸内端盖与缸体接合缝"
+    },
+    {
+     "index": 26,
+     "x": 0.264,
+     "y": 0.605,
+     "component": "compressor",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧往复杆进入气缸处的填料轴封"
+    },
+    {
+     "index": 27,
+     "x": 0.323,
+     "y": 0.652,
+     "component": "connector",
+     "confidence": 0.66,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧往复杆下方小管疑似活接"
+    },
+    {
+     "index": 28,
+     "x": 0.339,
+     "y": 0.606,
+     "component": "other",
+     "confidence": 0.64,
+     "insulated": false,
+     "occluded": true,
+     "note": "左侧往复杆进入中央壳体处疑似杆封"
+    },
+    {
+     "index": 29,
+     "x": 0.357,
+     "y": 0.634,
+     "component": "other",
+     "confidence": 0.68,
+     "insulated": false,
+     "occluded": true,
+     "note": "中央壳体左侧端盖接合缝"
+    },
+    {
+     "index": 30,
+     "x": 0.548,
+     "y": 0.655,
+     "component": "other",
+     "confidence": 0.82,
+     "insulated": false,
+     "occluded": false,
+     "note": "中央壳体正面圆形检修盖密封边缘"
+    },
+    {
+     "index": 31,
+     "x": 0.657,
+     "y": 0.636,
+     "component": "other",
+     "confidence": 0.68,
+     "insulated": false,
+     "occluded": true,
+     "note": "中央壳体右侧端盖接合缝"
+    },
+    {
+     "index": 32,
+     "x": 0.672,
+     "y": 0.604,
+     "component": "other",
+     "confidence": 0.64,
+     "insulated": false,
+     "occluded": true,
+     "note": "右侧往复杆进入中央壳体处疑似杆封"
+    },
+    {
+     "index": 33,
+     "x": 0.69,
+     "y": 0.652,
+     "component": "connector",
+     "confidence": 0.66,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧往复杆下方小管疑似活接"
+    },
+    {
+     "index": 34,
+     "x": 0.748,
+     "y": 0.605,
+     "component": "compressor",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧往复杆进入气缸处的填料轴封"
+    },
+    {
+     "index": 35,
+     "x": 0.779,
+     "y": 0.619,
+     "component": "other",
+     "confidence": 0.86,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧气缸内端盖与缸体接合缝"
+    },
+    {
+     "index": 36,
+     "x": 0.878,
+     "y": 0.619,
+     "component": "other",
+     "confidence": 0.92,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧气缸外端盖密封缝"
+    }
+   ]
+  },
+  {
+   "name": "syn-007",
+   "scene": "取样点：根部阀、取样冷却器、卡套接头、取样阀与回流球阀",
+   "gt": 14,
+   "pred": 22,
+   "matched": 14,
+   "on_component": 14,
+   "type_ok": 14,
+   "by_type": {
+    "connector": [
+     7,
+     7
+    ],
+    "flange": [
+     4,
+     4
+    ],
+    "sampling": [
+     1,
+     1
+    ],
+    "valve": [
+     2,
+     2
+    ]
+   },
+   "by_flag": {
+    "small": [
+     9,
+     9
+    ]
+   },
+   "latency_ms": 46280,
+   "tokens": 4112,
+   "predicted": [
+    {
+     "index": 0,
+     "x": 0.703,
+     "y": 0.14,
+     "component": "connector",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "顶部球阀左端卡套连接接头"
+    },
+    {
+     "index": 1,
+     "x": 0.773,
+     "y": 0.116,
+     "component": "valve",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "顶部蓝色手柄球阀阀杆轴封"
+    },
+    {
+     "index": 2,
+     "x": 0.856,
+     "y": 0.148,
+     "component": "connector",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "顶部球阀右端卡套连接接头"
+    },
+    {
+     "index": 3,
+     "x": 0.234,
+     "y": 0.206,
+     "component": "valve",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧手轮针阀阀杆填料函"
+    },
+    {
+     "index": 4,
+     "x": 0.53,
+     "y": 0.187,
+     "component": "connector",
+     "confidence": 0.8,
+     "insulated": false,
+     "occluded": false,
+     "note": "中央筒体顶部弯管连接接口"
+    },
+    {
+     "index": 5,
+     "x": 0.532,
+     "y": 0.234,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "中央筒体上端法兰接合缝"
+    },
+    {
+     "index": 6,
+     "x": 0.096,
+     "y": 0.307,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧主管取样支管法兰密封面"
+    },
+    {
+     "index": 7,
+     "x": 0.165,
+     "y": 0.287,
+     "component": "connector",
+     "confidence": 0.93,
+     "insulated": false,
+     "occluded": false,
+     "note": "主管支管法兰中心螺纹连接处"
+    },
+    {
+     "index": 8,
+     "x": 0.293,
+     "y": 0.287,
+     "component": "connector",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "针阀右端管路卡套接头"
+    },
+    {
+     "index": 9,
+     "x": 0.978,
+     "y": 0.405,
+     "component": "valve",
+     "confidence": 0.43,
+     "insulated": false,
+     "occluded": true,
+     "note": "右侧远景蓝色疑似阀门，阀杆密封位置难以辨认"
+    },
+    {
+     "index": 10,
+     "x": 0.988,
+     "y": 0.349,
+     "component": "flange",
+     "confidence": 0.48,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧远景水平管道疑似法兰连接"
+    },
+    {
+     "index": 11,
+     "x": 0.531,
+     "y": 0.428,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "中央筒体下端法兰接合缝"
+    },
+    {
+     "index": 12,
+     "x": 0.37,
+     "y": 0.49,
+     "component": "flange",
+     "confidence": 0.65,
+     "insulated": false,
+     "occluded": true,
+     "note": "背景下层水平管道疑似法兰连接，成像模糊"
+    },
+    {
+     "index": 13,
+     "x": 0.534,
+     "y": 0.503,
+     "component": "connector",
+     "confidence": 0.97,
+     "insulated": false,
+     "occluded": false,
+     "note": "筒体底部出口六角连接接头"
+    },
+    {
+     "index": 14,
+     "x": 0.534,
+     "y": 0.538,
+     "component": "connector",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "下部取样阀顶部入口连接接头"
+    },
+    {
+     "index": 15,
+     "x": 0.536,
+     "y": 0.582,
+     "component": "sampling",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "下部取样阀操作轴与阀体密封处"
+    },
+    {
+     "index": 16,
+     "x": 0.598,
+     "y": 0.601,
+     "component": "connector",
+     "confidence": 0.92,
+     "insulated": false,
+     "occluded": true,
+     "note": "取样阀右侧螺纹转接件，局部被操作轴遮挡"
+    },
+    {
+     "index": 17,
+     "x": 0.643,
+     "y": 0.605,
+     "component": "connector",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧回流管下端卡套连接接头"
+    },
+    {
+     "index": 18,
+     "x": 0.534,
+     "y": 0.646,
+     "component": "connector",
+     "confidence": 0.91,
+     "insulated": false,
+     "occluded": true,
+     "note": "取样阀底部螺纹转接件，局部被操作轴遮挡"
+    },
+    {
+     "index": 19,
+     "x": 0.535,
+     "y": 0.674,
+     "component": "connector",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "取样排放短管上端卡套连接接头"
+    },
+    {
+     "index": 20,
+     "x": 0.113,
+     "y": 0.764,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧竖直主管下部大直径法兰接合缝"
+    },
+    {
+     "index": 21,
+     "x": 0.536,
+     "y": 0.754,
+     "component": "open_ended",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "接液盘上方取样排放管敞开管口"
+    }
+   ]
+  },
+  {
+   "name": "syn-008",
+   "scene": "保温管线：露出的阀门与法兰",
+   "gt": 5,
+   "pred": 7,
+   "matched": 1,
+   "on_component": 1,
+   "type_ok": 1,
+   "by_type": {
+    "flange": [
+     0,
+     3
+    ],
+    "valve": [
+     1,
+     2
+    ]
+   },
+   "by_flag": {
+    "insulated": [
+     1,
+     5
+    ],
+    "occluded": [
+     1,
+     1
+    ]
+   },
+   "latency_ms": 23736,
+   "tokens": 6660,
+   "predicted": [
+    {
+     "index": 0,
+     "x": 0.43,
+     "y": 0.19,
+     "component": "valve",
+     "confidence": 0.72,
+     "insulated": true,
+     "occluded": true,
+     "note": "上方手轮阀门，填料函被保温层遮挡"
+    },
+    {
+     "index": 1,
+     "x": 0.551,
+     "y": 0.35,
+     "component": "valve",
+     "confidence": 0.97,
+     "insulated": false,
+     "occluded": false,
+     "note": "下方阀门阀杆进入阀盖处"
+    },
+    {
+     "index": 2,
+     "x": 0.43,
+     "y": 0.545,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "阀门左端与管道的法兰接合缝"
+    },
+    {
+     "index": 3,
+     "x": 0.667,
+     "y": 0.545,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "阀门右端与管道的法兰接合缝"
+    },
+    {
+     "index": 4,
+     "x": 0.727,
+     "y": 0.545,
+     "component": "flange",
+     "confidence": 0.9,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧管段法兰接合缝"
+    },
+    {
+     "index": 5,
+     "x": 0.792,
+     "y": 0.545,
+     "component": "flange",
+     "confidence": 0.9,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧管段法兰接合缝"
+    },
+    {
+     "index": 6,
+     "x": 0.859,
+     "y": 0.545,
+     "component": "flange",
+     "confidence": 0.78,
+     "insulated": false,
+     "occluded": true,
+     "note": "画面右侧部分遮挡的管道法兰接合缝"
+    }
+   ]
+  },
+  {
+   "name": "syn-009",
+   "scene": "密集法兰群：换热器旁多组法兰短节",
+   "gt": 17,
+   "pred": 24,
+   "matched": 11,
+   "on_component": 6,
+   "type_ok": 11,
+   "by_type": {
+    "flange": [
+     10,
+     15
+    ],
+    "valve": [
+     1,
+     2
+    ]
+   },
+   "by_flag": {
+    "occluded": [
+     1,
+     1
+    ],
+    "small": [
+     1,
+     1
+    ]
+   },
+   "latency_ms": 37254,
+   "tokens": 7799,
+   "predicted": [
+    {
+     "index": 0,
+     "x": 0.298,
+     "y": 0.224,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "弯头与立管连接法兰接缝"
+    },
+    {
+     "index": 1,
+     "x": 0.48,
+     "y": 0.229,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "弯头出口法兰接缝"
+    },
+    {
+     "index": 2,
+     "x": 0.3,
+     "y": 0.293,
+     "component": "flange",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": false,
+     "note": "中央立管上部法兰接缝"
+    },
+    {
+     "index": 3,
+     "x": 0.95,
+     "y": 0.326,
+     "component": "flange",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "上部横管左侧法兰接缝"
+    },
+    {
+     "index": 4,
+     "x": 0.176,
+     "y": 0.438,
+     "component": "valve",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": false,
+     "note": "蓝色手轮阀杆填料函"
+    },
+    {
+     "index": 5,
+     "x": 0.299,
+     "y": 0.452,
+     "component": "flange",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": false,
+     "note": "中央立管中部法兰接缝"
+    },
+    {
+     "index": 6,
+     "x": 0.487,
+     "y": 0.478,
+     "component": "flange",
+     "confidence": 0.9,
+     "insulated": false,
+     "occluded": false,
+     "note": "中部手轮阀左端法兰接缝"
+    },
+    {
+     "index": 7,
+     "x": 0.517,
+     "y": 0.436,
+     "component": "valve",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "中部蓝色手轮阀杆填料函"
+    },
+    {
+     "index": 8,
+     "x": 0.552,
+     "y": 0.478,
+     "component": "flange",
+     "confidence": 0.9,
+     "insulated": false,
+     "occluded": false,
+     "note": "中部手轮阀右端法兰接缝"
+    },
+    {
+     "index": 9,
+     "x": 0.137,
+     "y": 0.559,
+     "component": "flange",
+     "confidence": 0.92,
+     "insulated": false,
+     "occluded": false,
+     "note": "小阀左端法兰接缝"
+    },
+    {
+     "index": 10,
+     "x": 0.179,
+     "y": 0.545,
+     "component": "valve",
+     "confidence": 0.92,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧小阀杆填料函"
+    },
+    {
+     "index": 11,
+     "x": 0.214,
+     "y": 0.559,
+     "component": "flange",
+     "confidence": 0.92,
+     "insulated": false,
+     "occluded": false,
+     "note": "小阀右端法兰接缝"
+    },
+    {
+     "index": 12,
+     "x": 0.237,
+     "y": 0.501,
+     "component": "flange",
+     "confidence": 0.91,
+     "insulated": false,
+     "occluded": false,
+     "note": "手轮阀左端法兰接缝"
+    },
+    {
+     "index": 13,
+     "x": 0.303,
+     "y": 0.501,
+     "component": "flange",
+     "confidence": 0.91,
+     "insulated": false,
+     "occluded": false,
+     "note": "手轮阀右端法兰接缝"
+    },
+    {
+     "index": 14,
+     "x": 0.082,
+     "y": 0.651,
+     "component": "flange",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧立管下部法兰接缝"
+    },
+    {
+     "index": 15,
+     "x": 0.297,
+     "y": 0.632,
+     "component": "flange",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": false,
+     "note": "中央立管下部法兰接缝"
+    },
+    {
+     "index": 16,
+     "x": 0.485,
+     "y": 0.635,
+     "component": "flange",
+     "confidence": 0.93,
+     "insulated": false,
+     "occluded": false,
+     "note": "中央立管底部支路法兰接缝"
+    },
+    {
+     "index": 17,
+     "x": 0.428,
+     "y": 0.742,
+     "component": "flange",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": false,
+     "note": "下部横管左侧法兰接缝"
+    },
+    {
+     "index": 18,
+     "x": 0.57,
+     "y": 0.747,
+     "component": "flange",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": false,
+     "note": "下部横管法兰接缝"
+    },
+    {
+     "index": 19,
+     "x": 0.62,
+     "y": 0.742,
+     "component": "flange",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": false,
+     "note": "下部横管第二处法兰接缝"
+    },
+    {
+     "index": 20,
+     "x": 0.715,
+     "y": 0.748,
+     "component": "flange",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": false,
+     "note": "下部横管右侧法兰接缝"
+    },
+    {
+     "index": 21,
+     "x": 0.801,
+     "y": 0.746,
+     "component": "flange",
+     "confidence": 0.9,
+     "insulated": false,
+     "occluded": true,
+     "note": "下部管线靠设备侧法兰，局部被支撑遮挡"
+    },
+    {
+     "index": 22,
+     "x": 0.082,
+     "y": 0.975,
+     "component": "flange",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧立管底部法兰接缝"
+    },
+    {
+     "index": 23,
+     "x": 0.306,
+     "y": 0.977,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "中央立管底部法兰接缝"
+    }
+   ]
+  },
+  {
+   "name": "syn-010",
+   "scene": "逆光/低角度夕阳下的管廊阀门",
+   "gt": 8,
+   "pred": 11,
+   "matched": 7,
+   "on_component": 7,
+   "type_ok": 6,
+   "by_type": {
+    "flange": [
+     5,
+     5
+    ],
+    "open_ended": [
+     1,
+     1
+    ],
+    "valve": [
+     1,
+     2
+    ]
+   },
+   "by_flag": {},
+   "latency_ms": 25197,
+   "tokens": 3174,
+   "predicted": [
+    {
+     "index": 0,
+     "x": 0.717,
+     "y": 0.135,
+     "component": "relief",
+     "confidence": 0.88,
+     "insulated": false,
+     "occluded": false,
+     "note": "上部管道右侧带防雨罩的疑似呼吸阀或泄压装置"
+    },
+    {
+     "index": 1,
+     "x": 0.327,
+     "y": 0.239,
+     "component": "flange",
+     "confidence": 0.97,
+     "insulated": false,
+     "occluded": false,
+     "note": "上部阀门阀盖与阀体之间的法兰密封接合缝"
+    },
+    {
+     "index": 2,
+     "x": 0.328,
+     "y": 0.21,
+     "component": "valve",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "上部手轮阀门的阀杆填料函，位于阀杆进入阀盖处"
+    },
+    {
+     "index": 3,
+     "x": 0.718,
+     "y": 0.239,
+     "component": "flange",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "泄压装置下方竖直支管的法兰接合缝"
+    },
+    {
+     "index": 4,
+     "x": 0.234,
+     "y": 0.405,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "上部阀门左端管道连接法兰的接合缝"
+    },
+    {
+     "index": 5,
+     "x": 0.403,
+     "y": 0.405,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "上部阀门右端管道连接法兰的接合缝"
+    },
+    {
+     "index": 6,
+     "x": 0.475,
+     "y": 0.642,
+     "component": "valve",
+     "confidence": 0.92,
+     "insulated": false,
+     "occluded": true,
+     "note": "下部手柄式阀门的阀杆填料密封处，部分被阀杆套筒及压盖遮挡"
+    },
+    {
+     "index": 7,
+     "x": 0.475,
+     "y": 0.644,
+     "component": "flange",
+     "confidence": 0.93,
+     "insulated": false,
+     "occluded": false,
+     "note": "下部阀门上方阀盖连接法兰的接合缝"
+    },
+    {
+     "index": 8,
+     "x": 0.378,
+     "y": 0.786,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "下部阀门左端管道连接法兰的接合缝"
+    },
+    {
+     "index": 9,
+     "x": 0.475,
+     "y": 0.786,
+     "component": "other",
+     "confidence": 0.91,
+     "insulated": false,
+     "occluded": false,
+     "note": "下部阀门分体式阀体中央的垫片密封接合缝"
+    },
+    {
+     "index": 10,
+     "x": 0.567,
+     "y": 0.788,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "下部阀门右端管道连接法兰的接合缝"
+    }
+   ]
+  },
+  {
+   "name": "syn-011",
+   "scene": "夜间投光灯下的阀门站",
+   "gt": 14,
+   "pred": 16,
+   "matched": 9,
+   "on_component": 7,
+   "type_ok": 9,
+   "by_type": {
+    "flange": [
+     7,
+     9
+    ],
+    "open_ended": [
+     1,
+     1
+    ],
+    "valve": [
+     1,
+     4
+    ]
+   },
+   "by_flag": {
+    "small": [
+     1,
+     1
+    ]
+   },
+   "latency_ms": 34160,
+   "tokens": 7187,
+   "predicted": [
+    {
+     "index": 0,
+     "x": 0.172,
+     "y": 0.345,
+     "component": "valve",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧阀门阀杆填料函"
+    },
+    {
+     "index": 1,
+     "x": 0.493,
+     "y": 0.345,
+     "component": "valve",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "中间阀门阀杆填料函"
+    },
+    {
+     "index": 2,
+     "x": 0.821,
+     "y": 0.345,
+     "component": "valve",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧阀门阀杆填料函"
+    },
+    {
+     "index": 3,
+     "x": 0.172,
+     "y": 0.502,
+     "component": "flange",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧阀门与上方管线连接法兰"
+    },
+    {
+     "index": 4,
+     "x": 0.376,
+     "y": 0.465,
+     "component": "flange",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "上方管线法兰接缝"
+    },
+    {
+     "index": 5,
+     "x": 0.494,
+     "y": 0.502,
+     "component": "flange",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "中间阀门与上方管线连接法兰"
+    },
+    {
+     "index": 6,
+     "x": 0.656,
+     "y": 0.465,
+     "component": "flange",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "上方管线法兰接缝"
+    },
+    {
+     "index": 7,
+     "x": 0.821,
+     "y": 0.502,
+     "component": "flange",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧阀门与上方管线连接法兰"
+    },
+    {
+     "index": 8,
+     "x": 0.104,
+     "y": 0.606,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "下方管线左侧法兰接缝"
+    },
+    {
+     "index": 9,
+     "x": 0.249,
+     "y": 0.606,
+     "component": "flange",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": false,
+     "note": "下方管线法兰接缝"
+    },
+    {
+     "index": 10,
+     "x": 0.426,
+     "y": 0.606,
+     "component": "flange",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": false,
+     "note": "下方管线法兰接缝"
+    },
+    {
+     "index": 11,
+     "x": 0.566,
+     "y": 0.606,
+     "component": "flange",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": false,
+     "note": "下方管线法兰接缝"
+    },
+    {
+     "index": 12,
+     "x": 0.737,
+     "y": 0.606,
+     "component": "flange",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": false,
+     "note": "下方管线法兰接缝"
+    },
+    {
+     "index": 13,
+     "x": 0.877,
+     "y": 0.606,
+     "component": "flange",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": false,
+     "note": "下方管线法兰接缝"
+    },
+    {
+     "index": 14,
+     "x": 0.662,
+     "y": 0.744,
+     "component": "valve",
+     "confidence": 0.68,
+     "insulated": false,
+     "occluded": true,
+     "note": "下方管线小型支管阀门，阀杆区域部分被遮挡"
+    },
+    {
+     "index": 15,
+     "x": 0.675,
+     "y": 0.825,
+     "component": "open_ended",
+     "confidence": 0.72,
+     "insulated": false,
+     "occluded": false,
+     "note": "支管末端带链条的封帽或堵头"
+    }
+   ]
+  },
+  {
+   "name": "syn-012",
+   "scene": "雨天湿滑表面：泵区",
+   "gt": 8,
+   "pred": 9,
+   "matched": 5,
+   "on_component": 3,
+   "type_ok": 5,
+   "by_type": {
+    "flange": [
+     3,
+     6
+    ],
+    "pump": [
+     1,
+     1
+    ],
+    "valve": [
+     1,
+     1
+    ]
+   },
+   "by_flag": {},
+   "latency_ms": 24411,
+   "tokens": 6486,
+   "predicted": [
+    {
+     "index": 0,
+     "x": 0.808,
+     "y": 0.078,
+     "component": "flange",
+     "confidence": 0.97,
+     "insulated": false,
+     "occluded": false,
+     "note": "上方水平管道法兰接缝"
+    },
+    {
+     "index": 1,
+     "x": 0.182,
+     "y": 0.286,
+     "component": "valve",
+     "confidence": 0.97,
+     "insulated": false,
+     "occluded": false,
+     "note": "手轮下方阀杆填料函"
+    },
+    {
+     "index": 2,
+     "x": 0.472,
+     "y": 0.246,
+     "component": "flange",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "泵出口立管与弯头连接法兰接缝"
+    },
+    {
+     "index": 3,
+     "x": 0.185,
+     "y": 0.412,
+     "component": "flange",
+     "confidence": 0.9,
+     "insulated": false,
+     "occluded": false,
+     "note": "阀门阀盖与阀体的螺栓连接接缝"
+    },
+    {
+     "index": 4,
+     "x": 0.139,
+     "y": 0.53,
+     "component": "flange",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "阀门左端与管道连接法兰接缝"
+    },
+    {
+     "index": 5,
+     "x": 0.264,
+     "y": 0.524,
+     "component": "flange",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "阀门右端与管道连接法兰接缝"
+    },
+    {
+     "index": 6,
+     "x": 0.385,
+     "y": 0.536,
+     "component": "flange",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": false,
+     "note": "管道与泵入口连接法兰接缝"
+    },
+    {
+     "index": 7,
+     "x": 0.465,
+     "y": 0.535,
+     "component": "flange",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": false,
+     "note": "泵入口连接法兰接缝"
+    },
+    {
+     "index": 8,
+     "x": 0.611,
+     "y": 0.532,
+     "component": "pump",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "泵轴封，泵体与电机之间"
+    }
+   ]
+  },
+  {
+   "name": "syn-013",
+   "scene": "地面排凝阀：带丝堵和盲帽",
+   "gt": 13,
+   "pred": 14,
+   "matched": 11,
+   "on_component": 9,
+   "type_ok": 11,
+   "by_type": {
+    "flange": [
+     6,
+     7
+    ],
+    "open_ended": [
+     3,
+     3
+    ],
+    "valve": [
+     2,
+     3
+    ]
+   },
+   "by_flag": {
+    "occluded": [
+     2,
+     2
+    ]
+   },
+   "latency_ms": 42838,
+   "tokens": 3945,
+   "predicted": [
+    {
+     "index": 0,
+     "x": 0.204,
+     "y": 0.137,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "水平主管中部可见法兰接合缝"
+    },
+    {
+     "index": 1,
+     "x": 0.232,
+     "y": 0.376,
+     "component": "flange",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧支管与阀门上端法兰"
+    },
+    {
+     "index": 2,
+     "x": 0.511,
+     "y": 0.376,
+     "component": "flange",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "中间支管与阀门上端法兰"
+    },
+    {
+     "index": 3,
+     "x": 0.789,
+     "y": 0.376,
+     "component": "flange",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧支管与阀门上端法兰"
+    },
+    {
+     "index": 4,
+     "x": 0.153,
+     "y": 0.484,
+     "component": "valve",
+     "confidence": 0.97,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧阀门阀杆填料函"
+    },
+    {
+     "index": 5,
+     "x": 0.488,
+     "y": 0.485,
+     "component": "valve",
+     "confidence": 0.97,
+     "insulated": false,
+     "occluded": false,
+     "note": "中间阀门阀杆填料函"
+    },
+    {
+     "index": 6,
+     "x": 0.789,
+     "y": 0.485,
+     "component": "valve",
+     "confidence": 0.97,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧立式阀门阀杆填料函"
+    },
+    {
+     "index": 7,
+     "x": 0.882,
+     "y": 0.496,
+     "component": "valve",
+     "confidence": 0.87,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧水平支路阀门阀杆填料函"
+    },
+    {
+     "index": 8,
+     "x": 0.233,
+     "y": 0.552,
+     "component": "flange",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧阀门下端法兰"
+    },
+    {
+     "index": 9,
+     "x": 0.512,
+     "y": 0.552,
+     "component": "flange",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "中间阀门下端法兰"
+    },
+    {
+     "index": 10,
+     "x": 0.788,
+     "y": 0.552,
+     "component": "flange",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧立式阀门下端法兰"
+    },
+    {
+     "index": 11,
+     "x": 0.232,
+     "y": 0.763,
+     "component": "open_ended",
+     "confidence": 0.93,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧管线末端盲帽/丝堵"
+    },
+    {
+     "index": 12,
+     "x": 0.511,
+     "y": 0.775,
+     "component": "open_ended",
+     "confidence": 0.93,
+     "insulated": false,
+     "occluded": false,
+     "note": "中间管线末端盲帽/丝堵"
+    },
+    {
+     "index": 13,
+     "x": 0.787,
+     "y": 0.783,
+     "component": "open_ended",
+     "confidence": 0.93,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧管线末端盲帽/丝堵"
+    }
+   ]
+  },
+  {
+   "name": "syn-014",
+   "scene": "高处平台：护栏旁的阀门与容器接管",
+   "gt": 13,
+   "pred": 13,
+   "matched": 11,
+   "on_component": 6,
+   "type_ok": 9,
+   "by_type": {
+    "flange": [
+     9,
+     9
+    ],
+    "open_ended": [
+     1,
+     1
+    ],
+    "valve": [
+     1,
+     3
+    ]
+   },
+   "by_flag": {
+    "small": [
+     5,
+     5
+    ]
+   },
+   "latency_ms": 27566,
+   "tokens": 6858,
+   "predicted": [
+    {
+     "index": 0,
+     "x": 0.221,
+     "y": 0.153,
+     "component": "relief",
+     "confidence": 0.91,
+     "insulated": false,
+     "occluded": false,
+     "note": "左上小型穹顶式泄压设备"
+    },
+    {
+     "index": 1,
+     "x": 0.275,
+     "y": 0.18,
+     "component": "valve",
+     "confidence": 0.77,
+     "insulated": false,
+     "occluded": false,
+     "note": "侧向小手轮阀的阀杆填料函"
+    },
+    {
+     "index": 2,
+     "x": 0.498,
+     "y": 0.144,
+     "component": "valve",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "上方主阀阀杆填料函"
+    },
+    {
+     "index": 3,
+     "x": 0.219,
+     "y": 0.221,
+     "component": "valve",
+     "confidence": 0.85,
+     "insulated": false,
+     "occluded": false,
+     "note": "小型阀杆填料函"
+    },
+    {
+     "index": 4,
+     "x": 0.226,
+     "y": 0.212,
+     "component": "flange",
+     "confidence": 0.7,
+     "insulated": false,
+     "occluded": false,
+     "note": "小型竖管组件下部法兰接合缝"
+    },
+    {
+     "index": 5,
+     "x": 0.226,
+     "y": 0.257,
+     "component": "flange",
+     "confidence": 0.7,
+     "insulated": false,
+     "occluded": false,
+     "note": "小型竖管组件中部法兰接合缝"
+    },
+    {
+     "index": 6,
+     "x": 0.362,
+     "y": 0.297,
+     "component": "flange",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "上方主阀左端法兰接合缝"
+    },
+    {
+     "index": 7,
+     "x": 0.661,
+     "y": 0.3,
+     "component": "flange",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "上方主阀右端法兰接合缝"
+    },
+    {
+     "index": 8,
+     "x": 0.846,
+     "y": 0.318,
+     "component": "flange",
+     "confidence": 0.97,
+     "insulated": false,
+     "occluded": false,
+     "note": "上方管线与设备接口法兰接合缝"
+    },
+    {
+     "index": 9,
+     "x": 0.487,
+     "y": 0.505,
+     "component": "valve",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "下方主阀阀杆填料函"
+    },
+    {
+     "index": 10,
+     "x": 0.36,
+     "y": 0.712,
+     "component": "flange",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "下方主阀左端法兰接合缝"
+    },
+    {
+     "index": 11,
+     "x": 0.669,
+     "y": 0.71,
+     "component": "flange",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "下方主阀右端法兰接合缝"
+    },
+    {
+     "index": 12,
+     "x": 0.846,
+     "y": 0.725,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "下方管线与设备接口法兰接合缝"
+    }
+   ]
+  },
+  {
+   "name": "syn-015",
+   "scene": "反应釜顶部搅拌器：减速机、轴封、法兰接管",
+   "gt": 9,
+   "pred": 11,
+   "matched": 9,
+   "on_component": 9,
+   "type_ok": 9,
+   "by_type": {
+    "agitator": [
+     1,
+     1
+    ],
+    "flange": [
+     7,
+     7
+    ],
+    "valve": [
+     1,
+     1
+    ]
+   },
+   "by_flag": {},
+   "latency_ms": 25569,
+   "tokens": 3116,
+   "predicted": [
+    {
+     "index": 0,
+     "x": 0.041,
+     "y": 0.337,
+     "component": "flange",
+     "confidence": 0.65,
+     "insulated": false,
+     "occluded": true,
+     "note": "左侧背景水平管线上疑似法兰连接，细节不清晰"
+    },
+    {
+     "index": 1,
+     "x": 0.222,
+     "y": 0.411,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧阀门上端法兰接合缝"
+    },
+    {
+     "index": 2,
+     "x": 0.199,
+     "y": 0.478,
+     "component": "valve",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧手柄阀门阀杆填料密封处"
+    },
+    {
+     "index": 3,
+     "x": 0.222,
+     "y": 0.541,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧阀门下端法兰接合缝"
+    },
+    {
+     "index": 4,
+     "x": 0.524,
+     "y": 0.55,
+     "component": "agitator",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": true,
+     "note": "中央搅拌器轴进入轴封组件的位置，密封内部不可见"
+    },
+    {
+     "index": 5,
+     "x": 0.87,
+     "y": 0.58,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧立管上部法兰接合缝"
+    },
+    {
+     "index": 6,
+     "x": 0.518,
+     "y": 0.71,
+     "component": "flange",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "搅拌器整体安装底座与罐顶接管法兰接合缝"
+    },
+    {
+     "index": 7,
+     "x": 0.525,
+     "y": 0.662,
+     "component": "flange",
+     "confidence": 0.91,
+     "insulated": false,
+     "occluded": false,
+     "note": "搅拌器轴封壳体底部连接法兰"
+    },
+    {
+     "index": 8,
+     "x": 0.862,
+     "y": 0.708,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧立管下部与罐顶接管连接法兰"
+    },
+    {
+     "index": 9,
+     "x": 0.225,
+     "y": 0.73,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧立管与罐顶接管连接法兰"
+    },
+    {
+     "index": 10,
+     "x": 0.468,
+     "y": 0.882,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "罐顶前方弯管连接法兰接合缝"
+    }
+   ]
+  },
+  {
+   "name": "syn-016",
+   "scene": "近景特写：法兰闸阀与螺纹丝堵",
+   "gt": 4,
+   "pred": 3,
+   "matched": 0,
+   "on_component": 0,
+   "type_ok": 0,
+   "by_type": {
+    "flange": [
+     0,
+     2
+    ],
+    "open_ended": [
+     0,
+     1
+    ],
+    "valve": [
+     0,
+     1
+    ]
+   },
+   "by_flag": {
+    "small": [
+     0,
+     1
+    ]
+   },
+   "latency_ms": 10817,
+   "tokens": 5887,
+   "predicted": [
+    {
+     "index": 0,
+     "x": 0.502,
+     "y": 0.417,
+     "component": "valve",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "阀杆填料函，手轮下方的阀杆密封处"
+    },
+    {
+     "index": 1,
+     "x": 0.255,
+     "y": 0.783,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "阀门左侧管道法兰接合缝"
+    },
+    {
+     "index": 2,
+     "x": 0.743,
+     "y": 0.783,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "阀门右侧管道法兰接合缝"
+    }
+   ]
+  },
+  {
+   "name": "syn-017",
+   "scene": "远景全景：泵与阀门站，大量小组件",
+   "gt": 48,
+   "pred": 32,
+   "matched": 30,
+   "on_component": 30,
+   "type_ok": 27,
+   "by_type": {
+    "flange": [
+     25,
+     42
+    ],
+    "pump": [
+     2,
+     2
+    ],
+    "valve": [
+     3,
+     4
+    ]
+   },
+   "by_flag": {
+    "occluded": [
+     3,
+     4
+    ],
+    "small": [
+     30,
+     48
+    ]
+   },
+   "latency_ms": 70615,
+   "tokens": 5473,
+   "predicted": [
+    {
+     "index": 0,
+     "x": 0.104,
+     "y": 0.206,
+     "component": "flange",
+     "confidence": 0.93,
+     "insulated": false,
+     "occluded": false,
+     "note": "顶层管线左端可见法兰接合缝"
+    },
+    {
+     "index": 1,
+     "x": 0.104,
+     "y": 0.257,
+     "component": "flange",
+     "confidence": 0.92,
+     "insulated": false,
+     "occluded": false,
+     "note": "第二层管线左端法兰接合缝"
+    },
+    {
+     "index": 2,
+     "x": 0.299,
+     "y": 0.257,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "第二层管线左中部法兰接合缝"
+    },
+    {
+     "index": 3,
+     "x": 0.46,
+     "y": 0.257,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "第二层管线中部法兰接合缝"
+    },
+    {
+     "index": 4,
+     "x": 0.482,
+     "y": 0.206,
+     "component": "flange",
+     "confidence": 0.88,
+     "insulated": false,
+     "occluded": false,
+     "note": "顶层管线中部法兰接合缝"
+    },
+    {
+     "index": 5,
+     "x": 0.742,
+     "y": 0.206,
+     "component": "flange",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": false,
+     "note": "顶层管线中右部法兰接合缝"
+    },
+    {
+     "index": 6,
+     "x": 0.851,
+     "y": 0.257,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "第二层管线右中部法兰接合缝"
+    },
+    {
+     "index": 7,
+     "x": 0.886,
+     "y": 0.257,
+     "component": "flange",
+     "confidence": 0.8,
+     "insulated": false,
+     "occluded": false,
+     "note": "第二层管线右端连接法兰"
+    },
+    {
+     "index": 8,
+     "x": 0.889,
+     "y": 0.206,
+     "component": "flange",
+     "confidence": 0.88,
+     "insulated": false,
+     "occluded": false,
+     "note": "顶层管线右端法兰接合缝"
+    },
+    {
+     "index": 9,
+     "x": 0.104,
+     "y": 0.313,
+     "component": "flange",
+     "confidence": 0.92,
+     "insulated": false,
+     "occluded": false,
+     "note": "第三层管线左端法兰接合缝"
+    },
+    {
+     "index": 10,
+     "x": 0.104,
+     "y": 0.367,
+     "component": "flange",
+     "confidence": 0.91,
+     "insulated": false,
+     "occluded": false,
+     "note": "第四层管线左端法兰接合缝"
+    },
+    {
+     "index": 11,
+     "x": 0.46,
+     "y": 0.313,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "第三层管线中部法兰接合缝"
+    },
+    {
+     "index": 12,
+     "x": 0.46,
+     "y": 0.367,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "第四层管线中部法兰接合缝"
+    },
+    {
+     "index": 13,
+     "x": 0.891,
+     "y": 0.313,
+     "component": "flange",
+     "confidence": 0.88,
+     "insulated": false,
+     "occluded": false,
+     "note": "第三层管线右端法兰接合缝"
+    },
+    {
+     "index": 14,
+     "x": 0.891,
+     "y": 0.367,
+     "component": "flange",
+     "confidence": 0.72,
+     "insulated": false,
+     "occluded": false,
+     "note": "第四层管线右端连接处部分受遮挡"
+    },
+    {
+     "index": 15,
+     "x": 0.104,
+     "y": 0.416,
+     "component": "flange",
+     "confidence": 0.92,
+     "insulated": false,
+     "occluded": false,
+     "note": "底层管线左端法兰接合缝"
+    },
+    {
+     "index": 16,
+     "x": 0.294,
+     "y": 0.416,
+     "component": "flange",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": false,
+     "note": "底层管线左中部法兰接合缝"
+    },
+    {
+     "index": 17,
+     "x": 0.316,
+     "y": 0.452,
+     "component": "valve",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧立管阀门阀杆填料函"
+    },
+    {
+     "index": 18,
+     "x": 0.503,
+     "y": 0.463,
+     "component": "valve",
+     "confidence": 0.93,
+     "insulated": false,
+     "occluded": false,
+     "note": "中部立管阀门阀杆填料函"
+    },
+    {
+     "index": 19,
+     "x": 0.689,
+     "y": 0.416,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "底层管线右中部法兰接合缝"
+    },
+    {
+     "index": 20,
+     "x": 0.315,
+     "y": 0.488,
+     "component": "flange",
+     "confidence": 0.92,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧立管阀门下方法兰"
+    },
+    {
+     "index": 21,
+     "x": 0.503,
+     "y": 0.528,
+     "component": "flange",
+     "confidence": 0.87,
+     "insulated": false,
+     "occluded": false,
+     "note": "中部立管下部法兰"
+    },
+    {
+     "index": 22,
+     "x": 0.712,
+     "y": 0.499,
+     "component": "valve",
+     "confidence": 0.92,
+     "insulated": false,
+     "occluded": false,
+     "note": "右中立管阀门阀杆填料函"
+    },
+    {
+     "index": 23,
+     "x": 0.651,
+     "y": 0.592,
+     "component": "flange",
+     "confidence": 0.79,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧泵入口管道法兰"
+    },
+    {
+     "index": 24,
+     "x": 0.712,
+     "y": 0.552,
+     "component": "flange",
+     "confidence": 0.8,
+     "insulated": false,
+     "occluded": false,
+     "note": "右中立管下部法兰"
+    },
+    {
+     "index": 25,
+     "x": 0.851,
+     "y": 0.558,
+     "component": "valve",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "最右立管阀门阀杆填料函"
+    },
+    {
+     "index": 26,
+     "x": 0.851,
+     "y": 0.589,
+     "component": "flange",
+     "confidence": 0.9,
+     "insulated": false,
+     "occluded": false,
+     "note": "最右立管阀门下方法兰"
+    },
+    {
+     "index": 27,
+     "x": 0.298,
+     "y": 0.629,
+     "component": "pump",
+     "confidence": 0.91,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧泵轴封处"
+    },
+    {
+     "index": 28,
+     "x": 0.651,
+     "y": 0.635,
+     "component": "pump",
+     "confidence": 0.91,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧泵轴封处"
+    },
+    {
+     "index": 29,
+     "x": 0.503,
+     "y": 0.7,
+     "component": "flange",
+     "confidence": 0.88,
+     "insulated": false,
+     "occluded": false,
+     "note": "中部立管底部法兰"
+    },
+    {
+     "index": 30,
+     "x": 0.712,
+     "y": 0.7,
+     "component": "flange",
+     "confidence": 0.86,
+     "insulated": false,
+     "occluded": false,
+     "note": "右中立管底部法兰"
+    },
+    {
+     "index": 31,
+     "x": 0.851,
+     "y": 0.691,
+     "component": "flange",
+     "confidence": 0.81,
+     "insulated": false,
+     "occluded": false,
+     "note": "最右立管底部法兰"
+    }
+   ]
+  },
+  {
+   "name": "syn-018",
+   "scene": "被钢结构部分遮挡的阀门与法兰",
+   "gt": 9,
+   "pred": 10,
+   "matched": 9,
+   "on_component": 9,
+   "type_ok": 9,
+   "by_type": {
+    "connector": [
+     1,
+     1
+    ],
+    "flange": [
+     4,
+     4
+    ],
+    "open_ended": [
+     2,
+     2
+    ],
+    "valve": [
+     2,
+     2
+    ]
+   },
+   "by_flag": {
+    "occluded": [
+     2,
+     2
+    ],
+    "small": [
+     4,
+     4
+    ]
+   },
+   "latency_ms": 27928,
+   "tokens": 3336,
+   "predicted": [
+    {
+     "index": 0,
+     "x": 0.228,
+     "y": 0.299,
+     "component": "valve",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": true,
+     "note": "左侧大型手轮闸阀阀杆填料函，部分被阀门支架遮挡"
+    },
+    {
+     "index": 1,
+     "x": 0.809,
+     "y": 0.421,
+     "component": "open_ended",
+     "confidence": 0.55,
+     "insulated": false,
+     "occluded": true,
+     "note": "小型球阀左侧疑似封堵接口，端面不可见，需现场核实"
+    },
+    {
+     "index": 2,
+     "x": 0.837,
+     "y": 0.37,
+     "component": "valve",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "右上方蓝色手柄小型球阀的阀杆填料密封处"
+    },
+    {
+     "index": 3,
+     "x": 0.866,
+     "y": 0.421,
+     "component": "open_ended",
+     "confidence": 0.55,
+     "insulated": false,
+     "occluded": true,
+     "note": "小型球阀右侧疑似封堵接口，端面不可见，需现场核实"
+    },
+    {
+     "index": 4,
+     "x": 0.216,
+     "y": 0.433,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "大型闸阀阀体与阀盖之间的法兰密封接合缝"
+    },
+    {
+     "index": 5,
+     "x": 0.836,
+     "y": 0.464,
+     "component": "connector",
+     "confidence": 0.93,
+     "insulated": false,
+     "occluded": false,
+     "note": "小型球阀底部与六角螺纹接头之间的连接密封处"
+    },
+    {
+     "index": 6,
+     "x": 0.519,
+     "y": 0.528,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": true,
+     "note": "画面中央立柱右侧露出的管道法兰接合缝，部分被立柱及斜撑遮挡"
+    },
+    {
+     "index": 7,
+     "x": 0.077,
+     "y": 0.605,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "大型闸阀左端与工艺管道连接的法兰接合缝"
+    },
+    {
+     "index": 8,
+     "x": 0.287,
+     "y": 0.61,
+     "component": "flange",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": true,
+     "note": "大型闸阀右端法兰接合缝，大部分被竖向钢结构立柱遮挡"
+    },
+    {
+     "index": 9,
+     "x": 0.729,
+     "y": 0.633,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧水平工艺管道上的法兰密封接合缝"
+    }
+   ]
+  },
+  {
+   "name": "syn-019",
+   "scene": "容器顶部安全阀：进口切断阀、进出口法兰、去火炬管",
+   "gt": 5,
+   "pred": 7,
+   "matched": 5,
+   "on_component": 2,
+   "type_ok": 4,
+   "by_type": {
+    "flange": [
+     3,
+     3
+    ],
+    "relief": [
+     1,
+     1
+    ],
+    "valve": [
+     1,
+     1
+    ]
+   },
+   "by_flag": {},
+   "latency_ms": 19423,
+   "tokens": 6452,
+   "predicted": [
+    {
+     "index": 0,
+     "x": 0.493,
+     "y": 0.277,
+     "component": "relief",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "弹簧式安全阀本体"
+    },
+    {
+     "index": 1,
+     "x": 0.666,
+     "y": 0.336,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "安全阀出口与右侧管道的法兰接合缝"
+    },
+    {
+     "index": 2,
+     "x": 0.502,
+     "y": 0.37,
+     "component": "flange",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "安全阀入口与下方阀门连接处的法兰接合缝"
+    },
+    {
+     "index": 3,
+     "x": 0.397,
+     "y": 0.492,
+     "component": "valve",
+     "confidence": 0.91,
+     "insulated": false,
+     "occluded": false,
+     "note": "手轮阀阀杆填料函，位于阀杆进入阀盖处"
+    },
+    {
+     "index": 4,
+     "x": 0.398,
+     "y": 0.57,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "手轮阀上端法兰接合缝"
+    },
+    {
+     "index": 5,
+     "x": 0.394,
+     "y": 0.759,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "下部阀门与管道之间的法兰接合缝"
+    },
+    {
+     "index": 6,
+     "x": 0.39,
+     "y": 0.911,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "阀门底部与立管之间的法兰接合缝"
+    }
+   ]
+  },
+  {
+   "name": "syn-020",
+   "scene": "压力表与仪表引压管：螺纹接头、根部阀",
+   "gt": 10,
+   "pred": 11,
+   "matched": 10,
+   "on_component": 8,
+   "type_ok": 10,
+   "by_type": {
+    "connector": [
+     7,
+     7
+    ],
+    "flange": [
+     1,
+     1
+    ],
+    "valve": [
+     2,
+     2
+    ]
+   },
+   "by_flag": {
+    "small": [
+     9,
+     9
+    ]
+   },
+   "latency_ms": 30605,
+   "tokens": 3450,
+   "predicted": [
+    {
+     "index": 0,
+     "x": 0.529,
+     "y": 0.207,
+     "component": "valve",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "中上部T形手柄针形阀的阀杆填料函入口"
+    },
+    {
+     "index": 1,
+     "x": 0.568,
+     "y": 0.332,
+     "component": "connector",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "针形阀右侧与弯曲引压管的连接接头"
+    },
+    {
+     "index": 2,
+     "x": 0.345,
+     "y": 0.397,
+     "component": "connector",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧压力表底部螺纹连接接口"
+    },
+    {
+     "index": 3,
+     "x": 0.531,
+     "y": 0.394,
+     "component": "connector",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "针形阀底部与竖直引压管的螺纹连接接头"
+    },
+    {
+     "index": 4,
+     "x": 0.345,
+     "y": 0.494,
+     "component": "connector",
+     "confidence": 0.83,
+     "insulated": false,
+     "occluded": false,
+     "note": "压力表下方螺纹转换接头，需确认是否为独立密封接口"
+    },
+    {
+     "index": 5,
+     "x": 0.346,
+     "y": 0.537,
+     "component": "connector",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": false,
+     "note": "压力表连接组件与根部阀上端的螺纹接口"
+    },
+    {
+     "index": 6,
+     "x": 0.264,
+     "y": 0.613,
+     "component": "valve",
+     "confidence": 0.91,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧压力表根部阀，T形手柄下方阀杆填料函入口"
+    },
+    {
+     "index": 7,
+     "x": 0.694,
+     "y": 0.668,
+     "component": "connector",
+     "confidence": 0.97,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧引压管下端卡套式连接接头"
+    },
+    {
+     "index": 8,
+     "x": 0.349,
+     "y": 0.698,
+     "component": "connector",
+     "confidence": 0.65,
+     "insulated": false,
+     "occluded": false,
+     "note": "压力表根部阀与主管引压短管之间的疑似螺纹接口"
+    },
+    {
+     "index": 9,
+     "x": 0.692,
+     "y": 0.708,
+     "component": "connector",
+     "confidence": 0.85,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧引压管转换接头与主管引压座之间的疑似螺纹接口"
+    },
+    {
+     "index": 10,
+     "x": 0.925,
+     "y": 0.765,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧主管道大型螺栓连接法兰，两片法兰接合缝"
+    }
+   ]
+  },
+  {
+   "name": "syn-021",
+   "scene": "塔器侧沿立管：不同高度的阀门",
+   "gt": 15,
+   "pred": 12,
+   "matched": 11,
+   "on_component": 5,
+   "type_ok": 11,
+   "by_type": {
+    "flange": [
+     9,
+     12
+    ],
+    "valve": [
+     2,
+     3
+    ]
+   },
+   "by_flag": {},
+   "latency_ms": 27819,
+   "tokens": 6884,
+   "predicted": [
+    {
+     "index": 0,
+     "x": 0.47,
+     "y": 0.085,
+     "component": "valve",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "上方阀门阀杆填料函"
+    },
+    {
+     "index": 1,
+     "x": 0.4,
+     "y": 0.176,
+     "component": "flange",
+     "confidence": 0.97,
+     "insulated": false,
+     "occluded": false,
+     "note": "上方阀门左端与立管连接法兰"
+    },
+    {
+     "index": 2,
+     "x": 0.552,
+     "y": 0.176,
+     "component": "flange",
+     "confidence": 0.97,
+     "insulated": false,
+     "occluded": false,
+     "note": "上方阀门右端法兰"
+    },
+    {
+     "index": 3,
+     "x": 0.63,
+     "y": 0.176,
+     "component": "flange",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": false,
+     "note": "上方短管与罐体接管连接法兰"
+    },
+    {
+     "index": 4,
+     "x": 0.479,
+     "y": 0.374,
+     "component": "valve",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "中间阀门阀杆填料函"
+    },
+    {
+     "index": 5,
+     "x": 0.4,
+     "y": 0.456,
+     "component": "flange",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "中间阀门左端与立管连接法兰"
+    },
+    {
+     "index": 6,
+     "x": 0.571,
+     "y": 0.456,
+     "component": "flange",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "中间阀门右端法兰"
+    },
+    {
+     "index": 7,
+     "x": 0.679,
+     "y": 0.456,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "中间短管与罐体接管连接法兰"
+    },
+    {
+     "index": 8,
+     "x": 0.488,
+     "y": 0.697,
+     "component": "valve",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "下方阀门阀杆填料函"
+    },
+    {
+     "index": 9,
+     "x": 0.4,
+     "y": 0.827,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "下方阀门左端与立管连接法兰"
+    },
+    {
+     "index": 10,
+     "x": 0.576,
+     "y": 0.827,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "下方阀门右端法兰"
+    },
+    {
+     "index": 11,
+     "x": 0.742,
+     "y": 0.827,
+     "component": "flange",
+     "confidence": 0.91,
+     "insulated": false,
+     "occluded": false,
+     "note": "下方短管与罐体接管连接法兰，局部靠近画面边缘"
+    }
+   ]
+  },
+  {
+   "name": "syn-022",
+   "scene": "一用一备两台泵与入口过滤器",
+   "gt": 14,
+   "pred": 25,
+   "matched": 14,
+   "on_component": 14,
+   "type_ok": 14,
+   "by_type": {
+    "flange": [
+     10,
+     10
+    ],
+    "pump": [
+     2,
+     2
+    ],
+    "valve": [
+     2,
+     2
+    ]
+   },
+   "by_flag": {
+    "occluded": [
+     1,
+     1
+    ]
+   },
+   "latency_ms": 48418,
+   "tokens": 4194,
+   "predicted": [
+    {
+     "index": 0,
+     "x": 0.436,
+     "y": 0.076,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "后排阀门上方弯头与顶部水平管线连接法兰"
+    },
+    {
+     "index": 1,
+     "x": 0.706,
+     "y": 0.112,
+     "component": "flange",
+     "confidence": 0.78,
+     "insulated": false,
+     "occluded": true,
+     "note": "前景阀门后上方出管弯头与水平管线连接法兰"
+    },
+    {
+     "index": 2,
+     "x": 0.32,
+     "y": 0.156,
+     "component": "flange",
+     "confidence": 0.83,
+     "insulated": false,
+     "occluded": false,
+     "note": "后排阀门左后方水平支管连接法兰"
+    },
+    {
+     "index": 3,
+     "x": 0.361,
+     "y": 0.145,
+     "component": "valve",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "后排手轮阀门阀杆进入阀盖的填料函位置"
+    },
+    {
+     "index": 4,
+     "x": 0.368,
+     "y": 0.198,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "后排手轮阀门阀体与阀盖法兰接合缝"
+    },
+    {
+     "index": 5,
+     "x": 0.399,
+     "y": 0.159,
+     "component": "flange",
+     "confidence": 0.87,
+     "insulated": false,
+     "occluded": true,
+     "note": "后排阀门右后方水平支管近端连接法兰"
+    },
+    {
+     "index": 6,
+     "x": 0.49,
+     "y": 0.16,
+     "component": "flange",
+     "confidence": 0.87,
+     "insulated": false,
+     "occluded": false,
+     "note": "中部背景水平支管靠立柱处连接法兰"
+    },
+    {
+     "index": 7,
+     "x": 0.529,
+     "y": 0.16,
+     "component": "flange",
+     "confidence": 0.72,
+     "insulated": false,
+     "occluded": false,
+     "note": "中部背景水平支管右端疑似法兰连接"
+    },
+    {
+     "index": 8,
+     "x": 0.668,
+     "y": 0.183,
+     "component": "valve",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "前景手轮阀门阀杆进入阀盖的填料函位置"
+    },
+    {
+     "index": 9,
+     "x": 0.851,
+     "y": 0.176,
+     "component": "flange",
+     "confidence": 0.65,
+     "insulated": false,
+     "occluded": true,
+     "note": "右侧背景立柱间水平管线疑似连接法兰"
+    },
+    {
+     "index": 10,
+     "x": 0.333,
+     "y": 0.23,
+     "component": "connector",
+     "confidence": 0.58,
+     "insulated": false,
+     "occluded": false,
+     "note": "后排阀门左侧细支管疑似螺纹连接件"
+    },
+    {
+     "index": 11,
+     "x": 0.37,
+     "y": 0.283,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "后排泵排出口与上方阀门下端连接法兰"
+    },
+    {
+     "index": 12,
+     "x": 0.669,
+     "y": 0.253,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "前景手轮阀门阀体与阀盖法兰接合缝"
+    },
+    {
+     "index": 13,
+     "x": 0.055,
+     "y": 0.3,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": true,
+     "note": "画面左侧立柱后方水平管线法兰"
+    },
+    {
+     "index": 14,
+     "x": 0.343,
+     "y": 0.435,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "后排离心泵吸入口连接法兰"
+    },
+    {
+     "index": 15,
+     "x": 0.369,
+     "y": 0.423,
+     "component": "other",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "后排离心泵泵盖与泵壳静密封接合面"
+    },
+    {
+     "index": 16,
+     "x": 0.433,
+     "y": 0.395,
+     "component": "pump",
+     "confidence": 0.76,
+     "insulated": false,
+     "occluded": true,
+     "note": "后排离心泵驱动侧轴封，部分受轴承支架遮挡"
+    },
+    {
+     "index": 17,
+     "x": 0.665,
+     "y": 0.376,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "前景泵排出口与上方阀门下端连接法兰"
+    },
+    {
+     "index": 18,
+     "x": 0.032,
+     "y": 0.514,
+     "component": "flange",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": true,
+     "note": "后排泵入口管线图像左侧法兰"
+    },
+    {
+     "index": 19,
+     "x": 0.752,
+     "y": 0.523,
+     "component": "pump",
+     "confidence": 0.76,
+     "insulated": false,
+     "occluded": true,
+     "note": "前景离心泵驱动侧轴封，部分受轴承支架遮挡"
+    },
+    {
+     "index": 20,
+     "x": 0.632,
+     "y": 0.6,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "前景离心泵吸入口连接法兰"
+    },
+    {
+     "index": 21,
+     "x": 0.668,
+     "y": 0.578,
+     "component": "other",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": false,
+     "note": "前景离心泵泵盖与泵壳静密封接合面"
+    },
+    {
+     "index": 22,
+     "x": 0.131,
+     "y": 0.766,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "前景泵入口管线最左侧法兰接合缝"
+    },
+    {
+     "index": 23,
+     "x": 0.297,
+     "y": 0.734,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "前景Y形过滤器入口法兰接合缝"
+    },
+    {
+     "index": 24,
+     "x": 0.49,
+     "y": 0.792,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "前景Y形过滤器斜向支管端盖法兰"
+    }
+   ]
+  },
+  {
+   "name": "syn-023",
+   "scene": "换热器管箱：管箱盖法兰、接管法兰、顶部放空阀、底部排凝口",
+   "gt": 10,
+   "pred": 21,
+   "matched": 9,
+   "on_component": 9,
+   "type_ok": 9,
+   "by_type": {
+    "flange": [
+     7,
+     8
+    ],
+    "open_ended": [
+     1,
+     1
+    ],
+    "valve": [
+     1,
+     1
+    ]
+   },
+   "by_flag": {
+    "occluded": [
+     1,
+     1
+    ],
+    "small": [
+     5,
+     5
+    ]
+   },
+   "latency_ms": 35766,
+   "tokens": 3509,
+   "predicted": [
+    {
+     "index": 0,
+     "x": 0.47,
+     "y": 0.076,
+     "component": "valve",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "设备顶部手轮阀的阀杆填料函"
+    },
+    {
+     "index": 1,
+     "x": 0.024,
+     "y": 0.177,
+     "component": "flange",
+     "confidence": 0.86,
+     "insulated": false,
+     "occluded": false,
+     "note": "左上背景竖直管线小口径法兰"
+    },
+    {
+     "index": 2,
+     "x": 0.42,
+     "y": 0.205,
+     "component": "valve",
+     "confidence": 0.58,
+     "insulated": false,
+     "occluded": true,
+     "note": "设备顶部后方小口径手动阀疑似阀杆填料处"
+    },
+    {
+     "index": 3,
+     "x": 0.47,
+     "y": 0.145,
+     "component": "flange",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "顶部阀门阀体与阀盖的螺栓连接密封缝"
+    },
+    {
+     "index": 4,
+     "x": 0.03,
+     "y": 0.266,
+     "component": "flange",
+     "confidence": 0.82,
+     "insulated": false,
+     "occluded": true,
+     "note": "左侧背景横向管线下方支管法兰"
+    },
+    {
+     "index": 5,
+     "x": 0.419,
+     "y": 0.216,
+     "component": "connector",
+     "confidence": 0.52,
+     "insulated": false,
+     "occluded": true,
+     "note": "顶部后方小口径阀门下端疑似螺纹接口"
+    },
+    {
+     "index": 6,
+     "x": 0.674,
+     "y": 0.341,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧上部工艺管线法兰接合缝"
+    },
+    {
+     "index": 7,
+     "x": 0.401,
+     "y": 0.469,
+     "component": "flange",
+     "confidence": 0.66,
+     "insulated": false,
+     "occluded": false,
+     "note": "设备壳体与端部法兰组件之间疑似另一道密封接合缝"
+    },
+    {
+     "index": 8,
+     "x": 0.425,
+     "y": 0.48,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "卧式设备端盖大型法兰接合缝"
+    },
+    {
+     "index": 9,
+     "x": 0.894,
+     "y": 0.444,
+     "component": "flange",
+     "confidence": 0.63,
+     "insulated": false,
+     "occluded": true,
+     "note": "右侧背景阀组左端疑似法兰连接"
+    },
+    {
+     "index": 10,
+     "x": 0.913,
+     "y": 0.435,
+     "component": "valve",
+     "confidence": 0.45,
+     "insulated": false,
+     "occluded": true,
+     "note": "右侧背景阀组疑似阀杆密封位置，受前景管道遮挡"
+    },
+    {
+     "index": 11,
+     "x": 0.92,
+     "y": 0.45,
+     "component": "flange",
+     "confidence": 0.55,
+     "insulated": false,
+     "occluded": true,
+     "note": "右侧背景阀组右端疑似法兰连接"
+    },
+    {
+     "index": 12,
+     "x": 0.912,
+     "y": 0.498,
+     "component": "flange",
+     "confidence": 0.61,
+     "insulated": false,
+     "occluded": true,
+     "note": "右侧背景阀组下方竖直支管法兰"
+    },
+    {
+     "index": 13,
+     "x": 0.207,
+     "y": 0.622,
+     "component": "flange",
+     "confidence": 0.68,
+     "insulated": false,
+     "occluded": true,
+     "note": "设备左侧下方被支座部分遮挡的小口径法兰"
+    },
+    {
+     "index": 14,
+     "x": 0.208,
+     "y": 0.64,
+     "component": "open_ended",
+     "confidence": 0.46,
+     "insulated": false,
+     "occluded": true,
+     "note": "左侧底部短管疑似末端封堵"
+    },
+    {
+     "index": 15,
+     "x": 0.666,
+     "y": 0.653,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧下部工艺管线法兰接合缝"
+    },
+    {
+     "index": 16,
+     "x": 0.404,
+     "y": 0.711,
+     "component": "flange",
+     "confidence": 0.88,
+     "insulated": false,
+     "occluded": true,
+     "note": "设备壳体下方靠近前部支座的小口径法兰"
+    },
+    {
+     "index": 17,
+     "x": 0.408,
+     "y": 0.736,
+     "component": "open_ended",
+     "confidence": 0.58,
+     "insulated": false,
+     "occluded": true,
+     "note": "壳体底部短管疑似封堵端"
+    },
+    {
+     "index": 18,
+     "x": 0.531,
+     "y": 0.856,
+     "component": "connector",
+     "confidence": 0.91,
+     "insulated": false,
+     "occluded": false,
+     "note": "底部排放短管中段螺纹连接处"
+    },
+    {
+     "index": 19,
+     "x": 0.533,
+     "y": 0.805,
+     "component": "flange",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "设备端盖底部排放短管法兰接合缝"
+    },
+    {
+     "index": 20,
+     "x": 0.532,
+     "y": 0.908,
+     "component": "open_ended",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "底部排放管末端滚花封帽"
+    }
+   ]
+  },
+  {
+   "name": "syn-024",
+   "scene": "装卸区：快速接头防尘盖、盲板封堵的闸阀、放空短管",
+   "gt": 11,
+   "pred": 16,
+   "matched": 11,
+   "on_component": 10,
+   "type_ok": 10,
+   "by_type": {
+    "flange": [
+     7,
+     7
+    ],
+    "open_ended": [
+     2,
+     2
+    ],
+    "valve": [
+     2,
+     2
+    ]
+   },
+   "by_flag": {
+    "small": [
+     3,
+     3
+    ]
+   },
+   "latency_ms": 41448,
+   "tokens": 3833,
+   "predicted": [
+    {
+     "index": 0,
+     "x": 0.102,
+     "y": 0.222,
+     "component": "flange",
+     "confidence": 0.53,
+     "insulated": false,
+     "occluded": true,
+     "note": "左侧背景管线弯头附近疑似法兰连接，距离较远"
+    },
+    {
+     "index": 1,
+     "x": 0.215,
+     "y": 0.229,
+     "component": "flange",
+     "confidence": 0.61,
+     "insulated": false,
+     "occluded": true,
+     "note": "左侧背景水平小管线疑似法兰连接，受立柱遮挡"
+    },
+    {
+     "index": 2,
+     "x": 0.449,
+     "y": 0.227,
+     "component": "connector",
+     "confidence": 0.76,
+     "insulated": false,
+     "occluded": false,
+     "note": "小口径排放管上部螺纹连接处"
+    },
+    {
+     "index": 3,
+     "x": 0.462,
+     "y": 0.193,
+     "component": "open_ended",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "后排主管顶部支管水平朝右的敞开管口"
+    },
+    {
+     "index": 4,
+     "x": 0.731,
+     "y": 0.201,
+     "component": "valve",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "后排红色手轮阀阀杆填料函"
+    },
+    {
+     "index": 5,
+     "x": 0.093,
+     "y": 0.311,
+     "component": "flange",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": true,
+     "note": "后排主管左侧法兰，部分被立柱遮挡"
+    },
+    {
+     "index": 6,
+     "x": 0.45,
+     "y": 0.263,
+     "component": "flange",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "后排主管顶部小口径支管法兰接合缝"
+    },
+    {
+     "index": 7,
+     "x": 0.725,
+     "y": 0.266,
+     "component": "flange",
+     "confidence": 0.97,
+     "insulated": false,
+     "occluded": false,
+     "note": "后排手轮阀阀体与阀盖之间的法兰接合缝"
+    },
+    {
+     "index": 8,
+     "x": 0.619,
+     "y": 0.376,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "后排手轮阀左端入口法兰接合缝"
+    },
+    {
+     "index": 9,
+     "x": 0.785,
+     "y": 0.409,
+     "component": "flange",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "后排管线右端盲板法兰接合缝"
+    },
+    {
+     "index": 10,
+     "x": 0.524,
+     "y": 0.504,
+     "component": "flange",
+     "confidence": 0.86,
+     "insulated": false,
+     "occluded": false,
+     "note": "前排手柄阀顶部阀盖连接密封缝"
+    },
+    {
+     "index": 11,
+     "x": 0.532,
+     "y": 0.477,
+     "component": "valve",
+     "confidence": 0.93,
+     "insulated": false,
+     "occluded": true,
+     "note": "前排手柄阀阀杆填料密封处，部分被手柄遮挡"
+    },
+    {
+     "index": 12,
+     "x": 0.425,
+     "y": 0.61,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "前排手柄阀左端入口法兰接合缝"
+    },
+    {
+     "index": 13,
+     "x": 0.569,
+     "y": 0.645,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "前排手柄阀右端出口法兰接合缝"
+    },
+    {
+     "index": 14,
+     "x": 0.672,
+     "y": 0.668,
+     "component": "connector",
+     "confidence": 0.87,
+     "insulated": false,
+     "occluded": false,
+     "note": "前排管线末端快速接头与短管的连接密封处"
+    },
+    {
+     "index": 15,
+     "x": 0.741,
+     "y": 0.693,
+     "component": "open_ended",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "前排管线末端快速接头盲帽密封处"
+    }
+   ]
+  },
+  {
+   "name": "syn-025",
+   "scene": "螺杆压缩机：轴封与进出口法兰",
+   "gt": 11,
+   "pred": 5,
+   "matched": 1,
+   "on_component": 1,
+   "type_ok": 1,
+   "by_type": {
+    "compressor": [
+     0,
+     1
+    ],
+    "connector": [
+     0,
+     3
+    ],
+    "flange": [
+     1,
+     5
+    ],
+    "valve": [
+     0,
+     2
+    ]
+   },
+   "by_flag": {
+    "small": [
+     0,
+     5
+    ]
+   },
+   "latency_ms": 22063,
+   "tokens": 6521,
+   "predicted": [
+    {
+     "index": 0,
+     "x": 0.444,
+     "y": 0.207,
+     "component": "flange",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "压缩机顶部管口法兰接合缝"
+    },
+    {
+     "index": 1,
+     "x": 0.836,
+     "y": 0.151,
+     "component": "flange",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": false,
+     "note": "上方水平管线法兰接合缝"
+    },
+    {
+     "index": 2,
+     "x": 0.193,
+     "y": 0.541,
+     "component": "pump",
+     "confidence": 0.72,
+     "insulated": false,
+     "occluded": true,
+     "note": "压缩机驱动端轴封，部分被黄色护罩遮挡"
+    },
+    {
+     "index": 3,
+     "x": 0.821,
+     "y": 0.817,
+     "component": "valve",
+     "confidence": 0.91,
+     "insulated": false,
+     "occluded": false,
+     "note": "底部小口径取样管上的手动阀杆填料处"
+    },
+    {
+     "index": 4,
+     "x": 0.886,
+     "y": 0.816,
+     "component": "connector",
+     "confidence": 0.89,
+     "insulated": false,
+     "occluded": false,
+     "note": "底部取样管活接头"
+    }
+   ]
+  },
+  {
+   "name": "syn-026",
+   "scene": "公用工程站：小口径螺纹管件、活接、球阀",
+   "gt": 21,
+   "pred": 18,
+   "matched": 15,
+   "on_component": 12,
+   "type_ok": 15,
+   "by_type": {
+    "connector": [
+     3,
+     9
+    ],
+    "flange": [
+     6,
+     6
+    ],
+    "open_ended": [
+     3,
+     3
+    ],
+    "valve": [
+     3,
+     3
+    ]
+   },
+   "by_flag": {},
+   "latency_ms": 28713,
+   "tokens": 6848,
+   "predicted": [
+    {
+     "index": 0,
+     "x": 0.298,
+     "y": 0.266,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧上部管线法兰接合缝"
+    },
+    {
+     "index": 1,
+     "x": 0.515,
+     "y": 0.266,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "中间上部管线法兰接合缝"
+    },
+    {
+     "index": 2,
+     "x": 0.745,
+     "y": 0.266,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧上部管线法兰接合缝"
+    },
+    {
+     "index": 3,
+     "x": 0.302,
+     "y": 0.457,
+     "component": "valve",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧阀门阀杆填料函"
+    },
+    {
+     "index": 4,
+     "x": 0.52,
+     "y": 0.457,
+     "component": "valve",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "中间阀门阀杆填料函"
+    },
+    {
+     "index": 5,
+     "x": 0.747,
+     "y": 0.457,
+     "component": "valve",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧阀门阀杆填料函"
+    },
+    {
+     "index": 6,
+     "x": 0.3,
+     "y": 0.598,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧阀门下方法兰接合缝"
+    },
+    {
+     "index": 7,
+     "x": 0.523,
+     "y": 0.598,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "中间阀门下方法兰接合缝"
+    },
+    {
+     "index": 8,
+     "x": 0.748,
+     "y": 0.598,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧阀门下方法兰接合缝"
+    },
+    {
+     "index": 9,
+     "x": 0.302,
+     "y": 0.701,
+     "component": "connector",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧下游大六角螺纹接头"
+    },
+    {
+     "index": 10,
+     "x": 0.521,
+     "y": 0.701,
+     "component": "connector",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "中间下游大六角螺纹接头"
+    },
+    {
+     "index": 11,
+     "x": 0.747,
+     "y": 0.701,
+     "component": "connector",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧下游大六角螺纹接头"
+    },
+    {
+     "index": 12,
+     "x": 0.301,
+     "y": 0.783,
+     "component": "connector",
+     "confidence": 0.91,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧下方管线螺纹连接处"
+    },
+    {
+     "index": 13,
+     "x": 0.302,
+     "y": 0.832,
+     "component": "open_ended",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧管线末端六角封帽"
+    },
+    {
+     "index": 14,
+     "x": 0.522,
+     "y": 0.783,
+     "component": "connector",
+     "confidence": 0.91,
+     "insulated": false,
+     "occluded": false,
+     "note": "中间下方管线螺纹连接处"
+    },
+    {
+     "index": 15,
+     "x": 0.748,
+     "y": 0.783,
+     "component": "connector",
+     "confidence": 0.91,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧下方管线螺纹连接处"
+    },
+    {
+     "index": 16,
+     "x": 0.522,
+     "y": 0.881,
+     "component": "open_ended",
+     "confidence": 0.84,
+     "insulated": false,
+     "occluded": false,
+     "note": "中间向下管口，末端可见"
+    },
+    {
+     "index": 17,
+     "x": 0.748,
+     "y": 0.881,
+     "component": "open_ended",
+     "confidence": 0.84,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧向下管口，末端可见"
+    }
+   ]
+  },
+  {
+   "name": "syn-027",
+   "scene": "清晨薄雾中的管廊调节阀",
+   "gt": 12,
+   "pred": 17,
+   "matched": 11,
+   "on_component": 11,
+   "type_ok": 11,
+   "by_type": {
+    "connector": [
+     3,
+     4
+    ],
+    "flange": [
+     4,
+     4
+    ],
+    "open_ended": [
+     1,
+     1
+    ],
+    "valve": [
+     3,
+     3
+    ]
+   },
+   "by_flag": {
+    "small": [
+     5,
+     6
+    ]
+   },
+   "latency_ms": 38063,
+   "tokens": 3863,
+   "predicted": [
+    {
+     "index": 0,
+     "x": 0.591,
+     "y": 0.184,
+     "component": "flange",
+     "confidence": 0.7,
+     "insulated": false,
+     "occluded": false,
+     "note": "调节阀膜片执行机构上下壳体接合缝，需确认是否接触工艺介质"
+    },
+    {
+     "index": 1,
+     "x": 0.72,
+     "y": 0.176,
+     "component": "connector",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": false,
+     "note": "膜片腔右上侧引压管连接接头"
+    },
+    {
+     "index": 2,
+     "x": 0.218,
+     "y": 0.376,
+     "component": "valve",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": true,
+     "note": "左侧手轮阀阀杆填料函，部分被支架遮挡"
+    },
+    {
+     "index": 3,
+     "x": 0.656,
+     "y": 0.324,
+     "component": "connector",
+     "confidence": 0.62,
+     "insulated": false,
+     "occluded": false,
+     "note": "执行机构支架右侧接口，需核实是否为介质连接件"
+    },
+    {
+     "index": 4,
+     "x": 0.7,
+     "y": 0.323,
+     "component": "connector",
+     "confidence": 0.65,
+     "insulated": false,
+     "occluded": false,
+     "note": "执行机构侧面短接管外端接头，介质属性待确认"
+    },
+    {
+     "index": 5,
+     "x": 0.217,
+     "y": 0.45,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧手轮阀阀体与阀盖连接法兰"
+    },
+    {
+     "index": 6,
+     "x": 0.592,
+     "y": 0.435,
+     "component": "valve",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧调节阀阀杆进入阀盖处的填料函"
+    },
+    {
+     "index": 7,
+     "x": 0.591,
+     "y": 0.535,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "调节阀阀体与阀盖连接法兰"
+    },
+    {
+     "index": 8,
+     "x": 0.813,
+     "y": 0.532,
+     "component": "connector",
+     "confidence": 0.97,
+     "insulated": false,
+     "occluded": false,
+     "note": "引压管下端卡套连接接头"
+    },
+    {
+     "index": 9,
+     "x": 0.109,
+     "y": 0.594,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧手轮阀入口法兰接合缝"
+    },
+    {
+     "index": 10,
+     "x": 0.266,
+     "y": 0.608,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "左侧手轮阀出口法兰接合缝"
+    },
+    {
+     "index": 11,
+     "x": 0.449,
+     "y": 0.617,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧调节阀左端管道连接法兰"
+    },
+    {
+     "index": 12,
+     "x": 0.715,
+     "y": 0.643,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "右侧调节阀右端管道连接法兰"
+    },
+    {
+     "index": 13,
+     "x": 0.587,
+     "y": 0.764,
+     "component": "connector",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": false,
+     "note": "调节阀底部排放支管与阀体的螺纹连接处"
+    },
+    {
+     "index": 14,
+     "x": 0.6,
+     "y": 0.819,
+     "component": "valve",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "底部小型手轮排放阀阀杆填料密封处"
+    },
+    {
+     "index": 15,
+     "x": 0.584,
+     "y": 0.88,
+     "component": "open_ended",
+     "confidence": 0.97,
+     "insulated": false,
+     "occluded": false,
+     "note": "底部排放管线末端六角封堵件"
+    },
+    {
+     "index": 16,
+     "x": 0.587,
+     "y": 0.85,
+     "component": "connector",
+     "confidence": 0.91,
+     "insulated": false,
+     "occluded": false,
+     "note": "排放阀出口与下方弯头的螺纹连接处"
+    }
+   ]
+  },
+  {
+   "name": "syn-028",
+   "scene": "低阳光侧光下的管廊全景",
+   "gt": 20,
+   "pred": 22,
+   "matched": 14,
+   "on_component": 9,
+   "type_ok": 12,
+   "by_type": {
+    "flange": [
+     12,
+     13
+    ],
+    "open_ended": [
+     1,
+     1
+    ],
+    "valve": [
+     1,
+     6
+    ]
+   },
+   "by_flag": {},
+   "latency_ms": 35181,
+   "tokens": 7637,
+   "predicted": [
+    {
+     "index": 0,
+     "x": 0.14,
+     "y": 0.271,
+     "component": "flange",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": false,
+     "note": "上层左侧阀门左端法兰接缝"
+    },
+    {
+     "index": 1,
+     "x": 0.2,
+     "y": 0.26,
+     "component": "valve",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "上层左侧阀门，标在阀杆填料函"
+    },
+    {
+     "index": 2,
+     "x": 0.255,
+     "y": 0.271,
+     "component": "flange",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": false,
+     "note": "上层左侧阀门右端法兰接缝"
+    },
+    {
+     "index": 3,
+     "x": 0.455,
+     "y": 0.281,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "上层管线可见法兰接缝"
+    },
+    {
+     "index": 4,
+     "x": 0.499,
+     "y": 0.267,
+     "component": "valve",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "上层中央蝶阀，标在阀杆填料函"
+    },
+    {
+     "index": 5,
+     "x": 0.557,
+     "y": 0.283,
+     "component": "flange",
+     "confidence": 0.91,
+     "insulated": false,
+     "occluded": false,
+     "note": "上层中央阀右侧连接法兰接缝"
+    },
+    {
+     "index": 6,
+     "x": 0.639,
+     "y": 0.282,
+     "component": "flange",
+     "confidence": 0.93,
+     "insulated": false,
+     "occluded": false,
+     "note": "上层竖向支管与主管连接处法兰接缝"
+    },
+    {
+     "index": 7,
+     "x": 0.714,
+     "y": 0.283,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "上层管线可见法兰接缝"
+    },
+    {
+     "index": 8,
+     "x": 0.76,
+     "y": 0.268,
+     "component": "valve",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "上层右侧阀门，标在阀杆填料函"
+    },
+    {
+     "index": 9,
+     "x": 0.823,
+     "y": 0.283,
+     "component": "flange",
+     "confidence": 0.93,
+     "insulated": false,
+     "occluded": false,
+     "note": "上层右侧阀门右端法兰接缝"
+    },
+    {
+     "index": 10,
+     "x": 0.639,
+     "y": 0.47,
+     "component": "flange",
+     "confidence": 0.91,
+     "insulated": false,
+     "occluded": false,
+     "note": "竖向支管下段法兰接缝"
+    },
+    {
+     "index": 11,
+     "x": 0.136,
+     "y": 0.64,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "下层左侧阀门左端法兰接缝"
+    },
+    {
+     "index": 12,
+     "x": 0.201,
+     "y": 0.62,
+     "component": "valve",
+     "confidence": 0.97,
+     "insulated": false,
+     "occluded": false,
+     "note": "下层左侧阀门，标在阀杆填料函"
+    },
+    {
+     "index": 13,
+     "x": 0.257,
+     "y": 0.64,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "下层左侧阀门右端法兰接缝"
+    },
+    {
+     "index": 14,
+     "x": 0.455,
+     "y": 0.64,
+     "component": "flange",
+     "confidence": 0.93,
+     "insulated": false,
+     "occluded": false,
+     "note": "下层管线可见法兰接缝"
+    },
+    {
+     "index": 15,
+     "x": 0.718,
+     "y": 0.64,
+     "component": "flange",
+     "confidence": 0.93,
+     "insulated": false,
+     "occluded": false,
+     "note": "下层右侧阀门左端法兰接缝"
+    },
+    {
+     "index": 16,
+     "x": 0.76,
+     "y": 0.62,
+     "component": "valve",
+     "confidence": 0.97,
+     "insulated": false,
+     "occluded": false,
+     "note": "下层右侧阀门，标在阀杆填料函"
+    },
+    {
+     "index": 17,
+     "x": 0.823,
+     "y": 0.64,
+     "component": "flange",
+     "confidence": 0.93,
+     "insulated": false,
+     "occluded": false,
+     "note": "下层右侧阀门右端法兰接缝"
+    },
+    {
+     "index": 18,
+     "x": 0.639,
+     "y": 0.751,
+     "component": "flange",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "下层竖向支管与阀门连接处法兰接缝"
+    },
+    {
+     "index": 19,
+     "x": 0.639,
+     "y": 0.805,
+     "component": "valve",
+     "confidence": 0.97,
+     "insulated": false,
+     "occluded": false,
+     "note": "竖向支管下端阀门，标在阀杆填料函"
+    },
+    {
+     "index": 20,
+     "x": 0.639,
+     "y": 0.894,
+     "component": "flange",
+     "confidence": 0.91,
+     "insulated": false,
+     "occluded": false,
+     "note": "竖向阀门下方端部法兰接缝，连接盲端"
+    },
+    {
+     "index": 21,
+     "x": 0.647,
+     "y": 0.95,
+     "component": "open_ended",
+     "confidence": 0.94,
+     "insulated": false,
+     "occluded": false,
+     "note": "竖向支管末端盲端"
+    }
+   ]
+  },
+  {
+   "name": "syn-029",
+   "scene": "取样点（逆光）：根部球阀、活接、取样针阀、主管法兰",
+   "gt": 8,
+   "pred": 7,
+   "matched": 6,
+   "on_component": 3,
+   "type_ok": 6,
+   "by_type": {
+    "connector": [
+     3,
+     5
+    ],
+    "flange": [
+     1,
+     1
+    ],
+    "sampling": [
+     1,
+     1
+    ],
+    "valve": [
+     1,
+     1
+    ]
+   },
+   "by_flag": {},
+   "latency_ms": 17245,
+   "tokens": 6304,
+   "predicted": [
+    {
+     "index": 0,
+     "x": 0.462,
+     "y": 0.299,
+     "component": "valve",
+     "confidence": 0.97,
+     "insulated": false,
+     "occluded": false,
+     "note": "取样支管阀门阀杆填料函"
+    },
+    {
+     "index": 1,
+     "x": 0.203,
+     "y": 0.387,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "主管两片法兰的接合缝"
+    },
+    {
+     "index": 2,
+     "x": 0.562,
+     "y": 0.371,
+     "component": "connector",
+     "confidence": 0.9,
+     "insulated": false,
+     "occluded": false,
+     "note": "阀门下游螺纹活接头"
+    },
+    {
+     "index": 3,
+     "x": 0.626,
+     "y": 0.373,
+     "component": "connector",
+     "confidence": 0.89,
+     "insulated": false,
+     "occluded": false,
+     "note": "通往弯头的六角螺纹接头"
+    },
+    {
+     "index": 4,
+     "x": 0.737,
+     "y": 0.467,
+     "component": "connector",
+     "confidence": 0.9,
+     "insulated": false,
+     "occluded": false,
+     "note": "弯头下方管接头"
+    },
+    {
+     "index": 5,
+     "x": 0.737,
+     "y": 0.539,
+     "component": "sampling",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "支管末端取样阀"
+    },
+    {
+     "index": 6,
+     "x": 0.737,
+     "y": 0.666,
+     "component": "open_ended",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "取样阀下方敞开的管口"
+    }
+   ]
+  },
+  {
+   "name": "syn-030",
+   "scene": "泵密封冲洗管线特写：螺纹接头、活接、针阀",
+   "gt": 12,
+   "pred": 16,
+   "matched": 12,
+   "on_component": 11,
+   "type_ok": 12,
+   "by_type": {
+    "connector": [
+     6,
+     6
+    ],
+    "flange": [
+     3,
+     3
+    ],
+    "pump": [
+     1,
+     1
+    ],
+    "valve": [
+     2,
+     2
+    ]
+   },
+   "by_flag": {
+    "occluded": [
+     1,
+     1
+    ],
+    "small": [
+     8,
+     8
+    ]
+   },
+   "latency_ms": 29744,
+   "tokens": 3395,
+   "predicted": [
+    {
+     "index": 0,
+     "x": 0.383,
+     "y": 0.077,
+     "component": "connector",
+     "confidence": 0.78,
+     "insulated": false,
+     "occluded": true,
+     "note": "上方细管接入设备的螺纹接口，接口部分被法兰边缘挡住"
+    },
+    {
+     "index": 1,
+     "x": 0.435,
+     "y": 0.076,
+     "component": "connector",
+     "confidence": 0.95,
+     "insulated": false,
+     "occluded": false,
+     "note": "上方细管的直通接头"
+    },
+    {
+     "index": 2,
+     "x": 0.231,
+     "y": 0.145,
+     "component": "flange",
+     "confidence": 0.99,
+     "insulated": false,
+     "occluded": false,
+     "note": "左上方泵口两片法兰的接合缝"
+    },
+    {
+     "index": 3,
+     "x": 0.789,
+     "y": 0.179,
+     "component": "valve",
+     "confidence": 0.85,
+     "insulated": false,
+     "occluded": true,
+     "note": "背景手轮阀的阀杆入盖处，部分被支架遮挡"
+    },
+    {
+     "index": 4,
+     "x": 0.536,
+     "y": 0.238,
+     "component": "connector",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "三通上端的细管卡套接头"
+    },
+    {
+     "index": 5,
+     "x": 0.596,
+     "y": 0.22,
+     "component": "valve",
+     "confidence": 0.97,
+     "insulated": false,
+     "occluded": false,
+     "note": "黑色手轮下方的阀杆填料函"
+    },
+    {
+     "index": 6,
+     "x": 0.789,
+     "y": 0.211,
+     "component": "flange",
+     "confidence": 0.82,
+     "insulated": false,
+     "occluded": false,
+     "note": "背景手轮阀的阀盖与阀体法兰接合缝"
+    },
+    {
+     "index": 7,
+     "x": 0.537,
+     "y": 0.316,
+     "component": "connector",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "三通下端的细管卡套接头"
+    },
+    {
+     "index": 8,
+     "x": 0.565,
+     "y": 0.275,
+     "component": "connector",
+     "confidence": 0.97,
+     "insulated": false,
+     "occluded": false,
+     "note": "三通右侧与小阀之间的接头"
+    },
+    {
+     "index": 9,
+     "x": 0.735,
+     "y": 0.279,
+     "component": "flange",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "背景手轮阀左端法兰接合缝"
+    },
+    {
+     "index": 10,
+     "x": 0.858,
+     "y": 0.281,
+     "component": "flange",
+     "confidence": 0.96,
+     "insulated": false,
+     "occluded": false,
+     "note": "背景手轮阀右端法兰接合缝"
+    },
+    {
+     "index": 11,
+     "x": 0.453,
+     "y": 0.463,
+     "component": "connector",
+     "confidence": 0.8,
+     "insulated": false,
+     "occluded": false,
+     "note": "下方弯头旋入泵端盖的接口"
+    },
+    {
+     "index": 12,
+     "x": 0.491,
+     "y": 0.441,
+     "component": "connector",
+     "confidence": 0.97,
+     "insulated": false,
+     "occluded": false,
+     "note": "下方弯头与细管之间的卡套接头"
+    },
+    {
+     "index": 13,
+     "x": 0.331,
+     "y": 0.695,
+     "component": "other",
+     "confidence": 0.91,
+     "insulated": false,
+     "occluded": false,
+     "note": "蓝色泵壳与螺栓紧固端盖的静密封接合缝"
+    },
+    {
+     "index": 14,
+     "x": 0.422,
+     "y": 0.682,
+     "component": "other",
+     "confidence": 0.72,
+     "insulated": false,
+     "occluded": false,
+     "note": "泵端盖与轴封座之间可见的环形接合缝"
+    },
+    {
+     "index": 15,
+     "x": 0.504,
+     "y": 0.668,
+     "component": "pump",
+     "confidence": 0.98,
+     "insulated": false,
+     "occluded": false,
+     "note": "泵侧转轴进入轴封压盖的环形界面"
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "at": "2026-12-21T20:03:55+08:00",
+  "avg_latency_ms": 33385,
+  "avg_tokens": 5190,
+  "by_flag": {
+   "insulated": [
+    1,
+    5
+   ],
+   "occluded": [
+    15,
+    20
+   ],
+   "small": [
+    100,
+    133
+   ]
+  },
+  "by_type": {
+   "agitator": [
+    1,
+    1
+   ],
+   "compressor": [
+    2,
+    3
+   ],
+   "connector": [
+    37,
+    51
+   ],
+   "flange": [
+    184,
+    239
+   ],
+   "open_ended": [
+    21,
+    26
+   ],
+   "pump": [
+    7,
+    7
+   ],
+   "relief": [
+    3,
+    3
+   ],
+   "sampling": [
+    2,
+    2
+   ],
+   "valve": [
+    44,
+    73
+   ]
+  },
+  "failed": 0,
+  "gt": 405,
+  "images": 30,
+  "matched": 301,
+  "model": "gpt-6.2-sol",
+  "on_component": 0.8604651162790697,
+  "on_component_radius": 0.02,
+  "precision": 0.6417910447761194,
+  "pred": 469,
+  "prompt_version": "mark-2026.12.1",
+  "radius": 0.035,
+  "recall": 0.7432098765432099,
+  "type_accuracy": 0.9568106312292359
+ }
+}

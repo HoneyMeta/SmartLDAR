@@ -1,0 +1,233 @@
+# 法规参数库：国家标准
+#
+# 每个数值都带标准号和条款号，按生态环境部官网原文（各标准的 url）核对（2026-12-21）。
+# 不要在这里写没有原文出处的数值；地方标准放到标准包里（packs/，商业版省级包的核对记录见 docs/pro/provincial-standards.md）。
+#
+# 物料类别（medium_class）与 HJ 1230 6.3.1 的对应关系：
+#   gas             气体   → 气态 VOCs 物料
+#   volatile_liquid 轻液   → 挥发性有机液体
+#   other_liquid    重液   → 液态 VOCs 物料中的“其他”
+# 比较方式（comparator）：gt = “超过”（等于认定浓度不算泄漏）；ge = “大于等于”。
+
+version: "2026.12.1"
+
+standards:
+  - key: GB37822
+    code: "GB 37822—2019"
+    title: 挥发性有机物无组织排放控制标准
+    text: 发布稿
+    url: https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/dqhjbh/dqgdwrywrwpfbz/201906/t20190606_705905.shtml
+    effective: {new: "2019-07-01", existing: "2020-07-01"}
+    point_threshold: {value: 2000, clause: "8.1", note: "密封点≥2 000 个应开展泄漏检测与修复"}
+    leak:
+      comparator: gt
+      clause: "8.2 b)、表 1"
+      values:
+        # 废气收集系统处于正压状态的输送管道组件密封点：泄漏检测值不应超过 500（10.2.3）
+        - {medium_class: gas, when: "special:exhaust_duct", clause: "10.2.3", general: 500, key_region: 500}
+        - {medium_class: volatile_liquid, when: "special:exhaust_duct", clause: "10.2.3", general: 500, key_region: 500}
+        - {medium_class: other_liquid, when: "special:exhaust_duct", clause: "10.2.3", general: 500, key_region: 500}
+        - {medium_class: gas, general: 5000, key_region: 2000}
+        - {medium_class: volatile_liquid, general: 5000, key_region: 2000}
+        - {medium_class: other_liquid, general: 2000, key_region: 500}
+      visible_leak: {clause: "8.2 a)", text: 密封点存在渗液、滴液等可见的泄漏现象}
+    frequency:
+      - components: [pump, compressor, agitator, valve, open_ended, relief, sampling]
+        months: 6
+        clause: "8.3.1 b)"
+        text: 至少每 6 个月检测一次
+      - components: [flange, connector, other]
+        months: 12
+        clause: "8.3.1 c)"
+        text: 至少每 12 个月检测一次
+    visual: {days: 7, clause: "8.3.1 a)", scope: 全部密封点}
+    initial: {days: 90, clause: "8.3.1 e)", text: 初次启用或检维修后 90 d 内检测}
+    relief_after_release: {workdays: 5, clause: "8.3.1 d)", text: 直接排放的泄压设备泄压后 5 个工作日内检测}
+    repair:
+      first_days: 5
+      complete_days: 15
+      clause: "8.4.1"
+      delay_clause: "8.4.2"
+      delay_text: 延迟修复方案报生态环境主管部门备案，并于下次停车（工）检修期间完成修复
+      delay_conditions: [装置停车（工）条件下才能修复, 立即修复存在安全风险, 其他特殊情况]
+    record_years: {value: 3, clause: "8.5"}
+    spot_check: {sample_max: 100, leak_points_over: 2, clause: "13.4 c)"}
+    positive_pressure_duct: {limit: 500, clause: "10.2.3", comparator: gt}
+
+  - key: GB31570
+    code: "GB 31570—2015（含 2024 年修改单）"
+    title: 石油炼制工业污染物排放标准
+    text: 含 2024 年修改单正式文本
+    url: https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/dqhjbh/dqgdwrywrwpfbz/201505/t20150505_300609.shtml
+    effective: {new: "2015-07-01", existing: "2017-07-01", amendment_2024: "2024-07-01"}
+    point_threshold: {value: 0, clause: "5.3", note: 5.3 节未设密封点数量门槛}
+    leak: &gb3157x_leak
+      comparator: ge
+      clause: "5.3.4"
+      values:
+        - {medium_class: gas, general: 2000, key_region: 2000}
+        - {medium_class: volatile_liquid, general: 2000, key_region: 2000}
+        - {medium_class: other_liquid, general: 500, key_region: 500}
+    frequency: &gb3157x_freq
+      - components: [pump, compressor, valve, open_ended, sampling]
+        months: 3
+        clause: "5.3.3 a)"
+        text: 每 3 个月检测一次
+      - components: [relief]
+        media: [gas]
+        months: 3
+        clause: "5.3.3 a)"
+        text: 气体/蒸气泄压设备每 3 个月检测一次
+      - components: [flange, connector, other]
+        months: 6
+        clause: "5.3.3 b)"
+        text: 每 6 个月检测一次
+      - components: [agitator]
+        months: 3
+        clause: "5.3.2"
+        assumption: true
+        text: 5.3.2 未列搅拌器；按 3 个月组取值（就严），可在企业参数中调整
+      - components: [relief]
+        media: [light_liquid, heavy_liquid]
+        months: 3
+        clause: "5.3.3 a)"
+        assumption: true
+        text: 原文只写“气体/蒸气泄压设备”；液体泄压设备按 3 个月组取值（就严），可在企业参数中调整
+    extension: {after_periods: 3, max_factor: 2, clause: "5.3.3 e)", text: 同一密封点连续三个检测周期无泄漏的，检测周期可延长且最多延长一倍；再出现泄漏恢复原频次}
+    exemption_low_voc_liquid: {below: 0.10, clause: "5.3.3 f)"}
+    visual: {days: 7, clause: "5.3.3 d)", scope: 挥发性有机液体流经的设备和管线组件}
+    initial: {days: 30, clause: "5.3.3 c)", text: 初次开工开始运转的设备和管线组件开工后 30 d 内第一次检测}
+    repair: &gb3157x_repair
+      first_days: 5
+      complete_days: 15
+      clause: "5.3.5 a)、b)"
+      delay_clause: "5.3.5 c)"
+      delay_text: 在不关闭工艺单元的条件下 15 d 内维修技术上不可行的，可以延迟维修，但不应晚于最近一个停工期
+      delay_conditions: [不关闭工艺单元则 15 d 内维修技术上不可行]
+    record_years: {value: 1, clause: "5.3.6"}
+    spot_check: {sample_max: 100, leak_points_over: 2, unidentified_max: 0, unidentified_ratio: 0.0005, clause: "7.3 c)"}
+
+  - key: GB31571
+    code: "GB 31571—2015（含 2024 年修改单）"
+    title: 石油化学工业污染物排放标准
+    text: 含 2024 年修改单正式文本
+    url: https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/dqhjbh/dqgdwrywrwpfbz/201505/t20150505_300663.shtml
+    effective: {new: "2015-07-01", existing: "2017-07-01", amendment_2024: "2024-07-01"}
+    point_threshold: {value: 0, clause: "5.3", note: 5.3 节未设密封点数量门槛}
+    leak: *gb3157x_leak
+    frequency: *gb3157x_freq
+    extension: {after_periods: 3, max_factor: 2, clause: "5.3.3 e)", text: 同一密封点连续三个检测周期无泄漏的，检测周期可延长且最多延长一倍；再出现泄漏恢复原频次}
+    exemption_low_voc_liquid: {below: 0.10, clause: "5.3.3 f)"}
+    visual: {days: 7, clause: "5.3.3 d)", scope: 挥发性有机液体流经的设备和管线组件}
+    initial: {days: 30, clause: "5.3.3 c)", text: 初次开工开始运转的设备和管线组件开工后 30 d 内第一次检测}
+    repair: *gb3157x_repair
+    record_years: {value: 1, clause: "5.3.6"}
+    spot_check: {sample_max: 100, leak_points_over: 2, unidentified_max: 0, unidentified_ratio: 0.0005, clause: "7.3 c)"}
+
+  - key: GB31572
+    code: "GB 31572—2015（含 2024 年修改单）"
+    title: 合成树脂工业污染物排放标准
+    text: 含 2024 年修改单正式文本
+    url: https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/dqhjbh/dqgdwrywrwpfbz/201505/t20150505_300691.shtml
+    effective: {new: "2015-07-01", existing: "2017-07-01", amendment_2024: "2024-07-01"}
+    point_threshold: {value: 0, clause: "5.3", note: 5.3 节未设密封点数量门槛}
+    leak: *gb3157x_leak
+    frequency: *gb3157x_freq
+    extension: {after_periods: 3, max_factor: 2, clause: "5.3.3 e)", text: 同一密封点连续三个检测周期无泄漏的，检测周期可延长且最多延长一倍；再出现泄漏恢复原频次}
+    exemption_low_voc_liquid: {below: 0.10, clause: "5.3.3 f)"}
+    visual: {days: 7, clause: "5.3.3 d)", scope: 挥发性有机液体流经的设备和管线组件}
+    initial: {days: 30, clause: "5.3.3 c)", text: 初次开工开始运转的设备和管线组件开工后 30 d 内第一次检测}
+    repair: *gb3157x_repair
+    record_years: {value: 1, clause: "5.3.6"}
+    spot_check: {sample_max: 100, leak_points_over: 2, unidentified_max: 0, unidentified_ratio: 0.0005, clause: "7.3 c)"}
+
+  - key: GB37823
+    code: "GB 37823—2019"
+    title: 制药工业大气污染物排放标准
+    text: 发布稿
+    url: https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/dqhjbh/dqgdwrywrwpfbz/201906/t20190606_705913.shtml
+    effective: {new: "2019-07-01", existing: "2020-07-01"}
+    inherit: GB37822
+    inherit_clause: "5.5"
+    note: 5.5 规定“具体要求应符合 GB 37822 规定”；是否适用 GB 37822 8.1 的 2000 点门槛原文未明说，由使用单位判断
+
+  - key: GB37824
+    code: "GB 37824—2019"
+    title: 涂料、油墨及胶粘剂工业大气污染物排放标准
+    text: 发布稿
+    url: https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/dqhjbh/dqgdwrywrwpfbz/201906/t20190606_705916.shtml
+    effective: {new: "2019-07-01", existing: "2020-07-01"}
+    inherit: GB37822
+    inherit_clause: "5.5"
+    note: 5.5 规定“具体要求应符合 GB 37822 规定”；是否适用 GB 37822 8.1 的 2000 点门槛原文未明说，由使用单位判断
+
+  - key: GB39728
+    code: "GB 39728—2020"
+    title: 陆上石油天然气开采工业大气污染物排放标准
+    text: 发布稿
+    url: https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/dqhjbh/dqgdwrywrwpfbz/202012/t20201225_814811.shtml
+    effective: {new: "2021-01-01", existing: "2023-01-01"}
+    inherit: GB37822
+    inherit_clause: "5.5.2、5.5.4"
+    note: 只适用于重点地区油气集中处理站、天然气处理厂、储油库（5.5.1）；组件种类、检测、修复、记录按 GB 37822
+    point_threshold: {value: 2000, clause: "5.5.1", note: 仅重点地区三类场站，密封点≥2000 个}
+    leak:
+      comparator: gt
+      clause: "5.5.3 b)、表 4"
+      values:
+        - {medium_class: gas, key_region: 2000}
+        - {medium_class: volatile_liquid, key_region: 2000}
+        - {medium_class: other_liquid, key_region: 500}
+
+# HJ 1230—2021 技术指南：质量控制、修复复测、台账。各行业的泄漏认定和频次按上面的排放标准。
+hj1230:
+  code: "HJ 1230—2021"
+  url: https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/dqhjbh/xgbz/202201/t20220112_966774.shtml
+  instrument:
+    response_time_max_s: {value: 10, comparator: le, clause: "6.1.1.2"}
+    warmup_min: {value: 30, clause: "6.1.4.1"}
+    zero_abs_max: {value: 10, comparator: le, clause: "6.1.4.3"}
+    span_error_abs_max_pct: {value: 10, comparator: le, clause: "6.1.4.3 式(3)"}
+    drift_abs_max_pct: {value: 10, comparator: le, clause: "8.3.3 式(5)", text: "|Dr|>10% 时重新校准，并重测当日泄漏检测值落在 LDC 附近区间的密封点"}
+    cal_gas_low: {from_ldc_factor: 1.0, to_ldc_factor: 1.1, clause: "6.1.2.1"}
+    cal_gas_high: {from: 10000, to: 11000, clause: "6.1.2.1"}
+  response_factor:
+    no_correction_max: {value: 3, comparator: le, clause: "6.1.3.2 a)"}
+    correction_max: {value: 10, comparator: le, clause: "6.1.3.2 a) 式(2)", text: "3＜RFm≤10 时 SVm = SV × RFm"}
+    mixture_formula: {clause: "6.1.3.1 b) 式(1)", text: "RFm = 1 / Σ(xi / RFi)"}
+  background:
+    per_unit_per_day_min: {value: 1, clause: "6.1.5.2"}
+    points_min: {value: 5, clause: "6.1.5.2"}
+    distance_cm_min: {value: 25, comparator: ge, clause: "6.1.5.2"}
+    deviation_pct: {value: 300, comparator: ge, clause: "6.1.5.2", text: 仪器示值与环境本底值的差值达到或超过本底值的 ±300% 时，按 HJ 733 测该密封点或群组的本底值}
+  weather:
+    wind_max_ms: {value: 8, comparator: gt, clause: "6.1.5.1", text: 雨雪或地面风速超过 8 m/s 不应进行室外检测}
+  retest:
+    days: {value: 5, clause: "7.3", text: 首次尝试维修或实质性维修后 5 日内完成复测}
+    delayed_after_restart_days: {value: 15, clause: "7.3", text: 停工检修期间维修的延迟修复泄漏点，开工稳定后 15 日内复测}
+    probe_speed_cms_max: {value: 3, clause: "7.3"}
+  repair:
+    first_days: {value: 5, clause: "7.1"}
+    complete_days: {value: 15, clause: "7.1"}
+    delay_clause: "7.2"
+    delay_text: 延迟修复期间依据 6.4 的频次定期检测，并在下次停工检修结束前完成修复
+  inaccessible:
+    reach_over_m: {value: 2, clause: "5.7.1"}
+    hazard_radius_m: {value: 5, clause: "5.7.2"}
+    oxygen_pct: {below: 19.5, above: 23.5, clause: "5.7.2"}
+    new_unit_ratio_max: {value: 0.03, comparator: le, clause: "5.7.3", text: 新、改、扩建装置不可达密封点数量不宜超过本装置密封点数量的 3%}
+  group:
+    points_max: {value: 30, clause: "5.9.1"}
+    small_unit_points_max: {value: 1000, clause: "5.9.2"}
+  exemption_short_contact_days: {value: 15, clause: "5.3"}
+  record_years: {value: 3, clause: "8.4.1"}
+  # 2026 修改单征求意见稿：台账留存 5 年（编制说明），非现行条文
+  record_years_draft_2026: {value: 5, source: 环办标征函〔2026〕33号 附件3 编制说明}
+
+# 泄漏检测值的计算链：不是任何一项标准的单一公式，由以下条款推出（标注为推论）
+sv_chain:
+  inference: true
+  steps:
+    - {step: net, text: "净值 = 仪器示值 − 环境本底值", clause: "GB 37822 3.14；HJ 1230 3.15"}
+    - {step: dilution, text: "熄火稀释后：SV' = n × SV", clause: "HJ 1230 6.1.6 式(4)"}
+    - {step: rf, text: "3＜RFm≤10 时 SVm = SV × RFm；RFm≤3 不修正；RFm＞10 需更换校准气", clause: "HJ 1230 6.1.3.2 式(2)"}

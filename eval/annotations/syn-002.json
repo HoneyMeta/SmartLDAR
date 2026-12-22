@@ -1,0 +1,19 @@
+{"image": "syn-002.jpg", "width": 1536, "height": 1024, "scene": "阀组（分配集合管）：五条支线各一台法兰闸阀，集合管端头盲板", "source": "Image 2.6 合成", "annotator": "大模型标注，叠图逐点复核（非人工）",
+ "points":[
+  {"component": "valve", "x": 0.117, "y": 0.332, "insulated": false, "occluded": false, "small": false, "note": "1号闸阀盘根"},
+  {"component": "flange", "x": 0.204, "y": 0.453, "insulated": false, "occluded": false, "small": false, "note": "1号阀后侧（集合管侧）法兰"},
+  {"component": "flange", "x": 0.118, "y": 0.476, "insulated": false, "occluded": false, "small": false, "note": "1号阀前侧法兰"},
+  {"component": "valve", "x": 0.29, "y": 0.365, "insulated": false, "occluded": false, "small": false, "note": "2号闸阀盘根"},
+  {"component": "flange", "x": 0.382, "y": 0.477, "insulated": false, "occluded": false, "small": false, "note": "2号阀后侧法兰"},
+  {"component": "flange", "x": 0.286, "y": 0.493, "insulated": false, "occluded": false, "small": false, "note": "2号阀前侧法兰"},
+  {"component": "valve", "x": 0.475, "y": 0.39, "insulated": false, "occluded": false, "small": false, "note": "3号闸阀盘根"},
+  {"component": "flange", "x": 0.566, "y": 0.505, "insulated": false, "occluded": false, "small": false, "note": "3号阀后侧法兰"},
+  {"component": "flange", "x": 0.467, "y": 0.53, "insulated": false, "occluded": false, "small": false, "note": "3号阀前侧法兰"},
+  {"component": "valve", "x": 0.652, "y": 0.41, "insulated": false, "occluded": false, "small": false, "note": "4号闸阀盘根"},
+  {"component": "flange", "x": 0.725, "y": 0.535, "insulated": false, "occluded": true, "small": false, "note": "4号阀后侧法兰，部分被阀体挡"},
+  {"component": "flange", "x": 0.637, "y": 0.56, "insulated": false, "occluded": false, "small": false, "note": "4号阀前侧法兰"},
+  {"component": "valve", "x": 0.837, "y": 0.45, "insulated": false, "occluded": false, "small": false, "note": "5号闸阀盘根"},
+  {"component": "flange", "x": 0.758, "y": 0.549, "insulated": false, "occluded": true, "small": false, "note": "5号阀后侧法兰，大部分被阀体挡"},
+  {"component": "flange", "x": 0.823, "y": 0.603, "insulated": false, "occluded": false, "small": false, "note": "5号阀前侧法兰"},
+  {"component": "flange", "x": 0.972, "y": 0.325, "insulated": false, "occluded": false, "small": false, "note": "集合管端头盲板"}
+ ]}

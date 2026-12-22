@@ -1,0 +1,22 @@
+SmartLDAR (蜂元智能LDAR)
+Copyright (C) 2026 蜂元科技（郑州）有限责任公司 (HoneyMeta Technology (Zhengzhou) Co., Ltd.)
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General
+Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any
+later version. See LICENSE.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
+warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for more
+details.
+
+A commercial license without the AGPL obligations is available from the copyright holder: see COMMERCIAL-LICENSE.md,
+dev@honeymeta.com, https://www.honeymeta.com.
+
+Names, logo and artwork. "HoneyMeta", "蜂元", "SmartLDAR" and "蜂元智能LDAR" and the SmartLDAR logo are trademarks
+of the copyright holder. The AGPL licenses the software; it grants no right to use these names or the logo for other
+products or services. The illustrations in web/src/assets/art/ and docs/images/ (banners, sign-in and empty-state
+artwork, architecture figures) are not covered by the AGPL: you may use them in unmodified copies of SmartLDAR and in
+material about it. If you distribute a modified version, or offer one over a network, give it your own name and logo
+and replace these illustrations; you may still say truthfully that it is based on SmartLDAR.
+
+SmartLDAR includes or depends on third-party components; see THIRD-PARTY-NOTICES.md.

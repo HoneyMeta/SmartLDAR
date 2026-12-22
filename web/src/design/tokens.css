@@ -1,0 +1,223 @@
+/* SmartLDAR design tokens (--sl-*). Light theme on :root, dark theme on html.dark.
+   Pages use these variables, never literal colours; Element Plus is themed from them below.
+   --sl-scale grows type, spacing and the shell on large screens (end of file). */
+:root {
+  --sl-scale: 1;
+
+  /* surfaces */
+  --sl-canvas: #f1f6f8;
+  --sl-surface: #ffffff;
+  --sl-surface-2: #f6f9fa;
+  --sl-surface-3: #eaf1f3;
+  --sl-glass: rgba(255, 255, 255, 0.74);
+  --sl-glass-strong: rgba(255, 255, 255, 0.92);
+  --sl-glass-blur: saturate(160%) blur(12px);
+  --sl-grid-line: rgba(0, 110, 120, 0.05);
+  --sl-kbd-bg: #ffffff;
+
+  /* lines */
+  --sl-border: #dfe7ea;
+  --sl-border-strong: #c5d2d7;
+  --sl-hairline: #edf2f4;
+
+  /* text */
+  --sl-text: #14262b;
+  --sl-text-2: #3e5359;
+  --sl-text-3: #6a7d83;
+
+  /* brand: teal primary, cyan data, amber for the leak point and small accents */
+  --sl-primary: #006e78;
+  --sl-primary-hover: #0b7f89;
+  --sl-primary-press: #005860;
+  --sl-primary-text: #006e78;
+  --sl-primary-soft: #e3f1f2;
+  --sl-cyan: #13a8b4;
+  --sl-amber: #e8912d;
+  --sl-amber-soft: #fdf1e2;
+  --sl-mark-cell: #006e78;
+  --sl-mark-vapour: #1aa5af;
+  --sl-mark-leak: #e8912d;
+
+  /* AI: one thin gradient marks anything the model does */
+  --sl-ai-grad: linear-gradient(120deg, #0fb3bf 0%, #1f80d6 55%, #7a5cf0 100%);
+  --sl-ai-soft: linear-gradient(120deg, rgba(15, 179, 191, 0.1), rgba(31, 128, 214, 0.07) 55%, rgba(122, 92, 240, 0.1));
+  --sl-ai-ink: #3b55c9;
+
+  /* status: always shown with an icon or a word as well as the colour */
+  --sl-ok: #138a5b;
+  --sl-ok-soft: #e4f5ed;
+  --sl-ok-ink: #0c6b46;
+  --sl-warn: #b7650b;
+  --sl-warn-soft: #fdf0dc;
+  --sl-warn-ink: #8f4c06;
+  --sl-leak: #d0342c;
+  --sl-leak-soft: #fde8e6;
+  --sl-leak-ink: #a8231d;
+  --sl-off: #8a979c;
+  --sl-off-soft: #eef2f3;
+  --sl-info: #1f7fd6;
+  --sl-info-soft: #e6f0fb;
+
+  /* older names still used by some pages */
+  --sl-muted: var(--sl-text-3);
+  --sl-bg: var(--sl-canvas);
+  --sl-header: var(--sl-surface);
+  --sl-notice-bg: #fff8eb;
+  --sl-notice-border: #f6d9a8;
+  --sl-notice-text: #8f4c06;
+
+  /* type */
+  --sl-font: 'HarmonyOS Sans SC', 'MiSans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --sl-font-num: 'Bahnschrift', 'DIN Alternate', 'Segoe UI', var(--sl-font);
+  --sl-font-mono: ui-monospace, 'Cascadia Mono', 'JetBrains Mono', Consolas, monospace;
+  --sl-fs-2xs: calc(11px * var(--sl-scale));
+  --sl-fs-xs: calc(12px * var(--sl-scale));
+  --sl-fs-sm: calc(13px * var(--sl-scale));
+  --sl-fs-md: calc(14px * var(--sl-scale));
+  --sl-fs-lg: calc(16px * var(--sl-scale));
+  --sl-fs-xl: calc(20px * var(--sl-scale));
+  --sl-fs-2xl: calc(26px * var(--sl-scale));
+  --sl-fs-3xl: calc(32px * var(--sl-scale));
+
+  /* spacing (multiples of 4), radii, elevation, focus */
+  --sl-sp-1: calc(4px * var(--sl-scale));
+  --sl-sp-2: calc(8px * var(--sl-scale));
+  --sl-sp-3: calc(12px * var(--sl-scale));
+  --sl-sp-4: calc(16px * var(--sl-scale));
+  --sl-sp-5: calc(20px * var(--sl-scale));
+  --sl-sp-6: calc(24px * var(--sl-scale));
+  --sl-sp-7: calc(32px * var(--sl-scale));
+  --sl-sp-8: calc(40px * var(--sl-scale));
+  --sl-gap: calc(16px * var(--sl-scale));
+  --sl-r-xs: 4px;
+  --sl-r-sm: 6px;
+  --sl-r-md: 8px;
+  --sl-r-lg: 12px;
+  --sl-r-pill: 999px;
+  --sl-e1: 0 1px 2px rgba(16, 44, 52, 0.05), 0 1px 1px rgba(16, 44, 52, 0.03);
+  --sl-e2: 0 6px 18px rgba(16, 44, 52, 0.08), 0 1px 3px rgba(16, 44, 52, 0.05);
+  --sl-e3: 0 18px 44px rgba(16, 44, 52, 0.16), 0 2px 6px rgba(16, 44, 52, 0.06);
+  --sl-focus: 0 0 0 3px rgba(0, 110, 120, 0.22);
+
+  /* motion (all zero when the system asks for reduced motion) */
+  --sl-dur-1: 120ms;
+  --sl-dur-2: 200ms;
+  --sl-dur-3: 320ms;
+  --sl-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* shell */
+  --sl-top-h: calc(52px * var(--sl-scale));
+  --sl-nav-w: calc(232px * var(--sl-scale));
+  --sl-nav-w-collapsed: 60px;
+  --sl-status-h: calc(26px * var(--sl-scale));
+  --sl-dock-tab-w: 30px;
+  --sl-z-shell: 2000;
+
+  /* Element Plus */
+  --el-color-primary: #006e78;
+  --el-color-primary-light-3: #4c9aa0;
+  --el-color-primary-light-5: #80b6bc;
+  --el-color-primary-light-7: #b2d4d6;
+  --el-color-primary-light-8: #cce2e4;
+  --el-color-primary-light-9: #e6f0f2;
+  --el-color-primary-dark-2: #005860;
+  --el-color-success: #138a5b;
+  --el-color-danger: #d0342c;
+  --el-color-error: #d0342c;
+  --el-font-family: var(--sl-font);
+  --el-border-radius-base: 6px;
+  --el-border-radius-small: 4px;
+  --el-bg-color-page: var(--sl-canvas);
+  --el-text-color-primary: var(--sl-text);
+  --el-text-color-regular: var(--sl-text-2);
+  --el-text-color-secondary: var(--sl-text-3);
+  --el-border-color: var(--sl-border);
+  --el-border-color-light: var(--sl-hairline);
+  --el-border-color-lighter: var(--sl-hairline);
+  --el-fill-color-light: var(--sl-surface-2);
+  --el-fill-color-lighter: var(--sl-surface-2);
+
+  color-scheme: light;
+  font-family: var(--sl-font);
+}
+
+html.dark {
+  --sl-canvas: #0f1517;
+  --sl-surface: #172023;
+  --sl-surface-2: #1c272a;
+  --sl-surface-3: #233135;
+  --sl-glass: rgba(23, 32, 35, 0.76);
+  --sl-glass-strong: rgba(21, 29, 32, 0.94);
+  --sl-grid-line: rgba(76, 195, 203, 0.05);
+  --sl-kbd-bg: #1c272a;
+  --sl-border: #2a383c;
+  --sl-border-strong: #3a4c51;
+  --sl-hairline: #223034;
+  --sl-text: #e3ecee;
+  --sl-text-2: #b5c3c7;
+  --sl-text-3: #8fa0a6;
+  --sl-primary: #15979f;
+  --sl-primary-hover: #1ca8b1;
+  --sl-primary-press: #11838a;
+  --sl-primary-text: #4cc3cb;
+  --sl-primary-soft: #14313a;
+  --sl-cyan: #3cc4ce;
+  --sl-amber: #f5a44a;
+  --sl-amber-soft: #33261a;
+  --sl-mark-cell: #3cbfc8;
+  --sl-mark-vapour: #86dfe5;
+  --sl-mark-leak: #f5a44a;
+  --sl-ai-grad: linear-gradient(120deg, #22c3ce 0%, #3c8ff0 55%, #9478ff 100%);
+  --sl-ai-soft: linear-gradient(120deg, rgba(34, 195, 206, 0.12), rgba(60, 143, 240, 0.09) 55%, rgba(148, 120, 255, 0.12));
+  --sl-ai-ink: #9db1ff;
+  --sl-ok: #3ccb8b;
+  --sl-ok-soft: #133126;
+  --sl-ok-ink: #6fe0ad;
+  --sl-warn: #f0a63a;
+  --sl-warn-soft: #33260f;
+  --sl-warn-ink: #fcc773;
+  --sl-leak: #f2665d;
+  --sl-leak-soft: #3a1c1a;
+  --sl-leak-ink: #ff9a92;
+  --sl-off: #7f8f94;
+  --sl-off-soft: #222c2f;
+  --sl-info: #5aa6f0;
+  --sl-info-soft: #16283a;
+  --sl-notice-bg: #2b2111;
+  --sl-notice-border: #6b4b12;
+  --sl-notice-text: #fcd38a;
+  --sl-e1: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --sl-e2: 0 6px 18px rgba(0, 0, 0, 0.35);
+  --sl-e3: 0 18px 44px rgba(0, 0, 0, 0.5);
+  --sl-focus: 0 0 0 3px rgba(76, 195, 203, 0.3);
+
+  --el-color-primary: #15979f;
+  --el-color-primary-light-3: #157279;
+  --el-color-primary-light-5: #145a5f;
+  --el-color-primary-light-7: #144145;
+  --el-color-primary-light-8: #143539;
+  --el-color-primary-light-9: #14282c;
+  --el-color-primary-dark-2: #44acb2;
+  --el-color-success: #3ccb8b;
+  --el-color-danger: #f2665d;
+  --el-color-error: #f2665d;
+  --el-bg-color: #172023;
+  --el-bg-color-page: #0f1517;
+  --el-bg-color-overlay: #1c272a;
+  --el-fill-color-blank: #172023;
+  --el-fill-color-light: #1c272a;
+  --el-fill-color-lighter: #1a2427;
+  color-scheme: dark;
+}
+
+/* Large screens: everything sized with the tokens grows together. */
+@media (min-width: 1800px) {
+  :root { --sl-scale: 1.125; }
+}
+@media (min-width: 2300px) {
+  :root { --sl-scale: 1.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --sl-dur-1: 0ms; --sl-dur-2: 0ms; --sl-dur-3: 0ms; }
+}

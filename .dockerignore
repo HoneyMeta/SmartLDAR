@@ -1,0 +1,13 @@
+# Keep the Docker build context small and free of local state: dependencies and build output are
+# produced inside the image, and local data, secrets and the mobile app are not needed.
+.git
+**/node_modules
+web/dist
+server/internal/webui/dist
+mobile
+eval/photos
+eval/runs
+dist
+deploy/.env
+**/.env
+**/*.log

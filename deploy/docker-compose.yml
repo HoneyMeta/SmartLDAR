@@ -1,0 +1,49 @@
+# 蜂元智能LDAR：单机部署（PostgreSQL + 服务端）。用法见 deploy/README.md。
+name: smartldar
+
+services:
+  db:
+    image: postgres:18-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: smartldar
+      POSTGRES_USER: smartldar
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?在 .env 里设置 DB_PASSWORD}
+      TZ: Asia/Shanghai
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartldar -d smartldar"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        WITH_PDF: ${WITH_PDF:-0}
+        VERSION: ${VERSION:-dev}
+    image: smartldar:${VERSION:-dev}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SMARTLDAR_DB_URL: postgres://smartldar:${DB_PASSWORD}@db:5432/smartldar?sslmode=disable
+      SMARTLDAR_PUBLIC_URL: ${PUBLIC_URL:-}
+      SMARTLDAR_SECURE_COOKIE: ${SECURE_COOKIE:-}
+      SMARTLDAR_AI_BASE_URL: ${AI_BASE_URL:-}
+      SMARTLDAR_AI_API_KEY: ${AI_API_KEY:-}
+      SMARTLDAR_AI_MODEL: ${AI_MODEL:-}
+      SMARTLDAR_AI_VISION_MODEL: ${AI_VISION_MODEL:-}
+      SMARTLDAR_AI_MONTHLY_TOKENS: ${AI_MONTHLY_TOKENS:-0}
+    volumes:
+      - appdata:/data
+    ports:
+      - "${HTTP_PORT:-18650}:18650"
+
+volumes:
+  pgdata:
+  appdata:

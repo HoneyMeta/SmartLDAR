@@ -1,0 +1,17 @@
+{"image": "syn-007.jpg", "width": 1024, "height": 1536, "scene": "取样点：根部阀、取样冷却器、卡套接头、取样阀与回流球阀", "source": "Image 2.6 合成", "annotator": "大模型标注，叠图逐点复核（非人工）",
+ "points":[
+  {"component": "flange", "x": 0.124, "y": 0.307, "insulated": false, "occluded": false, "small": false, "note": "立管侧接管法兰（正视）"},
+  {"component": "connector", "x": 0.181, "y": 0.284, "insulated": false, "occluded": false, "small": true, "note": "法兰引出接头与根部阀"},
+  {"component": "valve", "x": 0.237, "y": 0.218, "insulated": false, "occluded": false, "small": true, "note": "根部针阀阀杆填料"},
+  {"component": "connector", "x": 0.298, "y": 0.284, "insulated": false, "occluded": false, "small": true, "note": "根部阀出口卡套接头"},
+  {"component": "flange", "x": 0.531, "y": 0.234, "insulated": false, "occluded": false, "small": false, "note": "取样冷却器顶部法兰"},
+  {"component": "flange", "x": 0.529, "y": 0.427, "insulated": false, "occluded": false, "small": false, "note": "取样冷却器底部法兰"},
+  {"component": "connector", "x": 0.535, "y": 0.519, "insulated": false, "occluded": false, "small": true, "note": "冷却器出口至取样阀接头"},
+  {"component": "sampling", "x": 0.544, "y": 0.59, "insulated": false, "occluded": false, "small": false, "note": "取样阀（手柄朝前，出口向下）"},
+  {"component": "connector", "x": 0.619, "y": 0.602, "insulated": false, "occluded": false, "small": true, "note": "取样阀侧口回流管卡套接头"},
+  {"component": "connector", "x": 0.538, "y": 0.659, "insulated": false, "occluded": false, "small": true, "note": "取样阀出口短管接头"},
+  {"component": "connector", "x": 0.702, "y": 0.139, "insulated": false, "occluded": false, "small": true, "note": "回流球阀左侧活接"},
+  {"component": "valve", "x": 0.775, "y": 0.11, "insulated": false, "occluded": false, "small": true, "note": "回流球阀阀杆"},
+  {"component": "connector", "x": 0.857, "y": 0.145, "insulated": false, "occluded": false, "small": true, "note": "回流球阀右侧活接"},
+  {"component": "flange", "x": 0.1, "y": 0.761, "insulated": false, "occluded": false, "small": false, "note": "左下立管大法兰"}
+ ]}

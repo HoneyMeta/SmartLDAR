@@ -1,0 +1,8 @@
+{"image": "syn-008.jpg", "width": 1536, "height": 1024, "scene": "保温管线：露出的阀门与法兰", "source": "Image 2.6 合成", "annotator": "大模型标注，叠图逐点复核（非人工）",
+ "points":[
+  {"component": "valve", "x": 0.433, "y": 0.195, "insulated": true, "occluded": true, "small": false, "note": "后排保温阀门盒内阀门，只露阀杆（盘根在保温盒出口处）"},
+  {"component": "valve", "x": 0.546, "y": 0.46, "insulated": true, "occluded": false, "small": false, "note": "前排闸阀盘根（保温管线上露出段）"},
+  {"component": "flange", "x": 0.435, "y": 0.644, "insulated": true, "occluded": false, "small": false, "note": "前排闸阀左法兰"},
+  {"component": "flange", "x": 0.671, "y": 0.644, "insulated": true, "occluded": false, "small": false, "note": "前排闸阀右法兰"},
+  {"component": "flange", "x": 0.808, "y": 0.645, "insulated": true, "occluded": false, "small": false, "note": "前排右侧裸露法兰"}
+ ]}

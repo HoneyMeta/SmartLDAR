@@ -1,0 +1,18 @@
+{"image": "syn-021.jpg", "width": 1024, "height": 1536, "scene": "塔器侧沿立管：不同高度的阀门", "source": "Image 2.6 合成", "annotator": "大模型标注，叠图逐点复核（非人工）",
+ "points":[
+  {"component": "valve", "x": 0.475, "y": 0.126, "insulated": false, "occluded": false, "small": false, "note": "上层阀门盘根"},
+  {"component": "flange", "x": 0.354, "y": 0.163, "insulated": false, "occluded": false, "small": false, "note": "立管上层法兰"},
+  {"component": "flange", "x": 0.425, "y": 0.185, "insulated": false, "occluded": false, "small": false, "note": "上层阀门左端法兰"},
+  {"component": "flange", "x": 0.546, "y": 0.192, "insulated": false, "occluded": false, "small": false, "note": "上层阀门右端法兰"},
+  {"component": "flange", "x": 0.64, "y": 0.198, "insulated": false, "occluded": false, "small": false, "note": "上层塔器接管法兰"},
+  {"component": "valve", "x": 0.485, "y": 0.395, "insulated": false, "occluded": false, "small": false, "note": "中层阀门盘根"},
+  {"component": "flange", "x": 0.334, "y": 0.45, "insulated": false, "occluded": false, "small": false, "note": "立管中层法兰"},
+  {"component": "flange", "x": 0.424, "y": 0.469, "insulated": false, "occluded": false, "small": false, "note": "中层阀门左端法兰"},
+  {"component": "flange", "x": 0.57, "y": 0.477, "insulated": false, "occluded": false, "small": false, "note": "中层阀门右端法兰"},
+  {"component": "flange", "x": 0.68, "y": 0.482, "insulated": false, "occluded": false, "small": false, "note": "中层塔器接管法兰"},
+  {"component": "valve", "x": 0.494, "y": 0.725, "insulated": false, "occluded": false, "small": false, "note": "下层阀门盘根"},
+  {"component": "flange", "x": 0.309, "y": 0.811, "insulated": false, "occluded": false, "small": false, "note": "立管下层法兰"},
+  {"component": "flange", "x": 0.418, "y": 0.83, "insulated": false, "occluded": false, "small": false, "note": "下层阀门左端法兰"},
+  {"component": "flange", "x": 0.6, "y": 0.834, "insulated": false, "occluded": false, "small": false, "note": "下层阀门右端法兰"},
+  {"component": "flange", "x": 0.737, "y": 0.837, "insulated": false, "occluded": false, "small": false, "note": "下层塔器接管法兰"}
+ ]}

@@ -1,0 +1,14 @@
+{"image": "syn-005.jpg", "width": 1536, "height": 1024, "scene": "储罐罐顶：呼吸阀、紧急泄放阀、法兰接管", "source": "Image 2.6 合成", "annotator": "大模型标注，叠图逐点复核（非人工）",
+ "points":[
+  {"component": "open_ended", "x": 0.109, "y": 0.407, "insulated": false, "occluded": false, "small": false, "note": "左侧蘑菇帽通气口（敞口放空）"},
+  {"component": "flange", "x": 0.109, "y": 0.538, "insulated": false, "occluded": false, "small": false, "note": "通气管法兰"},
+  {"component": "relief", "x": 0.372, "y": 0.456, "insulated": false, "occluded": false, "small": false, "note": "中部紧急泄放阀：阀盖与阀体法兰处"},
+  {"component": "flange", "x": 0.375, "y": 0.576, "insulated": false, "occluded": false, "small": false, "note": "泄放阀筒体中部螺栓连接环"},
+  {"component": "flange", "x": 0.286, "y": 0.627, "insulated": false, "occluded": false, "small": false, "note": "泄放阀左侧接管法兰"},
+  {"component": "flange", "x": 0.466, "y": 0.62, "insulated": false, "occluded": false, "small": false, "note": "泄放阀右侧接管法兰"},
+  {"component": "relief", "x": 0.647, "y": 0.369, "insulated": false, "occluded": false, "small": false, "note": "网罩式呼吸阀/阻火呼吸器阀体法兰处"},
+  {"component": "flange", "x": 0.647, "y": 0.511, "insulated": false, "occluded": false, "small": false, "note": "呼吸阀下部法兰"},
+  {"component": "flange", "x": 0.608, "y": 0.609, "insulated": false, "occluded": false, "small": false, "note": "三通左法兰"},
+  {"component": "flange", "x": 0.705, "y": 0.609, "insulated": false, "occluded": false, "small": false, "note": "三通右法兰"},
+  {"component": "flange", "x": 0.873, "y": 0.578, "insulated": false, "occluded": false, "small": false, "note": "罐顶人孔盖法兰（螺栓连接）"}
+ ]}

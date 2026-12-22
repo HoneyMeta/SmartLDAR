@@ -1,0 +1,20 @@
+{"image": "syn-009.jpg", "width": 1536, "height": 1024, "scene": "密集法兰群：换热器旁多组法兰短节", "source": "Image 2.6 合成", "annotator": "大模型标注，叠图逐点复核（非人工）",
+ "points":[
+  {"component": "valve", "x": 0.176, "y": 0.42, "insulated": false, "occluded": false, "small": false, "note": "左侧闸阀盘根"},
+  {"component": "flange", "x": 0.138, "y": 0.529, "insulated": false, "occluded": false, "small": false, "note": "左侧闸阀左法兰"},
+  {"component": "flange", "x": 0.217, "y": 0.529, "insulated": false, "occluded": false, "small": false, "note": "左侧闸阀右法兰"},
+  {"component": "flange", "x": 0.299, "y": 0.243, "insulated": false, "occluded": false, "small": false, "note": "立式短节顶部法兰"},
+  {"component": "flange", "x": 0.302, "y": 0.441, "insulated": false, "occluded": false, "small": false, "note": "立式短节中部法兰"},
+  {"component": "flange", "x": 0.302, "y": 0.627, "insulated": false, "occluded": false, "small": false, "note": "立式短节下部法兰"},
+  {"component": "flange", "x": 0.079, "y": 0.633, "insulated": false, "occluded": false, "small": false, "note": "左立管法兰"},
+  {"component": "flange", "x": 0.085, "y": 0.95, "insulated": false, "occluded": false, "small": false, "note": "左立管底部法兰"},
+  {"component": "flange", "x": 0.495, "y": 0.197, "insulated": false, "occluded": false, "small": false, "note": "弯头末端法兰（斜视）"},
+  {"component": "flange", "x": 0.479, "y": 0.44, "insulated": false, "occluded": true, "small": true, "note": "中部阀门后方法兰（被手轮遮挡）"},
+  {"component": "valve", "x": 0.52, "y": 0.513, "insulated": false, "occluded": false, "small": false, "note": "中部闸阀盘根"},
+  {"component": "flange", "x": 0.438, "y": 0.697, "insulated": false, "occluded": false, "small": false, "note": "中部闸阀左法兰"},
+  {"component": "flange", "x": 0.6, "y": 0.697, "insulated": false, "occluded": false, "small": false, "note": "中部闸阀右法兰"},
+  {"component": "flange", "x": 0.636, "y": 0.318, "insulated": false, "occluded": false, "small": false, "note": "换热器上接管法兰"},
+  {"component": "flange", "x": 0.792, "y": 0.315, "insulated": false, "occluded": false, "small": false, "note": "上接管与管箱连接法兰"},
+  {"component": "flange", "x": 0.788, "y": 0.68, "insulated": false, "occluded": false, "small": false, "note": "下接管与管箱连接法兰"},
+  {"component": "flange", "x": 0.884, "y": 0.5, "insulated": false, "occluded": false, "small": false, "note": "换热器管箱盖与管箱法兰（螺栓圈与密封缘）"}
+ ]}

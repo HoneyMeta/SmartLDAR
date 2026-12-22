@@ -1,0 +1,13 @@
+{"image": "syn-020.jpg", "width": 1536, "height": 1024, "scene": "压力表与仪表引压管：螺纹接头、根部阀", "source": "Image 2.6 合成", "annotator": "大模型标注，叠图逐点复核（非人工）",
+ "points":[
+  {"component": "connector", "x": 0.346, "y": 0.398, "insulated": false, "occluded": false, "small": true, "note": "压力表螺纹接口"},
+  {"component": "connector", "x": 0.346, "y": 0.452, "insulated": false, "occluded": false, "small": true, "note": "表接头与短节螺纹"},
+  {"component": "connector", "x": 0.346, "y": 0.53, "insulated": false, "occluded": false, "small": true, "note": "短节与根部阀上端螺纹"},
+  {"component": "valve", "x": 0.265, "y": 0.6, "insulated": false, "occluded": false, "small": true, "note": "根部针阀阀杆盘根（侧装阀盖）"},
+  {"component": "connector", "x": 0.346, "y": 0.683, "insulated": false, "occluded": false, "small": true, "note": "根部阀下端与管座螺纹"},
+  {"component": "valve", "x": 0.53, "y": 0.219, "insulated": false, "occluded": false, "small": true, "note": "引压针阀盘根"},
+  {"component": "connector", "x": 0.576, "y": 0.332, "insulated": false, "occluded": false, "small": true, "note": "针阀出口卡套接头"},
+  {"component": "connector", "x": 0.53, "y": 0.394, "insulated": false, "occluded": false, "small": true, "note": "针阀底部卡套接头（接头本体螺纹与螺母合计 1 点）"},
+  {"component": "connector", "x": 0.696, "y": 0.677, "insulated": false, "occluded": false, "small": true, "note": "引压管下端卡套接头（螺母与管座螺纹合计 1 点）"},
+  {"component": "flange", "x": 0.917, "y": 0.8, "insulated": false, "occluded": false, "small": false, "note": "主管法兰对"}
+ ]}

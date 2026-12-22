@@ -1,0 +1,8 @@
+{"image": "syn-019.jpg", "width": 1024, "height": 1536, "scene": "容器顶部安全阀：进口切断阀、进出口法兰、去火炬管", "source": "Image 2.6 合成", "annotator": "大模型标注，叠图逐点复核（非人工）",
+ "points":[
+  {"component": "relief", "x": 0.5, "y": 0.257, "insulated": false, "occluded": false, "small": false, "note": "安全阀（阀盖与阀体结合处）"},
+  {"component": "flange", "x": 0.503, "y": 0.372, "insulated": false, "occluded": false, "small": false, "note": "安全阀进口法兰"},
+  {"component": "flange", "x": 0.665, "y": 0.306, "insulated": false, "occluded": false, "small": false, "note": "安全阀出口法兰（去火炬）"},
+  {"component": "valve", "x": 0.385, "y": 0.54, "insulated": false, "occluded": false, "small": false, "note": "进口切断闸阀盘根"},
+  {"component": "flange", "x": 0.391, "y": 0.755, "insulated": false, "occluded": false, "small": false, "note": "容器管口与切断阀法兰"}
+ ]}

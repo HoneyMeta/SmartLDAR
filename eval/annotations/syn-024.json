@@ -1,0 +1,14 @@
+{"image": "syn-024.jpg", "width": 1536, "height": 1024, "scene": "装卸区：快速接头防尘盖、盲板封堵的闸阀、放空短管", "source": "Image 2.6 合成", "annotator": "大模型标注，叠图逐点复核（非人工）",
+ "points":[
+  {"component": "flange", "x": 0.1, "y": 0.31, "insulated": false, "occluded": false, "small": false, "note": "后管线左侧法兰"},
+  {"component": "flange", "x": 0.45, "y": 0.26, "insulated": false, "occluded": false, "small": true, "note": "放空短管法兰"},
+  {"component": "open_ended", "x": 0.462, "y": 0.194, "insulated": false, "occluded": false, "small": true, "note": "放空三通敞口"},
+  {"component": "valve", "x": 0.73, "y": 0.198, "insulated": false, "occluded": false, "small": false, "note": "闸阀盘根"},
+  {"component": "flange", "x": 0.623, "y": 0.37, "insulated": false, "occluded": false, "small": false, "note": "闸阀入口法兰"},
+  {"component": "flange", "x": 0.78, "y": 0.39, "insulated": false, "occluded": false, "small": false, "note": "闸阀出口与盲板法兰"},
+  {"component": "valve", "x": 0.535, "y": 0.51, "insulated": false, "occluded": false, "small": false, "note": "球阀阀杆填料"},
+  {"component": "flange", "x": 0.429, "y": 0.607, "insulated": false, "occluded": false, "small": false, "note": "球阀入口法兰"},
+  {"component": "flange", "x": 0.576, "y": 0.64, "insulated": false, "occluded": false, "small": false, "note": "球阀出口法兰"},
+  {"component": "open_ended", "x": 0.775, "y": 0.69, "insulated": false, "occluded": false, "small": false, "note": "快速接头防尘盖"},
+  {"component": "flange", "x": 0.225, "y": 0.233, "insulated": false, "occluded": false, "small": true, "note": "背景管线法兰"}
+ ]}

@@ -1,0 +1,14 @@
+{"image": "syn-025.jpg", "width": 1536, "height": 1024, "scene": "螺杆压缩机：轴封与进出口法兰", "source": "Image 2.6 合成", "annotator": "大模型标注，叠图逐点复核（非人工）",
+ "points":[
+  {"component": "compressor", "x": 0.287, "y": 0.5, "insulated": false, "occluded": false, "small": false, "note": "压缩机驱动端轴封（联轴器旁）"},
+  {"component": "flange", "x": 0.443, "y": 0.18, "insulated": false, "occluded": false, "small": false, "note": "进口法兰"},
+  {"component": "flange", "x": 0.7, "y": 0.46, "insulated": false, "occluded": false, "small": false, "note": "出口法兰"},
+  {"component": "valve", "x": 0.819, "y": 0.312, "insulated": false, "occluded": false, "small": false, "note": "止回阀（无阀杆，点在阀盖法兰）"},
+  {"component": "flange", "x": 0.92, "y": 0.44, "insulated": false, "occluded": false, "small": false, "note": "止回阀出口法兰"},
+  {"component": "flange", "x": 0.552, "y": 0.124, "insulated": false, "occluded": false, "small": false, "note": "后方管线法兰"},
+  {"component": "flange", "x": 0.46, "y": 0.677, "insulated": false, "occluded": false, "small": true, "note": "油管与机体连接小法兰"},
+  {"component": "connector", "x": 0.547, "y": 0.81, "insulated": false, "occluded": false, "small": true, "note": "油管活接"},
+  {"component": "connector", "x": 0.638, "y": 0.8, "insulated": false, "occluded": false, "small": true, "note": "油管螺纹接头"},
+  {"component": "valve", "x": 0.681, "y": 0.752, "insulated": false, "occluded": false, "small": true, "note": "油管球阀阀杆"},
+  {"component": "connector", "x": 0.729, "y": 0.785, "insulated": false, "occluded": false, "small": true, "note": "球阀右侧螺纹接头"}
+ ]}

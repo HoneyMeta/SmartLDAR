@@ -1,0 +1,12 @@
+{"image": "syn-015.jpg", "width": 1024, "height": 1536, "scene": "反应釜顶部搅拌器：减速机、轴封、法兰接管", "source": "Image 2.6 合成", "annotator": "大模型标注，叠图逐点复核（非人工）",
+ "points":[
+  {"component": "agitator", "x": 0.517, "y": 0.55, "insulated": false, "occluded": false, "small": false, "note": "搅拌器轴封（轴进入密封处）"},
+  {"component": "flange", "x": 0.517, "y": 0.705, "insulated": false, "occluded": false, "small": false, "note": "搅拌器座与釜口法兰"},
+  {"component": "flange", "x": 0.219, "y": 0.413, "insulated": false, "occluded": false, "small": false, "note": "左侧接管球阀上端法兰"},
+  {"component": "valve", "x": 0.2, "y": 0.474, "insulated": false, "occluded": false, "small": false, "note": "左侧球阀阀杆（手柄朝左）"},
+  {"component": "flange", "x": 0.219, "y": 0.539, "insulated": false, "occluded": false, "small": false, "note": "左侧球阀下端法兰"},
+  {"component": "flange", "x": 0.22, "y": 0.725, "insulated": false, "occluded": false, "small": false, "note": "左侧接管釜口法兰"},
+  {"component": "flange", "x": 0.866, "y": 0.576, "insulated": false, "occluded": false, "small": false, "note": "右侧接管上法兰"},
+  {"component": "flange", "x": 0.864, "y": 0.699, "insulated": false, "occluded": false, "small": false, "note": "右侧接管釜口法兰"},
+  {"component": "flange", "x": 0.464, "y": 0.88, "insulated": false, "occluded": false, "small": false, "note": "前方弯管接管法兰"}
+ ]}

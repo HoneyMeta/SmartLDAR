@@ -1,0 +1,16 @@
+{"image": "syn-013.jpg", "width": 1536, "height": 1024, "scene": "地面排凝阀：带丝堵和盲帽", "source": "Image 2.6 合成", "annotator": "大模型标注，叠图逐点复核（非人工）",
+ "points":[
+  {"component": "flange", "x": 0.168, "y": 0.11, "insulated": false, "occluded": false, "small": false, "note": "横管法兰对"},
+  {"component": "flange", "x": 0.235, "y": 0.378, "insulated": false, "occluded": false, "small": false, "note": "左排凝阀上端法兰"},
+  {"component": "valve", "x": 0.19, "y": 0.481, "insulated": false, "occluded": false, "small": false, "note": "左排凝阀盘根（阀杆朝左）"},
+  {"component": "flange", "x": 0.238, "y": 0.54, "insulated": false, "occluded": false, "small": false, "note": "左排凝阀下端法兰"},
+  {"component": "open_ended", "x": 0.24, "y": 0.755, "insulated": false, "occluded": false, "small": false, "note": "左排凝管丝帽"},
+  {"component": "flange", "x": 0.514, "y": 0.38, "insulated": false, "occluded": false, "small": false, "note": "中排凝阀上端法兰"},
+  {"component": "valve", "x": 0.488, "y": 0.505, "insulated": false, "occluded": true, "small": false, "note": "中排凝阀盘根（阀杆朝镜头，被手轮挡）"},
+  {"component": "flange", "x": 0.536, "y": 0.546, "insulated": false, "occluded": true, "small": false, "note": "中排凝阀下端法兰（左半被手轮挡）"},
+  {"component": "open_ended", "x": 0.51, "y": 0.77, "insulated": false, "occluded": false, "small": false, "note": "中排凝管六角丝堵"},
+  {"component": "flange", "x": 0.798, "y": 0.385, "insulated": false, "occluded": false, "small": false, "note": "右排凝阀上端法兰"},
+  {"component": "valve", "x": 0.848, "y": 0.503, "insulated": false, "occluded": false, "small": false, "note": "右排凝阀盘根（阀杆朝右）"},
+  {"component": "flange", "x": 0.794, "y": 0.556, "insulated": false, "occluded": false, "small": false, "note": "右排凝阀下端法兰"},
+  {"component": "open_ended", "x": 0.795, "y": 0.79, "insulated": false, "occluded": false, "small": false, "note": "右排凝管丝帽"}
+ ]}

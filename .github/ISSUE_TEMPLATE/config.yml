@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/HoneyMeta/SmartLDAR/security/advisories/new
+    about: Please report security problems privately (see SECURITY.md), not in a public issue.
+  - name: Commercial edition, licence and support
+    url: https://www.honeymeta.com/smartldar/
+    about: Provincial standard packs, regulator exports, commercial licence and support. E-mail dev@honeymeta.com.

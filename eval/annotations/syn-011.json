@@ -1,0 +1,17 @@
+{"image": "syn-011.jpg", "width": 1536, "height": 1024, "scene": "夜间投光灯下的阀门站", "source": "Image 2.6 合成", "annotator": "大模型标注，叠图逐点复核（非人工）",
+ "points":[
+  {"component": "valve", "x": 0.184, "y": 0.402, "insulated": false, "occluded": false, "small": false, "note": "左闸阀盘根"},
+  {"component": "flange", "x": 0.08, "y": 0.635, "insulated": false, "occluded": false, "small": false, "note": "左闸阀左端法兰"},
+  {"component": "flange", "x": 0.248, "y": 0.635, "insulated": false, "occluded": false, "small": false, "note": "左闸阀右端法兰"},
+  {"component": "valve", "x": 0.496, "y": 0.404, "insulated": false, "occluded": false, "small": false, "note": "中闸阀盘根"},
+  {"component": "flange", "x": 0.42, "y": 0.633, "insulated": false, "occluded": false, "small": false, "note": "中闸阀左端法兰"},
+  {"component": "flange", "x": 0.572, "y": 0.633, "insulated": false, "occluded": false, "small": false, "note": "中闸阀右端法兰"},
+  {"component": "valve", "x": 0.82, "y": 0.404, "insulated": false, "occluded": false, "small": false, "note": "右闸阀盘根"},
+  {"component": "flange", "x": 0.758, "y": 0.635, "insulated": false, "occluded": false, "small": false, "note": "右闸阀左端法兰"},
+  {"component": "flange", "x": 0.921, "y": 0.635, "insulated": false, "occluded": false, "small": false, "note": "右闸阀右端法兰"},
+  {"component": "flange", "x": 0.38, "y": 0.475, "insulated": false, "occluded": false, "small": false, "note": "后排管法兰（左）"},
+  {"component": "flange", "x": 0.662, "y": 0.478, "insulated": false, "occluded": false, "small": false, "note": "后排管法兰（右）"},
+  {"component": "flange", "x": 0.045, "y": 0.328, "insulated": false, "occluded": false, "small": false, "note": "左侧立管法兰"},
+  {"component": "valve", "x": 0.667, "y": 0.743, "insulated": false, "occluded": false, "small": true, "note": "排凝阀阀杆"},
+  {"component": "open_ended", "x": 0.682, "y": 0.826, "insulated": false, "occluded": false, "small": false, "note": "排凝口盲帽（带链）"}
+ ]}

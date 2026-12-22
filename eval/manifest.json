@@ -1,0 +1,499 @@
+[
+ {
+  "file": "syn-001.jpg",
+  "sha256": "6286ecc4739c5011edbbe1ee2d422915509c419408888f18fdc194eb264329bb",
+  "width": 1536,
+  "height": 1024,
+  "scene": "室外管廊，阴天，法兰、闸阀、球阀、活接、带帽排凝口",
+  "prompt": "A section of an outdoor pipe rack at eye level, overcast daylight: three parallel horizontal steel pipes (DN50 to DN150, grey and yellow paint) on a steel beam. Visible: two bolted flange joints on the large pipe, one flanged gate valve with handwheel on the middle pipe, one small threaded ball valve with a lever on a short vertical branch, one threaded union on the small pipe, and a short open-ended drain nipple pointing down with a threaded cap. Concrete pillar on the left. Photorealistic documentary photo taken with a phone camera by an LDAR (leak detection and repair) inspection technician in a Chinese petrochemical plant. Physically plausible piping: every valve, flange and fitting sits inline on a continuous pipe, every flange pair has a visible gasket seam and a full ring of stud bolts with nuts, valves have a visible bonnet and stem packing gland. Realistic weathering and slight rust, natural colors, sharp focus. No people, no faces, no hands, no text, no letters, no numbers, no labels, no tag plates, no signs, no logos, no brand names, no watermarks, no warning stickers.",
+  "points": 11,
+  "by_type": {
+   "connector": 2,
+   "flange": 4,
+   "open_ended": 3,
+   "valve": 2
+  },
+  "discarded_regenerations": []
+ },
+ {
+  "file": "syn-002.jpg",
+  "sha256": "a37d7605358fef030af1ae27903379ee822d152ea0f97184f445aac9f8834dde",
+  "width": 1536,
+  "height": 1024,
+  "scene": "阀组（分配集合管）：五条支线各一台法兰闸阀，集合管端头盲板",
+  "prompt": "A distribution valve manifold seen from slightly above at a three-quarter angle: a horizontal header pipe runs left to right on concrete supports; five parallel horizontal branch pipes leave the side of the header through welded tees and run toward the camera; each branch carries one flanged gate valve with an upright stem and a round handwheel on top, with a bolted flange joint at the upstream and at the downstream end of each valve. The right end of the header is closed by a bolted blind flange. Valve bodies are plain cast steel without any raised markings, embossed characters, cast logos or nameplates. Even daylight. Photorealistic documentary photo taken with a phone camera by an LDAR (leak detection and repair) inspection technician in a Chinese petrochemical plant. Physically plausible piping: every valve, flange and fitting sits inline on a continuous pipe, every flange pair has a visible gasket seam and a full ring of stud bolts with nuts, valves have a visible bonnet and stem packing gland. Realistic weathering and slight rust, natural colors, sharp focus. No people, no faces, no hands, no text, no letters, no numbers, no labels, no tag plates, no signs, no logos, no brand names, no watermarks, no warning stickers.",
+  "points": 16,
+  "by_type": {
+   "flange": 11,
+   "valve": 5
+  },
+  "discarded_regenerations": [
+   "阀体有类汉字铸字；阀门竖直坐在集合管上、阀后无出口管，立管与阀不相连（不合物理）"
+  ]
+ },
+ {
+  "file": "syn-003.jpg",
+  "sha256": "7deb05f8f10363f26d47b758c0ff451d579e15d55b146d33fe3fc77e0bb0246c",
+  "width": 1536,
+  "height": 1024,
+  "scene": "离心泵：机械密封、进出口法兰、出口止回阀与闸阀",
+  "prompt": "A horizontal centrifugal process pump on a concrete plinth with its electric motor and coupling guard. The pump casing has a clearly visible mechanical seal housing where the shaft enters the casing. Suction line enters from the end with a bolted flange joint at the pump nozzle; discharge line goes up from the top nozzle with a bolted flange joint, then a flanged swing check valve and a flanged gate valve with handwheel above it. A small threaded pressure gauge on the discharge line. Daylight, three-quarter side view. Photorealistic documentary photo taken with a phone camera by an LDAR (leak detection and repair) inspection technician in a Chinese petrochemical plant. Physically plausible piping: every valve, flange and fitting sits inline on a continuous pipe, every flange pair has a visible gasket seam and a full ring of stud bolts with nuts, valves have a visible bonnet and stem packing gland. Realistic weathering and slight rust, natural colors, sharp focus. No people, no faces, no hands, no text, no letters, no numbers, no labels, no tag plates, no signs, no logos, no brand names, no watermarks, no warning stickers.",
+  "points": 14,
+  "by_type": {
+   "connector": 3,
+   "flange": 7,
+   "pump": 1,
+   "valve": 3
+  },
+  "discarded_regenerations": []
+ },
+ {
+  "file": "syn-004.jpg",
+  "sha256": "714404d2236cbd2be0a37b1f12340ceb95f96704bdb228df9b4fef1f609eddca",
+  "width": 1536,
+  "height": 1024,
+  "scene": "调节阀组：调节阀+前后切断阀+旁路阀+排凝阀",
+  "prompt": "A control valve station at ground level: a pneumatic globe control valve with a round diaphragm actuator in the middle of a horizontal line, an upstream and a downstream flanged gate isolation valve, and a parallel bypass line above with a flanged globe valve with handwheel. Two small drain valves with caps hanging below the main line between the isolation valves and the control valve. Bolted flange joints at both ends of every valve. Daylight, front view. Photorealistic documentary photo taken with a phone camera by an LDAR (leak detection and repair) inspection technician in a Chinese petrochemical plant. Physically plausible piping: every valve, flange and fitting sits inline on a continuous pipe, every flange pair has a visible gasket seam and a full ring of stud bolts with nuts, valves have a visible bonnet and stem packing gland. Realistic weathering and slight rust, natural colors, sharp focus. No people, no faces, no hands, no text, no letters, no numbers, no labels, no tag plates, no signs, no logos, no brand names, no watermarks, no warning stickers.",
+  "points": 21,
+  "by_type": {
+   "connector": 4,
+   "flange": 8,
+   "open_ended": 3,
+   "valve": 6
+  },
+  "discarded_regenerations": []
+ },
+ {
+  "file": "syn-005.jpg",
+  "sha256": "7944383a0d46b622aad18148f8b88846c6bf6577e0d0d58474d94765edf8c091",
+  "width": 1536,
+  "height": 1024,
+  "scene": "储罐罐顶：呼吸阀、紧急泄放阀、法兰接管",
+  "prompt": "The flat roof of a vertical steel storage tank seen from the roof walkway: a pressure-vacuum breather valve (conservation vent) mounted on a short flanged nozzle, a larger emergency pressure relief hatch-type valve on another flanged nozzle, a flame arrester with bolted flanges, and a gauging hatch with a closed lid. Handrail of the roof walkway in the foreground. Clear sky, daylight. Photorealistic documentary photo taken with a phone camera by an LDAR (leak detection and repair) inspection technician in a Chinese petrochemical plant. Physically plausible piping: every valve, flange and fitting sits inline on a continuous pipe, every flange pair has a visible gasket seam and a full ring of stud bolts with nuts, valves have a visible bonnet and stem packing gland. Realistic weathering and slight rust, natural colors, sharp focus. No people, no faces, no hands, no text, no letters, no numbers, no labels, no tag plates, no signs, no logos, no brand names, no watermarks, no warning stickers.",
+  "points": 11,
+  "by_type": {
+   "flange": 8,
+   "open_ended": 1,
+   "relief": 2
+  },
+  "discarded_regenerations": []
+ },
+ {
+  "file": "syn-006.jpg",
+  "sha256": "bde2bef973848b4b17d717873246965617a034932e2ea9b477ed7068af32f776",
+  "width": 1536,
+  "height": 1024,
+  "scene": "往复式压缩机撬：活塞杆填料、缸体进出口法兰、缓冲罐、出口闸阀",
+  "prompt": "A reciprocating gas compressor skid inside an open-sided compressor shed, side view at eye level: a horizontal crankcase in the middle and one cylinder on each side. Between the crankcase and each cylinder there is an open distance piece where the shiny piston rod and its bolted packing case at the cylinder end are clearly visible. The outer end of each cylinder is closed by a plain bolted cylinder head with nothing attached. Each cylinder has a flanged suction nozzle on top connected by a bolted flange joint to a vertical pulsation dampener bottle, and the two bottles are joined by a header pipe with bolted flange joints. One flanged gate valve with handwheel on the header. Plain cast surfaces without raised markings, embossed characters, cast logos or nameplates. Industrial lighting plus daylight. Photorealistic documentary photo taken with a phone camera by an LDAR (leak detection and repair) inspection technician in a Chinese petrochemical plant. Physically plausible piping: every valve, flange and fitting sits inline on a continuous pipe, every flange pair has a visible gasket seam and a full ring of stud bolts with nuts, valves have a visible bonnet and stem packing gland. Realistic weathering and slight rust, natural colors, sharp focus. No people, no faces, no hands, no text, no letters, no numbers, no labels, no tag plates, no signs, no logos, no brand names, no watermarks, no warning stickers.",
+  "points": 21,
+  "by_type": {
+   "compressor": 2,
+   "flange": 15,
+   "open_ended": 2,
+   "valve": 2
+  },
+  "discarded_regenerations": [
+   "缸体外端画成带轴承座/轴封的旋转机械结构，与往复式压缩机不符（结构错乱）；润滑小管件杂乱难以界定"
+  ]
+ },
+ {
+  "file": "syn-007.jpg",
+  "sha256": "89a3784af1fa7d896c461aa2f5198dc84382fba7a625fa7d9b8cd0a4505253ba",
+  "width": 1024,
+  "height": 1536,
+  "scene": "取样点：根部阀、取样冷却器、卡套接头、取样阀与回流球阀",
+  "prompt": "Vertical close-up of a process sampling station mounted on a steel stand next to a pipe: a small root needle valve on a short branch from the process pipe, stainless steel tubing with compression fittings going to a small sample cooler; from the cooler the tubing enters the side of a sampling needle valve whose handle stem points horizontally toward the viewer, and the valve's short outlet spout points straight down above a drip tray. A small ball valve with a lever on the return line. Valve bodies and fittings are smooth polished stainless steel with blank flat faces: no engraving, no raised markings, no embossed characters, no cast logos, no nameplates. Daylight, eye level. Photorealistic documentary photo taken with a phone camera by an LDAR (leak detection and repair) inspection technician in a Chinese petrochemical plant. Physically plausible piping: every valve, flange and fitting sits inline on a continuous pipe, every flange pair has a visible gasket seam and a full ring of stud bolts with nuts, valves have a visible bonnet and stem packing gland. Realistic weathering and slight rust, natural colors, sharp focus. No people, no faces, no hands, no text, no letters, no numbers, no labels, no tag plates, no signs, no logos, no brand names, no watermarks, no warning stickers.",
+  "points": 14,
+  "by_type": {
+   "connector": 7,
+   "flange": 4,
+   "sampling": 1,
+   "valve": 2
+  },
+  "discarded_regenerations": [
+   "根部阀阀颈上有可辨字母样铸字（类似 SGK），阀体有铸标",
+   "取样针阀的阀杆与进口管同轴（管子从手柄上方接入，不合物理）；根部阀与主管连接位置不清",
+   "回流球阀阀体有两行字母样铸字，根部阀阀体有刻痕字样"
+  ]
+ },
+ {
+  "file": "syn-008.jpg",
+  "sha256": "10fda54a1d2404dbb203ae6b59a44fec6a25025a45c396db75f5f2393d9326df",
+  "width": 1536,
+  "height": 1024,
+  "scene": "保温管线：露出的阀门与法兰",
+  "prompt": "Two horizontal pipes covered with aluminium-jacketed thermal insulation on a pipe rack. On the front pipe the insulation stops to expose a flanged gate valve with handwheel and its two bolted flange joints; further right an exposed bolted flange joint between two insulated sections. On the rear pipe an insulated removable valve box cover with only the handwheel and stem sticking out. Overcast daylight. Photorealistic documentary photo taken with a phone camera by an LDAR (leak detection and repair) inspection technician in a Chinese petrochemical plant. Physically plausible piping: every valve, flange and fitting sits inline on a continuous pipe, every flange pair has a visible gasket seam and a full ring of stud bolts with nuts, valves have a visible bonnet and stem packing gland. Realistic weathering and slight rust, natural colors, sharp focus. No people, no faces, no hands, no text, no letters, no numbers, no labels, no tag plates, no signs, no logos, no brand names, no watermarks, no warning stickers.",
+  "points": 5,
+  "by_type": {
+   "flange": 3,
+   "valve": 2
+  },
+  "discarded_regenerations": []
+ },
+ {
+  "file": "syn-009.jpg",
+  "sha256": "e069ef24c64acb4b0f799ef76ee09eea4bb4cdb4f438c8b5ded0548a2088baf6",
+  "width": 1536,
+  "height": 1024,
+  "scene": "密集法兰群：换热器旁多组法兰短节",
+  "prompt": "A congested piping area next to a shell-and-tube heat exchanger: several pipes of different sizes with many bolted flange joints close together (about eight flange pairs), including two flanged spool pieces stacked vertically, one flanged ball valve, and the exchanger's flanged inlet and outlet nozzles. Even daylight, medium distance. Photorealistic documentary photo taken with a phone camera by an LDAR (leak detection and repair) inspection technician in a Chinese petrochemical plant. Physically plausible piping: every valve, flange and fitting sits inline on a continuous pipe, every flange pair has a visible gasket seam and a full ring of stud bolts with nuts, valves have a visible bonnet and stem packing gland. Realistic weathering and slight rust, natural colors, sharp focus. No people, no faces, no hands, no text, no letters, no numbers, no labels, no tag plates, no signs, no logos, no brand names, no watermarks, no warning stickers.",
+  "points": 17,
+  "by_type": {
+   "flange": 15,
+   "valve": 2
+  },
+  "discarded_regenerations": []
+ },
+ {
+  "file": "syn-010.jpg",
+  "sha256": "c408cc28b7763e11442198f1e8cff53f8e482b0476e336210c205a38a96bf5c7",
+  "width": 1536,
+  "height": 1024,
+  "scene": "逆光/低角度夕阳下的管廊阀门",
+  "prompt": "Pipe rack at golden hour with strong backlight: the low sun behind the pipes creates lens flare and dark silhouettes. Visible against the light: two horizontal pipes with two bolted flange joints, one flanged gate valve with handwheel, one butterfly valve with a lever between flanges, and a small vent valve on top of a pipe. High contrast, details partly in shadow but still recognizable. Photorealistic documentary photo taken with a phone camera by an LDAR (leak detection and repair) inspection technician in a Chinese petrochemical plant. Physically plausible piping: every valve, flange and fitting sits inline on a continuous pipe, every flange pair has a visible gasket seam and a full ring of stud bolts with nuts, valves have a visible bonnet and stem packing gland. Realistic weathering and slight rust, natural colors, sharp focus. No people, no faces, no hands, no text, no letters, no numbers, no labels, no tag plates, no signs, no logos, no brand names, no watermarks, no warning stickers.",
+  "points": 8,
+  "by_type": {
+   "flange": 5,
+   "open_ended": 1,
+   "valve": 2
+  },
+  "discarded_regenerations": []
+ },
+ {
+  "file": "syn-011.jpg",
+  "sha256": "ec290ee9443c99b77fb91a1bff2d6486faa3b8bb97a7e2a15bd898fd4db2c63f",
+  "width": 1536,
+  "height": 1024,
+  "scene": "夜间投光灯下的阀门站",
+  "prompt": "Night scene in a process unit lit by yellow sodium floodlights on a pole: a ground-level valve station with three flanged globe valves with handwheels on parallel horizontal lines, bolted flange joints on each side of the valves, and a small drain valve with a cap. Dark background, hard shadows, slight sensor noise. Photorealistic documentary photo taken with a phone camera by an LDAR (leak detection and repair) inspection technician in a Chinese petrochemical plant. Physically plausible piping: every valve, flange and fitting sits inline on a continuous pipe, every flange pair has a visible gasket seam and a full ring of stud bolts with nuts, valves have a visible bonnet and stem packing gland. Realistic weathering and slight rust, natural colors, sharp focus. No people, no faces, no hands, no text, no letters, no numbers, no labels, no tag plates, no signs, no logos, no brand names, no watermarks, no warning stickers.",
+  "points": 14,
+  "by_type": {
+   "flange": 9,
+   "open_ended": 1,
+   "valve": 4
+  },
+  "discarded_regenerations": []
+ },
+ {
+  "file": "syn-012.jpg",
+  "sha256": "5e236584c8ba2d4f32ff0daa8031e5ad78b3a67af17072e8d2d6e3cf8a319fbb",
+  "width": 1536,
+  "height": 1024,
+  "scene": "雨天湿滑表面：泵区",
+  "prompt": "Rainy day: a centrifugal pump with motor on a concrete plinth, everything wet and glossy, rain puddles on the ground and droplets on the pipes. Visible: the pump shaft seal housing, bolted suction flange joint, bolted discharge flange joint, a flanged gate valve with handwheel on the suction line, and a small threaded drain plug at the bottom of the pump casing. Grey overcast light. Photorealistic documentary photo taken with a phone camera by an LDAR (leak detection and repair) inspection technician in a Chinese petrochemical plant. Physically plausible piping: every valve, flange and fitting sits inline on a continuous pipe, every flange pair has a visible gasket seam and a full ring of stud bolts with nuts, valves have a visible bonnet and stem packing gland. Realistic weathering and slight rust, natural colors, sharp focus. No people, no faces, no hands, no text, no letters, no numbers, no labels, no tag plates, no signs, no logos, no brand names, no watermarks, no warning stickers.",
+  "points": 8,
+  "by_type": {
+   "flange": 6,
+   "pump": 1,
+   "valve": 1
+  },
+  "discarded_regenerations": []
+ },
+ {
+  "file": "syn-013.jpg",
+  "sha256": "6dfd4b798921d61e667a439535a7f9e1318410ea1c59c8654c6da69d62d120cf",
+  "width": 1536,
+  "height": 1024,
+  "scene": "地面排凝阀：带丝堵和盲帽",
+  "prompt": "Low camera angle near the ground under a pipe rack: three low-point drain lines, each a short vertical small-bore pipe dropping from the bottom of a horizontal pipe toward a concrete trench. On each drain line a small gate valve is installed inline in the vertical pipe, with its bonnet, stem and small handwheel pointing horizontally toward the camera (side-mounted), so the pipe enters the valve body from above and leaves it from below. Below the valves two drain lines end with a threaded pipe cap and one ends with a threaded hex plug. One drain line connects to its horizontal pipe through a bolted flange joint. Plain valve bodies without any cast lettering or markings. Daylight, gravel and concrete ground. Photorealistic documentary photo taken with a phone camera by an LDAR (leak detection and repair) inspection technician in a Chinese petrochemical plant. Physically plausible piping: every valve, flange and fitting sits inline on a continuous pipe, every flange pair has a visible gasket seam and a full ring of stud bolts with nuts, valves have a visible bonnet and stem packing gland. Realistic weathering and slight rust, natural colors, sharp focus. No people, no faces, no hands, no text, no letters, no numbers, no labels, no tag plates, no signs, no logos, no brand names, no watermarks, no warning stickers.",
+  "points": 13,
+  "by_type": {
+   "flange": 7,
+   "open_ended": 3,
+   "valve": 3
+  },
+  "discarded_regenerations": [
+   "排凝管直接接进阀门手轮/阀架，阀杆与进口管同轴（不合物理）",
+   "右侧阀体有类字母铸字（OT/HUA5 样）"
+  ]
+ },
+ {
+  "file": "syn-014.jpg",
+  "sha256": "fd75f95e36ae144bc3a16808e9d9c4fa7d497f2f3d3e2a0a42b4623c05dc1a17",
+  "width": 1024,
+  "height": 1536,
+  "scene": "高处平台：护栏旁的阀门与容器接管",
+  "prompt": "Vertical photo from an elevated steel grating platform with a yellow handrail beside a vertical pressure vessel: two flanged nozzles on the vessel shell, each with a bolted flange joint and a flanged gate valve with handwheel, and a small vent valve on top of one line. Sky and other plant structures in the background, daylight. Photorealistic documentary photo taken with a phone camera by an LDAR (leak detection and repair) inspection technician in a Chinese petrochemical plant. Physically plausible piping: every valve, flange and fitting sits inline on a continuous pipe, every flange pair has a visible gasket seam and a full ring of stud bolts with nuts, valves have a visible bonnet and stem packing gland. Realistic weathering and slight rust, natural colors, sharp focus. No people, no faces, no hands, no text, no letters, no numbers, no labels, no tag plates, no signs, no logos, no brand names, no watermarks, no warning stickers.",
+  "points": 13,
+  "by_type": {
+   "flange": 9,
+   "open_ended": 1,
+   "valve": 3
+  },
+  "discarded_regenerations": []
+ },
+ {
+  "file": "syn-015.jpg",
+  "sha256": "f2223053f3c2bd5cb7ca7260fcce27d27b9f7a8d528fe768d370ed4600e78020",
+  "width": 1024,
+  "height": 1536,
+  "scene": "反应釜顶部搅拌器：减速机、轴封、法兰接管",
+  "prompt": "Vertical photo of the top head of a stainless steel batch reactor inside a production building: a vertical agitator drive with electric motor and gearbox on a lantern stand, the agitator shaft seal (mechanical seal housing) where the shaft enters the reactor head, plus three flanged nozzles on the head with bolted flange joints, one of them carrying a small flanged ball valve. Plain valve bodies and motor without nameplates, cast lettering or markings. Indoor industrial lighting. Photorealistic documentary photo taken with a phone camera by an LDAR (leak detection and repair) inspection technician in a Chinese petrochemical plant. Physically plausible piping: every valve, flange and fitting sits inline on a continuous pipe, every flange pair has a visible gasket seam and a full ring of stud bolts with nuts, valves have a visible bonnet and stem packing gland. Realistic weathering and slight rust, natural colors, sharp focus. No people, no faces, no hands, no text, no letters, no numbers, no labels, no tag plates, no signs, no logos, no brand names, no watermarks, no warning stickers.",
+  "points": 9,
+  "by_type": {
+   "agitator": 1,
+   "flange": 7,
+   "valve": 1
+  },
+  "discarded_regenerations": [
+   "球阀阀体铸牌上有类字母字样"
+  ]
+ },
+ {
+  "file": "syn-016.jpg",
+  "sha256": "b4b457636ecfb8ea576babd666d3c400b4f5fd49f4f1fcb1ea48086b9728d646",
+  "width": 1536,
+  "height": 1024,
+  "scene": "近景特写：法兰闸阀与螺纹丝堵",
+  "prompt": "Close-up detail shot of a single flanged gate valve on a horizontal pipe, filling most of the frame: the handwheel, the stem, the packing gland with its two gland bolts, the bonnet, and both bolted flange joints at the valve ends clearly visible. A small threaded drain plug on the bottom of the valve body. Daylight, shallow depth of field background. Photorealistic documentary photo taken with a phone camera by an LDAR (leak detection and repair) inspection technician in a Chinese petrochemical plant. Physically plausible piping: every valve, flange and fitting sits inline on a continuous pipe, every flange pair has a visible gasket seam and a full ring of stud bolts with nuts, valves have a visible bonnet and stem packing gland. Realistic weathering and slight rust, natural colors, sharp focus. No people, no faces, no hands, no text, no letters, no numbers, no labels, no tag plates, no signs, no logos, no brand names, no watermarks, no warning stickers.",
+  "points": 4,
+  "by_type": {
+   "flange": 2,
+   "open_ended": 1,
+   "valve": 1
+  },
+  "discarded_regenerations": []
+ },
+ {
+  "file": "syn-017.jpg",
+  "sha256": "b4c681953ad358df50316e167bbac279a84dde3f66620e46afc803ac6da03521",
+  "width": 1536,
+  "height": 1024,
+  "scene": "远景全景：泵与阀门站，大量小组件",
+  "prompt": "Wide overview photo taken from about 25 m away across an open concrete area, showing a small ground-level pump and valve station of a process unit: a single-level steel pipe rack about 4 m high carrying five horizontal pipes, three vertical pipes dropping to ground level, two centrifugal pumps with motors on concrete plinths, about four gate valves (each with a single handwheel on top of its stem) and about eight bolted flange joints spread across the pipes, all small in the frame but individually distinguishable. Not cluttered: clear gaps between the pipes. A few storage tanks and a column far in the background, overcast sky, wet concrete foreground. Photorealistic documentary photo taken with a phone camera by an LDAR (leak detection and repair) inspection technician in a Chinese petrochemical plant. Physically plausible piping: every valve, flange and fitting sits inline on a continuous pipe, every flange pair has a visible gasket seam and a full ring of stud bolts with nuts, valves have a visible bonnet and stem packing gland. Realistic weathering and slight rust, natural colors, sharp focus. No people, no faces, no hands, no text, no letters, no numbers, no labels, no tag plates, no signs, no logos, no brand names, no watermarks, no warning stickers.",
+  "points": 48,
+  "by_type": {
+   "flange": 42,
+   "pump": 2,
+   "valve": 4
+  },
+  "discarded_regenerations": [
+   "多层管架组件过密（上百个法兰/阀门互相遮挡），无法可靠逐点标注，改为组件数可数的远景",
+   "阀门画成顶部手轮+阀体正面再一个手轮（双手轮，不合物理）；管线直接顶进钢柱",
+   "管线上有锈迹样的喷涂字母（类 ERBQAM）"
+  ]
+ },
+ {
+  "file": "syn-018.jpg",
+  "sha256": "42bcaf61c7ae4af55662261ba3f63a64aa2aedeaa1ef63d01a8c696daf8e1ef3",
+  "width": 1536,
+  "height": 1024,
+  "scene": "被钢结构部分遮挡的阀门与法兰",
+  "prompt": "View through a steel structure: a vertical H-section steel column and a diagonal brace in the foreground partly block the view of a horizontal pipe behind them. On the pipe: a flanged gate valve with handwheel partly hidden behind the column, two bolted flange joints (one partly hidden behind the brace) and a small threaded ball valve on a branch. Daylight. Photorealistic documentary photo taken with a phone camera by an LDAR (leak detection and repair) inspection technician in a Chinese petrochemical plant. Physically plausible piping: every valve, flange and fitting sits inline on a continuous pipe, every flange pair has a visible gasket seam and a full ring of stud bolts with nuts, valves have a visible bonnet and stem packing gland. Realistic weathering and slight rust, natural colors, sharp focus. No people, no faces, no hands, no text, no letters, no numbers, no labels, no tag plates, no signs, no logos, no brand names, no watermarks, no warning stickers.",
+  "points": 9,
+  "by_type": {
+   "connector": 1,
+   "flange": 4,
+   "open_ended": 2,
+   "valve": 2
+  },
+  "discarded_regenerations": []
+ },
+ {
+  "file": "syn-019.jpg",
+  "sha256": "7084a6d040d71d16c9ff5d184d67f516d1c10ade258c199bf6ceed5ba76d056d",
+  "width": 1024,
+  "height": 1536,
+  "scene": "容器顶部安全阀：进口切断阀、进出口法兰、去火炬管",
+  "prompt": "Vertical photo of a spring-loaded safety relief valve mounted on top of a horizontal pressure vessel: the relief valve with its bonnet and lifting lever, a flanged gate isolation valve with handwheel between the vessel nozzle and the relief valve inlet (bolted flange joints at the nozzle, between the two valves), and the relief valve's own side outlet flange bolted to a pipe that bends away toward the flare header. Plain valve bodies without cast lettering or markings. Blue sky, daylight. Photorealistic documentary photo taken with a phone camera by an LDAR (leak detection and repair) inspection technician in a Chinese petrochemical plant. Physically plausible piping: every valve, flange and fitting sits inline on a continuous pipe, every flange pair has a visible gasket seam and a full ring of stud bolts with nuts, valves have a visible bonnet and stem packing gland. Realistic weathering and slight rust, natural colors, sharp focus. No people, no faces, no hands, no text, no letters, no numbers, no labels, no tag plates, no signs, no logos, no brand names, no watermarks, no warning stickers.",
+  "points": 5,
+  "by_type": {
+   "flange": 3,
+   "relief": 1,
+   "valve": 1
+  },
+  "discarded_regenerations": [
+   "安全阀阀体有类字母铸字；去火炬管接在切断阀下方三通而安全阀出口盲死（流程不合理）"
+  ]
+ },
+ {
+  "file": "syn-020.jpg",
+  "sha256": "4ca2e7c0c2a424a46a5dfb5154a5dca4203f62a8f1f3a1ed4e2557c1998c1890",
+  "width": 1536,
+  "height": 1024,
+  "scene": "压力表与仪表引压管：螺纹接头、根部阀",
+  "prompt": "Close-up of instrument connections on a process pipe: a pressure gauge seen from the side (dial facing away from the camera) on a threaded connection, a small root ball valve under it, a second small needle valve on an instrument impulse line, and stainless tubing with two compression fittings. One bolted flange joint on the main pipe in the background. Plain valve bodies without cast lettering or markings. Daylight. Photorealistic documentary photo taken with a phone camera by an LDAR (leak detection and repair) inspection technician in a Chinese petrochemical plant. Physically plausible piping: every valve, flange and fitting sits inline on a continuous pipe, every flange pair has a visible gasket seam and a full ring of stud bolts with nuts, valves have a visible bonnet and stem packing gland. Realistic weathering and slight rust, natural colors, sharp focus. No people, no faces, no hands, no text, no letters, no numbers, no labels, no tag plates, no signs, no logos, no brand names, no watermarks, no warning stickers.",
+  "points": 10,
+  "by_type": {
+   "connector": 7,
+   "flange": 1,
+   "valve": 2
+  },
+  "discarded_regenerations": [
+   "针阀阀体有类字母铸字（US 样）"
+  ]
+ },
+ {
+  "file": "syn-021.jpg",
+  "sha256": "72ec42eebea3dca77b41ce1142ac47e80ce6f511b2441b5314be75124d303ed1",
+  "width": 1024,
+  "height": 1536,
+  "scene": "塔器侧沿立管：不同高度的阀门",
+  "prompt": "Vertical photo looking up along the side of a distillation column: a vertical pipe running next to the column with three flanged gate valves with handwheels at different heights on short horizontal branches, bolted flange joints at the column nozzles, and a ladder cage on one side. All valve bodies are smooth plain painted metal with no raised markings, no embossed characters, no cast logos and no nameplates. Daylight, slight upward perspective. Photorealistic documentary photo taken with a phone camera by an LDAR (leak detection and repair) inspection technician in a Chinese petrochemical plant. Physically plausible piping: every valve, flange and fitting sits inline on a continuous pipe, every flange pair has a visible gasket seam and a full ring of stud bolts with nuts, valves have a visible bonnet and stem packing gland. Realistic weathering and slight rust, natural colors, sharp focus. No people, no faces, no hands, no text, no letters, no numbers, no labels, no tag plates, no signs, no logos, no brand names, no watermarks, no warning stickers.",
+  "points": 15,
+  "by_type": {
+   "flange": 12,
+   "valve": 3
+  },
+  "discarded_regenerations": [
+   "三个闸阀阀体上有大块铸字样（类似汉字的伪文字）"
+  ]
+ },
+ {
+  "file": "syn-022.jpg",
+  "sha256": "0715b717a3415d61c8ce2844e5600d885917509b5c8437aa7bc9500498ff8e5b",
+  "width": 1536,
+  "height": 1024,
+  "scene": "一用一备两台泵与入口过滤器",
+  "prompt": "Two identical horizontal centrifugal pumps side by side (duty and standby) on concrete plinths, each with visible shaft seal housing, a bolted suction flange joint, a bolted discharge flange joint, and a flanged gate valve with handwheel on the discharge. A Y-type strainer with a bolted cover flange on the common suction header. Daylight, slightly elevated view. Photorealistic documentary photo taken with a phone camera by an LDAR (leak detection and repair) inspection technician in a Chinese petrochemical plant. Physically plausible piping: every valve, flange and fitting sits inline on a continuous pipe, every flange pair has a visible gasket seam and a full ring of stud bolts with nuts, valves have a visible bonnet and stem packing gland. Realistic weathering and slight rust, natural colors, sharp focus. No people, no faces, no hands, no text, no letters, no numbers, no labels, no tag plates, no signs, no logos, no brand names, no watermarks, no warning stickers.",
+  "points": 14,
+  "by_type": {
+   "flange": 10,
+   "pump": 2,
+   "valve": 2
+  },
+  "discarded_regenerations": []
+ },
+ {
+  "file": "syn-023.jpg",
+  "sha256": "f76734d129e4cd3c6673e3e387ae8878ccfa98a2a87ad61b372a9b45a6915697",
+  "width": 1536,
+  "height": 1024,
+  "scene": "换热器管箱：管箱盖法兰、接管法兰、顶部放空阀、底部排凝口",
+  "prompt": "The channel head end of a horizontal shell-and-tube heat exchanger: the large bolted channel cover flange, two flanged nozzles with bolted flange joints going to pipes, a small vent valve on top and a small drain valve with a threaded cap at the bottom. Daylight, three-quarter view. All valve bodies and fittings are smooth plain metal with no raised markings, no embossed characters, no cast logos and no nameplates. Photorealistic documentary photo taken with a phone camera by an LDAR (leak detection and repair) inspection technician in a Chinese petrochemical plant. Physically plausible piping: every valve, flange and fitting sits inline on a continuous pipe, every flange pair has a visible gasket seam and a full ring of stud bolts with nuts, valves have a visible bonnet and stem packing gland. Realistic weathering and slight rust, natural colors, sharp focus. No people, no faces, no hands, no text, no letters, no numbers, no labels, no tag plates, no signs, no logos, no brand names, no watermarks, no warning stickers.",
+  "points": 10,
+  "by_type": {
+   "flange": 8,
+   "open_ended": 1,
+   "valve": 1
+  },
+  "discarded_regenerations": [
+   "两只阀门阀体上有类似汉字的铸字"
+  ]
+ },
+ {
+  "file": "syn-024.jpg",
+  "sha256": "8d3f891fcd67ce9a79d5cc99ab60d719b18a6dc4fcf0177d1e1c98fa4f3370bf",
+  "width": 1536,
+  "height": 1024,
+  "scene": "装卸区：快速接头防尘盖、盲板封堵的闸阀、放空短管",
+  "prompt": "A truck loading station area without any truck: two parallel horizontal loading pipes on low steel supports. The front pipe ends in a flanged ball valve with a lever, followed by a camlock quick-connect hose coupling closed with a dust cap. The rear pipe ends in a flanged gate valve with handwheel whose outlet flange is closed by a bolted blind flange, with nothing beyond the blind flange. A small vent valve with a short open-ended nipple on top of the rear pipe. All valve bodies are smooth plain painted metal with no raised markings, no embossed characters, no cast logos and no nameplates. Concrete pad, steel canopy above, daylight. Photorealistic documentary photo taken with a phone camera by an LDAR (leak detection and repair) inspection technician in a Chinese petrochemical plant. Physically plausible piping: every valve, flange and fitting sits inline on a continuous pipe, every flange pair has a visible gasket seam and a full ring of stud bolts with nuts, valves have a visible bonnet and stem packing gland. Realistic weathering and slight rust, natural colors, sharp focus. No people, no faces, no hands, no text, no letters, no numbers, no labels, no tag plates, no signs, no logos, no brand names, no watermarks, no warning stickers.",
+  "points": 11,
+  "by_type": {
+   "flange": 7,
+   "open_ended": 2,
+   "valve": 2
+  },
+  "discarded_regenerations": [
+   "盲板后面管线继续延伸接放空阀和敞口（不合物理）；球阀阀体有铸字样纹",
+   "闸阀阀体铸有字母状铭牌、球阀阀体有字样"
+  ]
+ },
+ {
+  "file": "syn-025.jpg",
+  "sha256": "ed5d7b73b1a6beb372938301ce0359d0f49c418feaeb516eedb89e71f764b233",
+  "width": 1536,
+  "height": 1024,
+  "scene": "螺杆压缩机：轴封与进出口法兰",
+  "prompt": "A packaged screw gas compressor inside a shed with the enclosure panels removed: the compressor body with its shaft seal area at the drive end next to the coupling, bolted suction flange joint on top, bolted discharge flange joint on the side, a flanged check valve on the discharge line and one small ball valve on an oil line. Indoor industrial lighting. Photorealistic documentary photo taken with a phone camera by an LDAR (leak detection and repair) inspection technician in a Chinese petrochemical plant. Physically plausible piping: every valve, flange and fitting sits inline on a continuous pipe, every flange pair has a visible gasket seam and a full ring of stud bolts with nuts, valves have a visible bonnet and stem packing gland. Realistic weathering and slight rust, natural colors, sharp focus. No people, no faces, no hands, no text, no letters, no numbers, no labels, no tag plates, no signs, no logos, no brand names, no watermarks, no warning stickers.",
+  "points": 11,
+  "by_type": {
+   "compressor": 1,
+   "connector": 3,
+   "flange": 5,
+   "valve": 2
+  },
+  "discarded_regenerations": []
+ },
+ {
+  "file": "syn-026.jpg",
+  "sha256": "21322915629fcc3deffa04ed1d2a9cc387cf9942ea4249a1870e00f8e39f1fd4",
+  "width": 1024,
+  "height": 1536,
+  "scene": "公用工程站：小口径螺纹管件、活接、球阀",
+  "prompt": "Vertical photo of a utility station on a column: three small-bore galvanized pipes running down, each with a threaded ball valve with lever, threaded unions, and ending with a hose connection; one end has a threaded cap. Concrete column behind, daylight. All valve bodies and fittings are smooth plain metal with no raised markings, no embossed characters, no cast logos and no nameplates. Photorealistic documentary photo taken with a phone camera by an LDAR (leak detection and repair) inspection technician in a Chinese petrochemical plant. Physically plausible piping: every valve, flange and fitting sits inline on a continuous pipe, every flange pair has a visible gasket seam and a full ring of stud bolts with nuts, valves have a visible bonnet and stem packing gland. Realistic weathering and slight rust, natural colors, sharp focus. No people, no faces, no hands, no text, no letters, no numbers, no labels, no tag plates, no signs, no logos, no brand names, no watermarks, no warning stickers.",
+  "points": 21,
+  "by_type": {
+   "connector": 9,
+   "flange": 6,
+   "open_ended": 3,
+   "valve": 3
+  },
+  "discarded_regenerations": [
+   "球阀阀体和快速接头上有字样"
+  ]
+ },
+ {
+  "file": "syn-027.jpg",
+  "sha256": "089f8f89ab46f3de290ec3a2abf6da8e73ef6a319a28dbd97aa4a8a7a96a94a9",
+  "width": 1536,
+  "height": 1024,
+  "scene": "清晨薄雾中的管廊调节阀",
+  "prompt": "Hazy early morning with light fog in a process unit: a pipe rack with a pneumatic control valve with diaphragm actuator on a horizontal line, bolted flange joints on both sides of it, an upstream flanged gate valve, and a small drain valve with a cap underneath. Soft diffuse light, low contrast. All valve bodies and fittings are smooth plain metal with no raised markings, no embossed characters, no cast logos and no nameplates. Photorealistic documentary photo taken with a phone camera by an LDAR (leak detection and repair) inspection technician in a Chinese petrochemical plant. Physically plausible piping: every valve, flange and fitting sits inline on a continuous pipe, every flange pair has a visible gasket seam and a full ring of stud bolts with nuts, valves have a visible bonnet and stem packing gland. Realistic weathering and slight rust, natural colors, sharp focus. No people, no faces, no hands, no text, no letters, no numbers, no labels, no tag plates, no signs, no logos, no brand names, no watermarks, no warning stickers.",
+  "points": 12,
+  "by_type": {
+   "connector": 4,
+   "flange": 4,
+   "open_ended": 1,
+   "valve": 3
+  },
+  "discarded_regenerations": [
+   "调节阀阀体上有铸字徽记"
+  ]
+ },
+ {
+  "file": "syn-028.jpg",
+  "sha256": "3d92f11518eaa2dd7e1cadc65ce71f700ec550753780372ad212cabe79570797",
+  "width": 1536,
+  "height": 1024,
+  "scene": "低阳光侧光下的管廊全景",
+  "prompt": "Medium-wide view of a two-level outdoor pipe rack in low evening side light with long shadows: about eight horizontal pipes, three flanged gate valves with handwheels, one butterfly valve, about five bolted flange joints spread across the pipes, and a vertical pipe dropping to a drain valve with a cap at ground level. All valve bodies and fittings are smooth plain metal with no raised markings, no embossed characters, no cast logos and no nameplates. Photorealistic documentary photo taken with a phone camera by an LDAR (leak detection and repair) inspection technician in a Chinese petrochemical plant. Physically plausible piping: every valve, flange and fitting sits inline on a continuous pipe, every flange pair has a visible gasket seam and a full ring of stud bolts with nuts, valves have a visible bonnet and stem packing gland. Realistic weathering and slight rust, natural colors, sharp focus. No people, no faces, no hands, no text, no letters, no numbers, no labels, no tag plates, no signs, no logos, no brand names, no watermarks, no warning stickers.",
+  "points": 20,
+  "by_type": {
+   "flange": 13,
+   "open_ended": 1,
+   "valve": 6
+  },
+  "discarded_regenerations": [
+   "三只闸阀阀体上有大块类似汉字的铸字"
+  ]
+ },
+ {
+  "file": "syn-029.jpg",
+  "sha256": "7c3f51bfc654b7ef62c739a516d3b0a54812c54940dde9f6d6674ec3ee019788",
+  "width": 1024,
+  "height": 1536,
+  "scene": "取样点（逆光）：根部球阀、活接、取样针阀、主管法兰",
+  "prompt": "Vertical photo, partly backlit by a low sun: a sampling point on a horizontal process line at eye level. A short horizontal branch leaves the side of the line through a small ball valve with a lever (root valve), then a threaded union, then the branch turns down through an elbow to a small sampling needle valve with a short downward-pointing open spout above a drip funnel. A bolted flange joint on the main line next to the branch. Warm light. All valve bodies and fittings are smooth plain metal with no raised markings, no embossed characters, no cast logos and no nameplates. Photorealistic documentary photo taken with a phone camera by an LDAR (leak detection and repair) inspection technician in a Chinese petrochemical plant. Physically plausible piping: every valve, flange and fitting sits inline on a continuous pipe, every flange pair has a visible gasket seam and a full ring of stud bolts with nuts, valves have a visible bonnet and stem packing gland. Realistic weathering and slight rust, natural colors, sharp focus. No people, no faces, no hands, no text, no letters, no numbers, no labels, no tag plates, no signs, no logos, no brand names, no watermarks, no warning stickers.",
+  "points": 8,
+  "by_type": {
+   "connector": 5,
+   "flange": 1,
+   "sampling": 1,
+   "valve": 1
+  },
+  "discarded_regenerations": [
+   "取样阀阀体上有类似汉字的铸字",
+   "取样阀阀体仍有铸字；底部泵体只见大法兰、看不到轴封，类型含糊",
+   "根部阀手轮与支管同轴、支管穿过手轮（不合物理）"
+  ]
+ },
+ {
+  "file": "syn-030.jpg",
+  "sha256": "fe7fcc6246e63c123bd4f8cbb2db5045fcaa906be144a1e452c1ed0fdd6c7e3d",
+  "width": 1536,
+  "height": 1024,
+  "scene": "泵密封冲洗管线特写：螺纹接头、活接、针阀",
+  "prompt": "Close-up of the shaft seal area of a horizontal centrifugal pump, between the pump casing and the bearing housing: the rotating shaft runs from the bearing housing into the casing through a mechanical seal gland plate bolted to the casing. Small-bore seal flush tubing comes from the pump discharge nozzle and enters the seal gland through two threaded connections, with a threaded union and a small needle valve on the flush line. Part of the bolted discharge flange joint of the pump visible at the top edge. Plain surfaces without nameplates or cast lettering. Daylight. Photorealistic documentary photo taken with a phone camera by an LDAR (leak detection and repair) inspection technician in a Chinese petrochemical plant. Physically plausible piping: every valve, flange and fitting sits inline on a continuous pipe, every flange pair has a visible gasket seam and a full ring of stud bolts with nuts, valves have a visible bonnet and stem packing gland. Realistic weathering and slight rust, natural colors, sharp focus. No people, no faces, no hands, no text, no letters, no numbers, no labels, no tag plates, no signs, no logos, no brand names, no watermarks, no warning stickers.",
+  "points": 12,
+  "by_type": {
+   "connector": 6,
+   "flange": 3,
+   "pump": 1,
+   "valve": 2
+  },
+  "discarded_regenerations": [
+   "泵轴穿出密封后变成管子接到大法兰（不合物理）；密封体上有铭牌状标记"
+  ]
+ }
+]

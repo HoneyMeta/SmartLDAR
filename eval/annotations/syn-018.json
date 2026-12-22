@@ -1,0 +1,12 @@
+{"image": "syn-018.jpg", "width": 1536, "height": 1024, "scene": "被钢结构部分遮挡的阀门与法兰", "source": "Image 2.6 合成", "annotator": "大模型标注，叠图逐点复核（非人工）",
+ "points":[
+  {"component": "valve", "x": 0.224, "y": 0.31, "insulated": false, "occluded": false, "small": false, "note": "闸阀盘根"},
+  {"component": "flange", "x": 0.08, "y": 0.59, "insulated": false, "occluded": false, "small": false, "note": "闸阀左端法兰"},
+  {"component": "flange", "x": 0.29, "y": 0.59, "insulated": false, "occluded": true, "small": false, "note": "闸阀右端法兰（右半被钢柱挡）"},
+  {"component": "flange", "x": 0.519, "y": 0.53, "insulated": false, "occluded": true, "small": false, "note": "钢柱右侧法兰（被斜撑挡住大半）"},
+  {"component": "flange", "x": 0.728, "y": 0.63, "insulated": false, "occluded": false, "small": false, "note": "右侧法兰对"},
+  {"component": "valve", "x": 0.837, "y": 0.376, "insulated": false, "occluded": false, "small": true, "note": "支管小球阀阀杆"},
+  {"component": "open_ended", "x": 0.81, "y": 0.42, "insulated": false, "occluded": false, "small": true, "note": "球阀左侧端口（端面不可见，按开口计）"},
+  {"component": "open_ended", "x": 0.865, "y": 0.42, "insulated": false, "occluded": false, "small": true, "note": "球阀右侧端口（端面不可见，按开口计）"},
+  {"component": "connector", "x": 0.836, "y": 0.474, "insulated": false, "occluded": false, "small": true, "note": "球阀下端螺纹接口"}
+ ]}

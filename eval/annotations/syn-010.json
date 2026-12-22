@@ -1,0 +1,11 @@
+{"image": "syn-010.jpg", "width": 1536, "height": 1024, "scene": "逆光/低角度夕阳下的管廊阀门", "source": "Image 2.6 合成", "annotator": "大模型标注，叠图逐点复核（非人工）",
+ "points":[
+  {"component": "valve", "x": 0.327, "y": 0.195, "insulated": false, "occluded": false, "small": false, "note": "上管闸阀盘根（逆光暗部）"},
+  {"component": "flange", "x": 0.242, "y": 0.405, "insulated": false, "occluded": false, "small": false, "note": "上管闸阀左法兰（逆光）"},
+  {"component": "flange", "x": 0.405, "y": 0.405, "insulated": false, "occluded": false, "small": false, "note": "上管闸阀右法兰（逆光，阳光眩光旁）"},
+  {"component": "open_ended", "x": 0.718, "y": 0.155, "insulated": false, "occluded": false, "small": false, "note": "上管顶部蘑菇帽放空口"},
+  {"component": "flange", "x": 0.718, "y": 0.24, "insulated": false, "occluded": false, "small": false, "note": "放空短管法兰"},
+  {"component": "valve", "x": 0.47, "y": 0.57, "insulated": false, "occluded": false, "small": false, "note": "下管球阀阀杆（逆光）"},
+  {"component": "flange", "x": 0.38, "y": 0.79, "insulated": false, "occluded": false, "small": false, "note": "下管球阀左法兰（逆光）"},
+  {"component": "flange", "x": 0.564, "y": 0.79, "insulated": false, "occluded": false, "small": false, "note": "下管球阀右法兰（逆光）"}
+ ]}

@@ -1,0 +1,11 @@
+{"image": "syn-029.jpg", "width": 1024, "height": 1536, "scene": "取样点（逆光）：根部球阀、活接、取样针阀、主管法兰", "source": "Image 2.6 合成", "annotator": "大模型标注，叠图逐点复核（非人工）",
+ "points":[
+  {"component": "flange", "x": 0.228, "y": 0.395, "insulated": false, "occluded": false, "small": false, "note": "主管法兰"},
+  {"component": "connector", "x": 0.393, "y": 0.386, "insulated": false, "occluded": false, "small": false, "note": "根部球阀左端螺纹接口"},
+  {"component": "valve", "x": 0.465, "y": 0.325, "insulated": false, "occluded": false, "small": false, "note": "根部球阀阀杆"},
+  {"component": "connector", "x": 0.54, "y": 0.386, "insulated": false, "occluded": false, "small": false, "note": "根部球阀右端螺纹接口"},
+  {"component": "connector", "x": 0.596, "y": 0.384, "insulated": false, "occluded": false, "small": false, "note": "活接"},
+  {"component": "connector", "x": 0.73, "y": 0.456, "insulated": false, "occluded": false, "small": false, "note": "弯头下端螺纹接头"},
+  {"component": "connector", "x": 0.73, "y": 0.493, "insulated": false, "occluded": false, "small": false, "note": "取样阀上端螺纹接头"},
+  {"component": "sampling", "x": 0.74, "y": 0.54, "insulated": false, "occluded": false, "small": false, "note": "取样针阀（下接敞口出料嘴）"}
+ ]}

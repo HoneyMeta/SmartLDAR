@@ -1,0 +1,65 @@
+name: Bug report / 问题报告
+description: Something does not work as described / 功能和说明不符
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please do not paste passwords, API keys, real survey data or customer names.
+        Security problems go to dev@honeymeta.com or a private advisory (see SECURITY.md).
+        感谢反馈。请不要贴密码、密钥、真实检测数据或客户名称；安全问题请按 SECURITY.md 私下报告。
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened / 发生了什么
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 复现步骤
+      placeholder: |
+        1. docker compose up, seed-demo
+        2. Sign in as demo-detector, open 检测 › 检测任务
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit / 版本
+      placeholder: v0.1.0 or a commit hash
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Part / 部分
+      options:
+        - Web app / 网页端
+        - Mobile app / 手机端
+        - Server, API or CLI / 服务端、接口或命令行
+        - Deployment / 部署
+    validations:
+      required: true
+  - type: dropdown
+    id: deploy
+    attributes:
+      label: Deployment / 部署方式
+      options:
+        - Docker Compose
+        - Release binary (Linux) / 发布包（Linux）
+        - Release binary (Windows) / 发布包（Windows）
+        - Built from source / 源码构建
+  - type: input
+    id: env
+    attributes:
+      label: Browser, phone or instrument / 浏览器、手机或仪器
+      placeholder: Chrome 131 · Android 14 · EXPEC 3100
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / 日志
+      description: Server output (`docker compose logs app`) or the browser console, if relevant.
+      render: text

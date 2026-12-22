@@ -1,0 +1,17 @@
+{"image": "syn-022.jpg", "width": 1536, "height": 1024, "scene": "一用一备两台泵与入口过滤器", "source": "Image 2.6 合成", "annotator": "大模型标注，叠图逐点复核（非人工）",
+ "points":[
+  {"component": "valve", "x": 0.366, "y": 0.14, "insulated": false, "occluded": false, "small": false, "note": "后泵出口闸阀盘根"},
+  {"component": "flange", "x": 0.37, "y": 0.202, "insulated": false, "occluded": false, "small": false, "note": "后泵出口阀入口法兰"},
+  {"component": "flange", "x": 0.371, "y": 0.28, "insulated": false, "occluded": false, "small": false, "note": "后泵出口嘴法兰"},
+  {"component": "pump", "x": 0.424, "y": 0.395, "insulated": false, "occluded": false, "small": false, "note": "后泵轴封"},
+  {"component": "flange", "x": 0.348, "y": 0.43, "insulated": false, "occluded": false, "small": false, "note": "后泵入口法兰"},
+  {"component": "flange", "x": 0.032, "y": 0.515, "insulated": false, "occluded": true, "small": false, "note": "后泵入口管左端法兰（画面边缘）"},
+  {"component": "valve", "x": 0.67, "y": 0.165, "insulated": false, "occluded": false, "small": false, "note": "前泵出口闸阀盘根"},
+  {"component": "flange", "x": 0.67, "y": 0.25, "insulated": false, "occluded": false, "small": false, "note": "前泵出口阀入口法兰"},
+  {"component": "flange", "x": 0.666, "y": 0.369, "insulated": false, "occluded": false, "small": false, "note": "前泵出口嘴法兰"},
+  {"component": "pump", "x": 0.745, "y": 0.545, "insulated": false, "occluded": false, "small": false, "note": "前泵轴封"},
+  {"component": "flange", "x": 0.635, "y": 0.605, "insulated": false, "occluded": false, "small": false, "note": "前泵入口法兰"},
+  {"component": "flange", "x": 0.29, "y": 0.715, "insulated": false, "occluded": false, "small": false, "note": "入口总管法兰"},
+  {"component": "flange", "x": 0.132, "y": 0.76, "insulated": false, "occluded": false, "small": false, "note": "入口总管法兰"},
+  {"component": "flange", "x": 0.504, "y": 0.795, "insulated": false, "occluded": false, "small": false, "note": "Y 型过滤器盖法兰"}
+ ]}

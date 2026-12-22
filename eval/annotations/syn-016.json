@@ -1,0 +1,7 @@
+{"image": "syn-016.jpg", "width": 1536, "height": 1024, "scene": "近景特写：法兰闸阀与螺纹丝堵", "source": "Image 2.6 合成", "annotator": "大模型标注，叠图逐点复核（非人工）",
+ "points":[
+  {"component": "valve", "x": 0.504, "y": 0.352, "insulated": false, "occluded": false, "small": false, "note": "闸阀盘根"},
+  {"component": "flange", "x": 0.254, "y": 0.72, "insulated": false, "occluded": false, "small": false, "note": "闸阀左端法兰"},
+  {"component": "flange", "x": 0.746, "y": 0.72, "insulated": false, "occluded": false, "small": false, "note": "闸阀右端法兰"},
+  {"component": "open_ended", "x": 0.5, "y": 0.93, "insulated": false, "occluded": false, "small": true, "note": "阀体底部排净丝堵"}
+ ]}

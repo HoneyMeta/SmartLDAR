@@ -1,0 +1,92 @@
+{
+  "server_time": "2026-12-21T18:16:31.0042877+08:00",
+  "task": {
+    "id": "task-1",
+    "kind": "periodic",
+    "name": "Unit 100 Q4",
+    "plan": "Q4 periodic",
+    "unit": "Unit 100",
+    "due_on": "2026-12-31",
+    "status": "in_progress",
+    "unit_id": "unit-1",
+    "assignees": ["user-1"],
+    "enterprise": "Example Co.",
+    "enterprise_id": "ent-1"
+  },
+  "points": [
+    {
+      "task_id": "task-1",
+      "point_id": "pt-2",
+      "seq": 2,
+      "code": "G1-002LV",
+      "component": "valve",
+      "medium": "light_liquid",
+      "accessible": false,
+      "done": false,
+      "group_code": "G1",
+      "group_id": "grp-1",
+      "tag_no": "P-101",
+      "size_mm": 50,
+      "material": "naphtha",
+      "photo_id": "ph-1",
+      "x": 0.25,
+      "y": 0.75,
+      "threshold": 500,
+      "threshold_ref": "GB 31570 5.3.4",
+      "last": null
+    },
+    {
+      "task_id": "task-1",
+      "point_id": "pt-1",
+      "seq": 1,
+      "code": "G1-001GF",
+      "component": "flange",
+      "medium": "gas",
+      "accessible": true,
+      "done": true,
+      "group_code": "G1",
+      "group_id": "grp-1",
+      "tag_no": "P-101",
+      "size_mm": null,
+      "material": null,
+      "photo_id": "ph-1",
+      "x": 0.5,
+      "y": 0.4,
+      "threshold": 2000,
+      "threshold_ref": "GB 31570 5.3.4",
+      "last": {"id": "det-0", "sv": 17.8, "is_leak": false, "started_at": "2026-11-10T09:00:00+08:00", "detector": "Inspector"}
+    },
+    {
+      "task_id": "task-1",
+      "point_id": "pt-3",
+      "seq": 3,
+      "code": "G2-001GP",
+      "component": "pump",
+      "medium": "gas",
+      "accessible": true,
+      "done": false,
+      "group_code": "G2",
+      "group_id": "grp-2",
+      "tag_no": null,
+      "size_mm": null,
+      "material": null,
+      "photo_id": null,
+      "x": null,
+      "y": null,
+      "threshold": null,
+      "threshold_ref": null
+    }
+  ],
+  "groups": [
+    {"id": "grp-1", "code": "G1", "tag_no": "P-101", "location": "east", "photo": {"id": "ph-1", "sha256": "12c8590fce42b83caec37c2a8a0dd57cc12f6afc508ea2d93f99aceef309accd", "version": 3, "width": 1600, "height": 1200}},
+    {"id": "grp-2", "code": "G2", "tag_no": null, "location": null, "photo": null}
+  ],
+  "instruments": [
+    {"id": "ins-1", "model": "EXPEC 3100", "serial": "S-0001", "driver": "expec3100", "detector_type": "FID", "calibration_due": "2027-01-04"},
+    {"id": "ins-2", "model": "THB8021", "serial": "123456", "driver": "thb8021", "detector_type": "PID"}
+  ],
+  "response_factors": [
+    {"instrument_model": "EXPEC 3100", "material": "naphtha", "factor": 1.2}
+  ],
+  "qc": {"min_dwell_seconds": 12, "min_gap_seconds": 5}
+}

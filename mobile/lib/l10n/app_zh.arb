@@ -1,0 +1,471 @@
+{
+  "@@locale": "zh",
+  "appName": "蜂元智能LDAR",
+  "loginSubtitle": "泄漏检测与修复 · 现场终端",
+  "sessionExpired": "登录已过期，请重新登录",
+  "serverUrl": "服务器地址",
+  "username": "用户名",
+  "password": "密码",
+  "login": "登录",
+  "serverRequired": "请填写服务器地址",
+  "credentialsRequired": "请填写用户名和密码",
+  "errNetwork": "网络不可用，请稍后再试",
+  "errForbidden": "没有权限",
+  "cancel": "取消",
+  "ok": "确定",
+  "tabTasks": "检测任务",
+  "tabRepairs": "维修",
+  "tabQc": "质控",
+  "tabUploads": "上传",
+  "settings": "设置",
+  "instrument": "仪器",
+  "mustChangePassword": "初始密码尚未修改，请在网页端修改密码",
+  "deviceRegistered": "本机已登记",
+  "deviceRegisterUnsupported": "服务器暂不支持设备登记，记录将不签名上传",
+  "logout": "退出登录",
+  "logoutPending": "还有 {count} 条记录未上传。退出后它们保留在本机，下次以该账号登录时继续上传。确定退出？",
+  "@logoutPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "logoutConfirm": "确定退出登录？",
+  "account": "账号",
+  "deviceSection": "设备",
+  "deviceId": "设备编号",
+  "deviceNotRegistered": "本机尚未登记",
+  "deviceSignHint": "检测记录用本机密钥签名，私钥只保存在本机安全存储中",
+  "register": "登记",
+  "othersPending": "本机还有其他账号的 {count} 条记录待上传",
+  "@othersPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "about": "关于",
+  "licenseNote": "开源软件，遵循 AGPL-3.0 许可证",
+  "connected": "已连接",
+  "connecting": "连接中",
+  "disconnected": "未连接",
+  "noInstrument": "未连接仪器",
+  "driverName": "{kind, select, expec3100{EXPEC 3100} thb8021{THB8021} tva2020{TVA2020} phx42{phx42} simulated{模拟仪器} other{仪器}}",
+  "@driverName": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "ignite": "点火",
+  "igniteOk": "点火成功",
+  "igniteFailed": "点火失败",
+  "pumpOn": "开泵",
+  "pumpOff": "关泵",
+  "disconnect": "断开",
+  "detectorFid": "FID",
+  "detectorPid": "PID",
+  "detectorBoth": "FID+PID",
+  "connectExpec": "连接 EXPEC 3100",
+  "expecHint": "先在系统设置中连接仪器的 WiFi 热点（名称为仪器编号）",
+  "connect": "连接",
+  "connectThb": "连接 THB8021",
+  "scan": "扫描",
+  "thbHint": "打开仪器蓝牙后点击扫描",
+  "scanning": "正在扫描…",
+  "connectSpp": "连接 TVA2020 / phx42（经典蓝牙）",
+  "pairedDevices": "已配对设备",
+  "sppHint": "先在手机蓝牙设置里与仪器配对（TVA2020 配对码 0000），再点“已配对设备”",
+  "sppNone": "没有已配对的 TVA2020 或 phx42",
+  "simulator": "模拟仪器",
+  "simulatorHint": "用于培训和演示，读数不是真实测量",
+  "blePermissionDenied": "未获得蓝牙权限",
+  "flameoutShort": "熄火",
+  "noTasks": "暂无检测任务",
+  "redownload": "重新下载",
+  "taskProgress": "已测 {done}/{total}",
+  "@taskProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "dueOn": "截止 {date}",
+  "@dueOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notDownloaded": "未下载",
+  "downloadedAt": "已下载 {time}",
+  "@downloadedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "taskGone": "任务已撤销",
+  "downloading": "下载中",
+  "downloadingBundle": "正在下载任务包…",
+  "downloadingPhotos": "正在下载照片 {done}/{total}",
+  "@downloadingPhotos": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadFailed": "下载失败",
+  "groupPhotos": "群组照片",
+  "allDone": "本任务所有点位已检测",
+  "noPoints": "没有符合条件的点位",
+  "filterAll": "全部",
+  "filterTodo": "待测",
+  "filterLeak": "泄漏",
+  "filterInaccessible": "不可达",
+  "statusPendingUpload": "待上传",
+  "statusRejected": "被拒收",
+  "leak": "泄漏",
+  "statusMeasured": "已测",
+  "statusTodo": "待测",
+  "component": "{value, select, pump{泵} compressor{压缩机} agitator{搅拌器} valve{阀门} relief{泄压设备} sampling{取样连接系统} open_ended{开口阀或开口管线} flange{法兰} connector{连接件} other{其他}}",
+  "@component": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "medium": "{value, select, gas{气体} light_liquid{轻液} heavy_liquid{重液} other{未知}}",
+  "@medium": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "inaccessible": "不可达",
+  "noPhoto": "无照片",
+  "takePhoto": "拍照",
+  "cameraError": "相机不可用",
+  "retest": "复测",
+  "pointNo": "第 {n} 点",
+  "@pointNo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dwellRunning": "正在检测，请先结束",
+  "back": "返回",
+  "nextPoint": "下一点",
+  "save": "保存",
+  "chooseVisual": "请选择目视检查结果",
+  "needDwell": "请先完成检测",
+  "chooseInstrument": "请选择仪器",
+  "needReading": "请填写读数",
+  "badNumber": "数字格式不正确",
+  "badDilution": "稀释倍数须不小于 1",
+  "visualDetection": "目视检查",
+  "visualHint": "不可达点按 HJ 1230 做目视检查；有泄漏迹象时记为泄漏",
+  "visualNoLeak": "无泄漏迹象",
+  "visualLeak": "有泄漏迹象",
+  "instrumentDetection": "仪器检测",
+  "noInstruments": "没有可用的仪器，请刷新",
+  "noLiveInstrument": "未连接仪器，可手工录入读数",
+  "dwellElapsed": "已停留 {seconds} 秒",
+  "@dwellElapsed": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "dwellRemaining": "至少还需 {seconds} 秒",
+  "@dwellRemaining": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "dwellMax": "最大值 {value} μmol/mol",
+  "@dwellMax": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "flameoutWarning": "检测中仪器熄火，本次读数无效，请重新点火后重测",
+  "stopDwell": "结束检测",
+  "startDwell": "开始检测（至少 {seconds} 秒）",
+  "@startDwell": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "dwellDone": "{time} 起，停留 {seconds} 秒",
+  "@dwellDone": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "dwellResult": "最大值 {value} μmol/mol（{count} 个读数）",
+  "@dwellResult": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noDirectReading": "没有有效读数",
+  "redoDwell": "重测",
+  "manualEntry": "手工录入",
+  "manualEntryHint": "仪器无法连接时手工录入读数，记录标记为手工来源",
+  "readingManual": "读数",
+  "background": "背景值",
+  "dilution": "稀释倍数",
+  "evidence": "现场照片",
+  "retakePhoto": "重拍",
+  "note": "备注",
+  "location": "位置",
+  "componentLabel": "类型",
+  "material": "材质",
+  "size": "尺寸",
+  "groupLabel": "群组",
+  "accessibility": "可达性",
+  "thresholdLabel": "泄漏阈值",
+  "thresholdHint": "净检测值 ≥ {value} μmol/mol 判为泄漏（{ref}）",
+  "@thresholdHint": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "lastDetection": "上次检测",
+  "noLeak": "未泄漏",
+  "savedPending": "已保存，等待上传",
+  "savedPendingHint": "记录已保存在本机，联网后自动上传，服务器的判定结果会显示在这里",
+  "verdictLeak": "判定：泄漏",
+  "verdictNoLeak": "判定：未泄漏",
+  "sv": "净检测值",
+  "ruleRef": "依据",
+  "repairOpened": "已生成维修单",
+  "duplicateNote": "该记录此前已上传（重复提交）",
+  "repairStatus": "{status, select, open{待维修} attempted{已维修待复测} delayed{延迟修复} repaired{已修复} closed{已关闭} other{未知}}",
+  "@repairStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "offlineCached": "离线，显示的是缓存数据",
+  "noRepairs": "暂无待维修项",
+  "foundAt": "发现 {time}",
+  "@foundAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "repairDue": "修复期限 {time}",
+  "@repairDue": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "overdue": "已超期",
+  "repairDetail": "维修详情",
+  "statusLabel": "状态",
+  "unit": "装置",
+  "foundAtLabel": "发现时间",
+  "firstAttemptDue": "首次维修期限",
+  "repairDueLabel": "修复期限",
+  "leakRecord": "泄漏记录",
+  "delay": "延迟修复",
+  "addRepairAction": "记录维修",
+  "repairActions": "维修记录",
+  "none": "无",
+  "substantive": "实质性维修",
+  "retests": "复测记录",
+  "methodTighten": "紧固",
+  "methodGasket": "更换垫片",
+  "methodPacking": "更换填料",
+  "methodSealant": "注胶堵漏",
+  "methodReplace": "更换部件",
+  "needMethod": "请填写维修方法",
+  "repairTime": "维修时间",
+  "change": "修改",
+  "repairMethod": "维修方法",
+  "substantiveHint": "实质性维修后须复测（HJ 1230）",
+  "doneBy": "维修人",
+  "zeroSpanCheck": "零点与示值误差检查",
+  "zeroSpanHint": "检测前用零气和标准气核查仪器",
+  "backgroundRecord": "背景值测定",
+  "backgroundHint": "不少于 5 个位置的环境背景值",
+  "recentQc": "最近记录",
+  "passed": "合格",
+  "failed": "不合格",
+  "zero": "零点",
+  "spanError": "示值误差",
+  "uploaded": "已上传",
+  "backgroundValue": "背景值",
+  "refresh": "刷新",
+  "noLiveReading": "没有实时读数",
+  "badSpan": "请填写零点读数、标准气浓度和读数",
+  "enterpriseOptional": "企业（可选）",
+  "zeroReading": "零气读数",
+  "readLive": "读取实时值",
+  "spans": "标准气",
+  "gasPpm": "标准气浓度 μmol/mol",
+  "reading": "读数",
+  "zeroSpanLimits": "由服务器判定：零点不超过 ±10 μmol/mol，示值误差不大于 ±10%（HJ 1230 6.1.4）",
+  "chooseUnit": "请选择装置",
+  "needFiveValues": "至少需要 5 个背景值",
+  "noUnits": "下载检测任务后可选择其装置",
+  "backgroundValues": "背景值读数",
+  "capture": "采集",
+  "pointN": "位置 {n}",
+  "@pointN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "addValue": "增加读数",
+  "meanValue": "平均值 {value} μmol/mol",
+  "@meanValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "allUploaded": "全部已上传",
+  "pendingCount": "{count} 条待上传",
+  "@pendingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uploadHint": "联网后自动上传",
+  "lastUpload": "上次上传 {time}",
+  "@lastUpload": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "uploadNow": "立即上传",
+  "rejectedTitle": "待处理（{count}）",
+  "@rejectedTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rejectedHint": "服务器拒收了以下记录，不会自动重试。请核对原因，必要时重新检测或联系管理员。",
+  "waitingTitle": "等待上传",
+  "kindFile": "照片",
+  "kindDetection": "检测记录",
+  "kindRepairAction": "维修记录",
+  "kindGroupPhoto": "群组照片",
+  "kindMarking": "点位标注",
+  "attempts": "已尝试 {count} 次",
+  "@attempts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dismiss": "知道了",
+  "dismissConfirm": "从待处理列表中移除这条记录？本机已保存的数据不受影响。",
+  "noGroups": "本任务没有群组",
+  "pointCount": "{count} 个点",
+  "@pointCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "photoVersion": "照片 v{version}",
+  "@photoVersion": {
+    "placeholders": {
+      "version": {
+        "type": "int"
+      }
+    }
+  },
+  "retry": "重试",
+  "photoVersions": "照片版本",
+  "confirmMarking": "标注确认",
+  "markingHint": "在当前总览照片上核对点位位置：选中点位后点击照片放置。新增点位请在网页端标注。",
+  "newGroupPhoto": "新照片",
+  "photoQueued": "照片已保存，等待上传",
+  "photoDetail": "局部",
+  "photoOverview": "总览",
+  "photoActive": "当前",
+  "photoRetired": "历史",
+  "overviewHint": "总览照片会替换当前照片，上传后请重新确认点位位置",
+  "detailHint": "局部照片作为补充，不替换总览照片",
+  "scopeNote": "拍摄范围说明",
+  "selectPointFirst": "请先选择一个点位",
+  "discardChanges": "放弃修改？",
+  "discardChangesHint": "已移动的点位尚未保存",
+  "saveCount": "保存（{count}）",
+  "@saveCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tapToPlace": "点击照片放置 {code}",
+  "@tapToPlace": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  }
+}

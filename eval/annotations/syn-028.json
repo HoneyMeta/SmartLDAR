@@ -1,0 +1,23 @@
+{"image": "syn-028.jpg", "width": 1536, "height": 1024, "scene": "低阳光侧光下的管廊全景", "source": "Image 2.6 合成", "annotator": "大模型标注，叠图逐点复核（非人工）",
+ "points":[
+  {"component": "valve", "x": 0.208, "y": 0.152, "insulated": false, "occluded": false, "small": false, "note": "上层左闸阀盘根"},
+  {"component": "flange", "x": 0.143, "y": 0.282, "insulated": false, "occluded": false, "small": false, "note": "上层左闸阀入口法兰"},
+  {"component": "flange", "x": 0.26, "y": 0.282, "insulated": false, "occluded": false, "small": false, "note": "上层左闸阀出口法兰"},
+  {"component": "valve", "x": 0.494, "y": 0.205, "insulated": false, "occluded": false, "small": false, "note": "蝶阀阀杆填料（阀体与蜗轮箱之间）"},
+  {"component": "flange", "x": 0.453, "y": 0.282, "insulated": false, "occluded": false, "small": false, "note": "蝶阀左侧法兰"},
+  {"component": "flange", "x": 0.539, "y": 0.282, "insulated": false, "occluded": false, "small": false, "note": "蝶阀右侧法兰"},
+  {"component": "valve", "x": 0.76, "y": 0.173, "insulated": false, "occluded": false, "small": false, "note": "上层右闸阀盘根"},
+  {"component": "flange", "x": 0.714, "y": 0.295, "insulated": false, "occluded": false, "small": false, "note": "上层右闸阀入口法兰"},
+  {"component": "flange", "x": 0.816, "y": 0.295, "insulated": false, "occluded": false, "small": false, "note": "上层右闸阀出口法兰"},
+  {"component": "valve", "x": 0.21, "y": 0.473, "insulated": false, "occluded": false, "small": false, "note": "下层左闸阀盘根"},
+  {"component": "flange", "x": 0.144, "y": 0.6, "insulated": false, "occluded": false, "small": false, "note": "下层左闸阀入口法兰"},
+  {"component": "flange", "x": 0.265, "y": 0.6, "insulated": false, "occluded": false, "small": false, "note": "下层左闸阀出口法兰"},
+  {"component": "flange", "x": 0.451, "y": 0.6, "insulated": false, "occluded": false, "small": false, "note": "下层管线中间法兰"},
+  {"component": "valve", "x": 0.8, "y": 0.475, "insulated": false, "occluded": false, "small": false, "note": "下层右闸阀盘根"},
+  {"component": "flange", "x": 0.75, "y": 0.6, "insulated": false, "occluded": false, "small": false, "note": "下层右闸阀入口法兰"},
+  {"component": "flange", "x": 0.864, "y": 0.6, "insulated": false, "occluded": false, "small": false, "note": "下层右闸阀出口法兰"},
+  {"component": "flange", "x": 0.632, "y": 0.471, "insulated": false, "occluded": false, "small": false, "note": "立管上法兰"},
+  {"component": "flange", "x": 0.63, "y": 0.714, "insulated": false, "occluded": false, "small": false, "note": "立管下法兰"},
+  {"component": "valve", "x": 0.658, "y": 0.798, "insulated": false, "occluded": false, "small": false, "note": "地面排凝阀盘根"},
+  {"component": "open_ended", "x": 0.672, "y": 0.9, "insulated": false, "occluded": false, "small": false, "note": "排凝口盲帽"}
+ ]}

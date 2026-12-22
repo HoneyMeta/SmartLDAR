@@ -1,0 +1,12 @@
+{
+  "name": "smartldar-tests",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "shots": "node shots.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.49.1"
+  }
+}

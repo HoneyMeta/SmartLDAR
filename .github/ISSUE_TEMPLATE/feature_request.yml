@@ -1,0 +1,35 @@
+name: Feature request / 功能建议
+description: Suggest a change or a new feature / 提出改进或新功能
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / 要解决的问题
+      description: What do you need to do in your LDAR work that SmartLDAR does not support today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal / 建议的做法
+      description: How it could work (screens, data, rules). Cite the standard and clause if it is a regulatory requirement.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / 模块
+      options:
+        - Inventory and drawings / 台账与标点
+        - Surveys and instruments / 检测与仪器
+        - Repairs / 维修
+        - QC and self-check / 质控与合规自查
+        - Emission accounting and reports / 排放核算与报告
+        - Standard packs / 标准包
+        - AI features / AI 功能
+        - Platform (permissions, audit, backup, deployment, i18n) / 平台
+        - Other / 其他
+  - type: textarea
+    id: context
+    attributes:
+      label: Context / 背景
+      description: Enterprise or testing agency, number of components, existing systems; anything that helps us understand the use case.

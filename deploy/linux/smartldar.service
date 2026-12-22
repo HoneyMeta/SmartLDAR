@@ -1,0 +1,20 @@
+# SmartLDAR systemd unit. Install:
+#   sudo install -m 644 smartldar.service /etc/systemd/system/smartldar.service
+#   sudo systemctl daemon-reload && sudo systemctl enable --now smartldar
+[Unit]
+Description=SmartLDAR
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+User=smartldar
+EnvironmentFile=/etc/smartldar/smartldar.env
+ExecStart=/usr/local/bin/smartldar serve
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

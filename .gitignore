@@ -1,0 +1,45 @@
+# build output
+/bin/
+/dist/
+*.exe
+*.test
+*.out
+coverage.*
+server/internal/webui/dist/*
+!server/internal/webui/dist/.gitkeep
+
+# web
+web/node_modules/
+web/dist/
+web/.vite/
+tests/node_modules/
+tests/output/
+
+# mobile
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/ios/Pods/
+mobile/ios/.symlinks/
+mobile/**/GeneratedPluginRegistrant.*
+
+# local data and secrets
+/data/
+*.local.env
+*.local.yaml
+.env
+*.log
+
+# AI evaluation photos live outside git (see eval/README.md)
+eval/photos/
+eval/runs/
+
+# editors
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

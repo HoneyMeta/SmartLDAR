@@ -1,0 +1,15 @@
+{"image": "syn-030.jpg", "width": 1536, "height": 1024, "scene": "泵密封冲洗管线特写：螺纹接头、活接、针阀", "source": "Image 2.6 合成", "annotator": "大模型标注，叠图逐点复核（非人工）",
+ "points":[
+  {"component": "flange", "x": 0.21, "y": 0.146, "insulated": false, "occluded": false, "small": false, "note": "泵出口法兰（画面上缘）"},
+  {"component": "connector", "x": 0.386, "y": 0.066, "insulated": false, "occluded": true, "small": true, "note": "冲洗管从出口法兰引出处（接口不清）"},
+  {"component": "connector", "x": 0.433, "y": 0.074, "insulated": false, "occluded": false, "small": true, "note": "冲洗管卡套接头"},
+  {"component": "connector", "x": 0.536, "y": 0.232, "insulated": false, "occluded": false, "small": true, "note": "三通上端卡套接头"},
+  {"component": "connector", "x": 0.566, "y": 0.274, "insulated": false, "occluded": false, "small": true, "note": "三通与针阀连接螺纹接头"},
+  {"component": "valve", "x": 0.6, "y": 0.22, "insulated": false, "occluded": false, "small": true, "note": "冲洗管针阀阀杆"},
+  {"component": "connector", "x": 0.536, "y": 0.316, "insulated": false, "occluded": false, "small": true, "note": "三通下端卡套接头"},
+  {"component": "connector", "x": 0.46, "y": 0.438, "insulated": false, "occluded": false, "small": true, "note": "冲洗管进密封压盖螺纹接头"},
+  {"component": "pump", "x": 0.492, "y": 0.675, "insulated": false, "occluded": false, "small": false, "note": "泵机械密封（轴穿出密封压盖处）"},
+  {"component": "valve", "x": 0.791, "y": 0.18, "insulated": false, "occluded": false, "small": true, "note": "背景闸阀盘根"},
+  {"component": "flange", "x": 0.735, "y": 0.28, "insulated": false, "occluded": false, "small": false, "note": "背景闸阀左端法兰"},
+  {"component": "flange", "x": 0.851, "y": 0.28, "insulated": false, "occluded": false, "small": false, "note": "背景闸阀右端法兰"}
+ ]}

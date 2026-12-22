@@ -1,0 +1,17 @@
+{"image": "syn-003.jpg", "width": 1536, "height": 1024, "scene": "离心泵：机械密封、进出口法兰、出口止回阀与闸阀", "source": "Image 2.6 合成", "annotator": "大模型标注，叠图逐点复核（非人工）",
+ "points":[
+  {"component": "valve", "x": 0.412, "y": 0.175, "insulated": false, "occluded": false, "small": false, "note": "出口闸阀盘根"},
+  {"component": "flange", "x": 0.412, "y": 0.253, "insulated": false, "occluded": false, "small": false, "note": "闸阀下端法兰（侧面有引压接头）"},
+  {"component": "connector", "x": 0.494, "y": 0.204, "insulated": false, "occluded": false, "small": true, "note": "压力表螺纹接口"},
+  {"component": "connector", "x": 0.494, "y": 0.233, "insulated": false, "occluded": false, "small": true, "note": "压力表引压管卡套接头"},
+  {"component": "connector", "x": 0.458, "y": 0.276, "insulated": false, "occluded": false, "small": true, "note": "引压管与法兰侧接头"},
+  {"component": "valve", "x": 0.412, "y": 0.315, "insulated": false, "occluded": false, "small": false, "note": "止回阀（无阀杆，点在阀体）"},
+  {"component": "flange", "x": 0.412, "y": 0.394, "insulated": false, "occluded": false, "small": false, "note": "止回阀下端法兰"},
+  {"component": "flange", "x": 0.41, "y": 0.484, "insulated": false, "occluded": false, "small": false, "note": "泵出口法兰"},
+  {"component": "flange", "x": 0.302, "y": 0.695, "insulated": false, "occluded": false, "small": false, "note": "泵入口法兰"},
+  {"component": "pump", "x": 0.488, "y": 0.665, "insulated": false, "occluded": false, "small": false, "note": "泵机械密封"},
+  {"component": "flange", "x": 0.837, "y": 0.436, "insulated": false, "occluded": false, "small": true, "note": "中景立管法兰"},
+  {"component": "valve", "x": 0.87, "y": 0.442, "insulated": false, "occluded": true, "small": true, "note": "中景小阀（模糊）"},
+  {"component": "flange", "x": 0.925, "y": 0.53, "insulated": false, "occluded": false, "small": true, "note": "中景水平管法兰"},
+  {"component": "flange", "x": 0.965, "y": 0.56, "insulated": false, "occluded": false, "small": true, "note": "中景水平管法兰"}
+ ]}

@@ -1,0 +1,16 @@
+{"image": "syn-014.jpg", "width": 1024, "height": 1536, "scene": "高处平台：护栏旁的阀门与容器接管", "source": "Image 2.6 合成", "annotator": "大模型标注，叠图逐点复核（非人工）",
+ "points":[
+  {"component": "valve", "x": 0.5, "y": 0.189, "insulated": false, "occluded": false, "small": false, "note": "上闸阀盘根"},
+  {"component": "flange", "x": 0.371, "y": 0.324, "insulated": false, "occluded": false, "small": false, "note": "上闸阀左端法兰"},
+  {"component": "flange", "x": 0.642, "y": 0.325, "insulated": false, "occluded": false, "small": false, "note": "上闸阀右端法兰"},
+  {"component": "flange", "x": 0.821, "y": 0.327, "insulated": false, "occluded": false, "small": false, "note": "上接管与容器管口法兰"},
+  {"component": "valve", "x": 0.479, "y": 0.568, "insulated": false, "occluded": false, "small": false, "note": "下闸阀盘根"},
+  {"component": "flange", "x": 0.353, "y": 0.725, "insulated": false, "occluded": false, "small": false, "note": "下闸阀左端法兰"},
+  {"component": "flange", "x": 0.624, "y": 0.72, "insulated": false, "occluded": false, "small": false, "note": "下闸阀右端法兰"},
+  {"component": "flange", "x": 0.805, "y": 0.712, "insulated": false, "occluded": false, "small": false, "note": "下接管与容器管口法兰"},
+  {"component": "flange", "x": 0.228, "y": 0.255, "insulated": false, "occluded": false, "small": true, "note": "放空短管下法兰"},
+  {"component": "flange", "x": 0.228, "y": 0.22, "insulated": false, "occluded": false, "small": true, "note": "放空短管上法兰"},
+  {"component": "flange", "x": 0.228, "y": 0.194, "insulated": false, "occluded": false, "small": true, "note": "放空阀下端法兰"},
+  {"component": "valve", "x": 0.244, "y": 0.178, "insulated": false, "occluded": false, "small": true, "note": "放空阀盘根（侧装手轮）"},
+  {"component": "open_ended", "x": 0.223, "y": 0.155, "insulated": false, "occluded": false, "small": true, "note": "放空口防雨帽"}
+ ]}

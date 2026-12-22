@@ -1,0 +1,135 @@
+# CI: server (gofmt, vet, unit tests, API black-box tests on PostgreSQL with a fake model service),
+# web (type check, build, English translations complete), mobile (analyze, unit tests) and a Docker smoke
+# test (build the image, start the Compose stack, create an administrator, load the demo data, sign in).
+# The AI tests never call a real model.
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  server:
+    name: Server (Go, PostgreSQL)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: ci
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      SMARTLDAR_TEST_ADMIN_DB_URL: postgres://postgres:ci@127.0.0.1:5432/postgres?sslmode=disable
+      SMARTLDAR_DB_URL: postgres://smartldar:ci@127.0.0.1:5432/smartldar?sslmode=disable
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+      - name: Database role for the tests
+        run: PGPASSWORD=ci psql -h 127.0.0.1 -U postgres -c "CREATE ROLE smartldar LOGIN PASSWORD 'ci'"
+      - name: gofmt
+        run: test -z "$(gofmt -l .)" || (gofmt -l . && exit 1)
+      - name: go vet
+        run: go vet ./...
+      - name: Tests (emission golden cases, parameter boundaries, API and cross-organisation access, AI with a fake model)
+        run: go test ./... -count=1
+      - name: Build
+        run: go build -trimpath -o /tmp/smartldar ./cmd/smartldar && /tmp/smartldar version
+
+  web:
+    name: Web (type check, build, translations)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - name: Install
+        working-directory: web
+        run: pnpm install --frozen-lockfile
+      - name: Type check and build
+        working-directory: web
+        run: pnpm run build
+      - name: English translations complete
+        run: node tests/i18n-check.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: web/dist
+          retention-days: 7
+
+  mobile:
+    name: Mobile (Flutter analyze, tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.38.7'
+          channel: stable
+          cache: true
+      - name: Dependencies
+        run: flutter pub get
+      - name: Analyze
+        run: flutter analyze
+      - name: Tests
+        run: flutter test
+
+  docker:
+    name: Docker (build, start, demo data, sign-in)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: deploy
+    steps:
+      - uses: actions/checkout@v4
+      - name: Settings for this run
+        run: |
+          printf 'DB_PASSWORD=%s\nVERSION=ci\n' "$(openssl rand -hex 16)" > .env
+          echo "SMARTLDAR_ADMIN_PASSWORD=Ci-$(openssl rand -hex 10)" >> "$GITHUB_ENV"
+      - name: Build and start
+        run: docker compose up -d --build --wait --wait-timeout 300
+      - name: Administrator and demo data
+        run: |
+          docker compose run --rm -e SMARTLDAR_ADMIN_PASSWORD app admin create -org "CI testing agency" -kind agency -user admin
+          docker compose run --rm -e SMARTLDAR_ADMIN_PASSWORD app seed-demo
+      - name: Health, web page and sign-in
+        run: |
+          curl -fsS http://127.0.0.1:18650/api/health
+          curl -fsS http://127.0.0.1:18650/ | grep -q 'id="app"'
+          curl -fsS -X POST http://127.0.0.1:18650/api/auth/login -H 'Content-Type: application/json' \
+            -d "{\"username\":\"demo-detector\",\"password\":\"${SMARTLDAR_ADMIN_PASSWORD}\"}" | grep -q 'demo-detector'
+      - name: Logs
+        if: failure()
+        run: docker compose logs --no-color | tail -n 300
+      - name: Stop
+        if: always()
+        run: docker compose down -v

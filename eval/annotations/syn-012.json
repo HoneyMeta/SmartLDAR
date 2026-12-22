@@ -1,0 +1,11 @@
+{"image": "syn-012.jpg", "width": 1536, "height": 1024, "scene": "雨天湿滑表面：泵区", "source": "Image 2.6 合成", "annotator": "大模型标注，叠图逐点复核（非人工）",
+ "points":[
+  {"component": "valve", "x": 0.191, "y": 0.332, "insulated": false, "occluded": false, "small": false, "note": "入口闸阀盘根"},
+  {"component": "flange", "x": 0.128, "y": 0.61, "insulated": false, "occluded": false, "small": false, "note": "闸阀左端法兰"},
+  {"component": "flange", "x": 0.303, "y": 0.58, "insulated": false, "occluded": false, "small": false, "note": "闸阀右端法兰"},
+  {"component": "flange", "x": 0.446, "y": 0.565, "insulated": false, "occluded": false, "small": false, "note": "泵入口法兰"},
+  {"component": "flange", "x": 0.473, "y": 0.241, "insulated": false, "occluded": false, "small": false, "note": "泵出口法兰"},
+  {"component": "pump", "x": 0.61, "y": 0.525, "insulated": false, "occluded": false, "small": false, "note": "泵轴封"},
+  {"component": "flange", "x": 0.821, "y": 0.099, "insulated": false, "occluded": false, "small": false, "note": "上方管线法兰"},
+  {"component": "flange", "x": 0.03, "y": 0.344, "insulated": false, "occluded": false, "small": false, "note": "左侧立管法兰（中景）"}
+ ]}
