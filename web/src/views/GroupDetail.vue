@@ -50,6 +50,7 @@
                 <span v-if="row.removed" class="muted">{{ t('已移除') }}</span>
                 <span v-else-if="g.open_leaks.includes(row.id)" class="leak">{{ t('泄漏未修复') }}</span>
                 <span v-else-if="row.x == null">{{ t('未标位置') }}</span>
+                <el-tag v-if="row.exempt_reason && !row.removed" size="small" type="info" effect="plain" :title="label(row.exempt_reason) + '：' + row.exempt_evidence">{{ t('登记豁免') }}</el-tag>
               </template>
             </el-table-column>
             <el-table-column :label="t('来源')" width="80"><template #default="{ row }">{{ { manual: t('手工'), ai: 'AI', import: t('导入') }[row.origin as string] }}</template></el-table-column>

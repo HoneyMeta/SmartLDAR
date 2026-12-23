@@ -6,6 +6,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"net/http"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -16,6 +17,7 @@ import (
 	"github.com/HoneyMeta/SmartLDAR/server/internal/app"
 	"github.com/HoneyMeta/SmartLDAR/server/internal/audit"
 	"github.com/HoneyMeta/SmartLDAR/server/internal/auth"
+	"github.com/HoneyMeta/SmartLDAR/server/internal/ldar"
 )
 
 func init() { register(adminRoutes) }
@@ -390,12 +392,19 @@ func (s *Server) verifyAudit(w http.ResponseWriter, r *http.Request) {
 var settingKeys = map[string]func(json.RawMessage) bool{
 	"qc.min_dwell_seconds": isNumber,
 	"qc.min_gap_seconds":   isNumber,
+	"qc.frequency_basis":   isOneOf(ldar.FrequencyBases),
 	"report.org_name":      isString,
 	"report.cma_no":        isString,
 	"numbering.rule":       isString,
 }
 
 func isNumber(b json.RawMessage) bool { var v float64; return json.Unmarshal(b, &v) == nil && v >= 0 }
+func isOneOf(list []string) func(json.RawMessage) bool {
+	return func(b json.RawMessage) bool {
+		var v string
+		return json.Unmarshal(b, &v) == nil && slices.Contains(list, v)
+	}
+}
 func isString(b json.RawMessage) bool {
 	var v string
 	return json.Unmarshal(b, &v) == nil && len(v) < 500

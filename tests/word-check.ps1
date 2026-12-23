@@ -2,10 +2,13 @@
 # 1. LibreOffice saves a template from HTML (placeholders split across runs by formatting,
 #    a table loop); with -Word, Word also makes one (adds a text box, a header and a PAGE field).
 # 2. The Go test TestWriteSamples fills them and the synthetic samples.
-# 3. Every filled document is converted by LibreOffice; with -Word also opened in Word.
+# 3. Every filled document is converted by LibreOffice; with -Word also opened in Word and saved as PDF.
+# -WordRead only opens the filled documents in Word and reads them: no template made by Word, no PDF.
+#    For a Word that is not activated, which cannot edit or save (making a template then hangs).
+# -More <folder>: other documents (e.g. reports exported from a running server) to open in Word as well.
 # Word automation needs an interactive session (it hangs over SSH).
 # Run from the repository root on a Windows machine with Go and LibreOffice.
-param([string]$Dir = (Join-Path $env:TEMP 'smartldar-docxtpl'), [switch]$Word)
+param([string]$Dir = (Join-Path $env:TEMP 'smartldar-docxtpl'), [switch]$Word, [switch]$WordRead, [string]$More = '')
 $ErrorActionPreference = 'Stop'
 New-Item -ItemType Directory -Force $Dir | Out-Null
 Get-ChildItem $Dir -File | Remove-Item -Force
@@ -27,12 +30,12 @@ Set-Content -Path (Join-Path $Dir 'lo.html') -Value $html -Encoding ASCII
 Move-Item (Join-Path $Dir 'lo.docx') (Join-Path $Dir 'tpl_lo.docx')
 
 if ($Word) {
-$word = New-Object -ComObject Word.Application
-$word.Visible = $false
-$word.DisplayAlerts = 0
+$app = New-Object -ComObject Word.Application
+$app.Visible = $false
+$app.DisplayAlerts = 0
 try {
-    $d = $word.Documents.Add()
-    $sel = $word.Selection
+    $d = $app.Documents.Add()
+    $sel = $app.Selection
     $sel.TypeText('Report: {{')
     $sel.Font.Bold = 1; $sel.TypeText('enterprise'); $sel.Font.Bold = 0
     $sel.TypeText('.name}}')
@@ -65,8 +68,8 @@ try {
     $d.SaveAs2((Join-Path $Dir 'tpl_word.docx'), 12)
     $d.Close(0)
 } finally {
-    $word.Quit()
-    [void][Runtime.InteropServices.Marshal]::ReleaseComObject($word)
+    $app.Quit()
+    [void][Runtime.InteropServices.Marshal]::ReleaseComObject($app)
 }
 }
 
@@ -76,25 +79,28 @@ go test ./internal/docxtpl -run TestWriteSamples -count=1 -v 2>&1 | Select-Objec
 Remove-Item Env:DOCXTPL_SAMPLES
 Pop-Location
 
-if ($Word) {
-$word = New-Object -ComObject Word.Application
-$word.Visible = $false
-$word.DisplayAlerts = 0
+if ($Word -or $WordRead) {
+$app = New-Object -ComObject Word.Application
+$app.Visible = $false
+$app.DisplayAlerts = 0
 try {
-    foreach ($f in Get-ChildItem $Dir -Filter *.docx | Where-Object { $_.Name -notlike 'tpl_*' }) {
+    $docs = @(Get-ChildItem $Dir -Filter *.docx | Where-Object { $_.Name -notlike 'tpl_*' })
+    if ($More) { $docs += @(Get-ChildItem $More -Filter *.docx) }
+    foreach ($f in $docs) {
         try {
-            $doc = $word.Documents.Open($f.FullName, $false, $true, $false)
+            $doc = $app.Documents.Open($f.FullName, $false, $true, $false)
             $text = $doc.Content.Text -replace "`r", ' | ' -replace '\s+', ' '
-            $doc.SaveAs2([IO.Path]::ChangeExtension($f.FullName, '.word.pdf'), 17)
+            $pages = $doc.ComputeStatistics(2); $tables = $doc.Tables.Count; $pics = $doc.InlineShapes.Count + $doc.Shapes.Count
+            if ($Word) { $doc.SaveAs2([IO.Path]::ChangeExtension($f.FullName, '.word.pdf'), 17) }
             $doc.Close(0)
-            'WORD OK   ' + $f.Name + ' : ' + $text.Substring(0, [Math]::Min(260, $text.Length))
+            'WORD OK   ' + $f.Name + ' (' + $pages + ' pages, ' + $tables + ' tables, ' + $pics + ' pictures) : ' + $text.Substring(0, [Math]::Min(260, $text.Length))
         } catch {
             'WORD FAIL ' + $f.Name + ' : ' + $_.Exception.Message
         }
     }
 } finally {
-    $word.Quit()
-    [void][Runtime.InteropServices.Marshal]::ReleaseComObject($word)
+    $app.Quit()
+    [void][Runtime.InteropServices.Marshal]::ReleaseComObject($app)
 }
 }
 

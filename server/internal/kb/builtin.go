@@ -118,6 +118,9 @@ func fromParams(lib *params.Library) []Entry {
 		if v := st.Initial; v != nil {
 			add("initial", v.Clause, fmt.Sprintf("首次检测：%s（%d 天）。", v.Text, v.Days))
 		}
+		if t := lib.ExemptText(st); t != "" {
+			add("exempt", "", "免予泄漏检测的情形（满足其一）："+t+"免检点仍是受控密封点，应留存认定依据。没有检测值的免检点，本系统按平均排放系数法核算排放量（HJ 1230 修改单征求意见稿 10.3）。")
+		}
 		if v := st.Extension; v != nil {
 			add("extension", v.Clause, "检测周期延长："+v.Text+"。")
 		}

@@ -429,9 +429,10 @@ func (s *Service) UnitStats(ctx context.Context, p *auth.Principal, unitID strin
 	if _, err := s.A.EnterpriseOf(ctx, s.A.DB, p, "unit", unitID); err != nil {
 		return nil, err
 	}
-	var total, inacc, groups int
+	var total, inacc, exempt, groups int
 	err := s.A.DB.QueryRow(ctx, `SELECT count(*) FILTER (WHERE NOT removed AND controlled), count(*) FILTER (WHERE NOT removed AND controlled AND NOT accessible),
-		(SELECT count(*) FROM point_group WHERE unit_id = $1 AND NOT archived) FROM point WHERE unit_id = $1`, unitID).Scan(&total, &inacc, &groups)
+		count(*) FILTER (WHERE NOT removed AND controlled AND exempt_reason <> ''),
+		(SELECT count(*) FROM point_group WHERE unit_id = $1 AND NOT archived) FROM point WHERE unit_id = $1`, unitID).Scan(&total, &inacc, &exempt, &groups)
 	if err != nil {
 		return nil, err
 	}
@@ -444,7 +445,7 @@ func (s *Service) UnitStats(ctx context.Context, p *auth.Principal, unitID strin
 	if err != nil {
 		return nil, err
 	}
-	return map[string]any{"points": total, "inaccessible": inacc, "inaccessible_ratio": ratio, "groups": groups, "by_type": byType,
+	return map[string]any{"points": total, "inaccessible": inacc, "exempt": exempt, "inaccessible_ratio": ratio, "groups": groups, "by_type": byType,
 		"ratio_limit": 0.03, "ratio_ref": "HJ 1230 5.7.3（新、改、扩建装置不宜超过 3%）"}, nil
 }
 

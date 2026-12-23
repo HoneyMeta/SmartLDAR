@@ -16,6 +16,7 @@ import (
 
 	"github.com/HoneyMeta/SmartLDAR/server/internal/app"
 	"github.com/HoneyMeta/SmartLDAR/server/internal/auth"
+	"github.com/HoneyMeta/SmartLDAR/server/params"
 )
 
 // Rule-based ledger import (表 B.1 layout or a customer's own sheet with the same column names).
@@ -56,6 +57,8 @@ var importColumns = []struct {
 	{"insulated", []string{"是否保温", "保温"}},
 	{"inaccessible", []string{"是否不可达", "不可达"}},
 	{"reason", []string{"不可达原因"}},
+	{"exempt", []string{"豁免原因", "豁免理由", "免检原因"}},
+	{"evidence", []string{"豁免依据", "免检依据"}},
 	{"process", []string{"工艺描述"}},
 	{"locate", []string{"定位设备"}},
 	{"direction", []string{"定位方位", "方位"}},
@@ -243,6 +246,13 @@ func (s *Service) ImportLedger(ctx context.Context, p *auth.Principal, ent strin
 			if inacc && reason == "" {
 				fail("不可达密封点须写明原因（HJ 1230 5.7）")
 			}
+			exempt, ok := params.ParseExemptReason(cell(r, "exempt"))
+			evidence := cell(r, "evidence")
+			if !ok {
+				fail("豁免原因无法识别：“" + cell(r, "exempt") + "”")
+			} else if exempt != "" && evidence == "" {
+				fail("免予检测的密封点须写明豁免依据")
+			}
 			var size, dist *float64
 			if v := cell(r, "size"); v != "" {
 				x, err := strconv.ParseFloat(strings.TrimSuffix(strings.ToLower(v), "mm"), 64)
@@ -324,15 +334,18 @@ func (s *Service) ImportLedger(ctx context.Context, p *auth.Principal, ent strin
 			}
 			code := PointCode(g[1], ext, medium, comp)
 			row.Code = code
-			var pid, oldComp, oldMedium, oldMat, oldReason string
+			var pid, oldComp, oldMedium, oldMat, oldReason, oldExempt, oldEvidence string
 			var oldSize *float64
 			var oldIns, oldAcc bool
-			err := tx.QueryRow(ctx, `SELECT id::text, component, medium, coalesce(material_id::text, ''), size_mm::float8, insulated, accessible, inaccessible_reason
-				FROM point WHERE group_id = $1 AND ext_no = $2`, g[0], ext).Scan(&pid, &oldComp, &oldMedium, &oldMat, &oldSize, &oldIns, &oldAcc, &oldReason)
+			err := tx.QueryRow(ctx, `SELECT id::text, component, medium, coalesce(material_id::text, ''), size_mm::float8, insulated, accessible, inaccessible_reason, exempt_reason, exempt_evidence
+				FROM point WHERE group_id = $1 AND ext_no = $2`, g[0], ext).Scan(&pid, &oldComp, &oldMedium, &oldMat, &oldSize, &oldIns, &oldAcc, &oldReason, &oldExempt, &oldEvidence)
+			if _, given := res.Columns["exempt"]; !given { // a sheet without the column leaves the exemption as it is
+				exempt, evidence = oldExempt, oldEvidence
+			}
 			switch {
 			case errors.Is(err, pgx.ErrNoRows):
-				if _, err := tx.Exec(ctx, `INSERT INTO point(id, enterprise_id, unit_id, group_id, ext_no, code, component, medium, material_id, size_mm, insulated, accessible, inaccessible_reason, origin)
-					VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,'import')`, app.NewID(), ent, unitID, g[0], ext, code, comp, medium, nullable(matID), size, insulated, !inacc, reason); err != nil {
+				if _, err := tx.Exec(ctx, `INSERT INTO point(id, enterprise_id, unit_id, group_id, ext_no, code, component, medium, material_id, size_mm, insulated, accessible, inaccessible_reason, exempt_reason, exempt_evidence, origin)
+					VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,'import')`, app.NewID(), ent, unitID, g[0], ext, code, comp, medium, nullable(matID), size, insulated, !inacc, reason, exempt, evidence); err != nil {
 					return err
 				}
 				row.Action = "create"
@@ -342,14 +355,14 @@ func (s *Service) ImportLedger(ctx context.Context, p *auth.Principal, ent strin
 				row.Action = "error"
 				row.Errors = append(row.Errors, "类型或物料状态与系统台账不一致，编号会变化：请在系统内走密封点变更")
 			default:
-				same := oldIns == insulated && oldAcc == !inacc && oldReason == reason && (matID == "" || oldMat == matID) &&
+				same := oldIns == insulated && oldAcc == !inacc && oldReason == reason && oldExempt == exempt && oldEvidence == evidence && (matID == "" || oldMat == matID) &&
 					(size == nil || (oldSize != nil && *oldSize == *size))
 				if same {
 					row.Action = "unchanged"
 				} else {
 					if _, err := tx.Exec(ctx, `UPDATE point SET insulated = $2, accessible = $3, inaccessible_reason = $4,
-						material_id = coalesce($5::uuid, material_id), size_mm = coalesce($6, size_mm), version = version + 1 WHERE id = $1`,
-						pid, insulated, !inacc, reason, nullable(matID), size); err != nil {
+						material_id = coalesce($5::uuid, material_id), size_mm = coalesce($6, size_mm), exempt_reason = $7, exempt_evidence = $8, version = version + 1 WHERE id = $1`,
+						pid, insulated, !inacc, reason, nullable(matID), size, exempt, evidence); err != nil {
 						return err
 					}
 					row.Action = "update"

@@ -719,6 +719,13 @@ func (s *Store) Update(ctx context.Context, e *Entity, p *auth.Principal, id str
 			merged[f.Name] = old[f.Name]
 		}
 	}
+	if e.Name == "point" {
+		reason, _ := merged["exempt_reason"].(string)
+		evidence, _ := merged["exempt_evidence"].(string)
+		if reason != "" && strings.TrimSpace(evidence) == "" {
+			return nil, &ValidationError{"exempt_evidence", "免予检测的密封点须写明豁免依据"}
+		}
+	}
 	warnings, err := checkRules(e, merged)
 	if err != nil {
 		return nil, err

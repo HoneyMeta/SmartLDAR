@@ -7,6 +7,9 @@
         <el-form label-width="190px">
           <el-form-item v-for="k in keys" :key="k.key" :label="k.label">
             <el-input-number v-if="k.type === 'number'" v-model="values[k.key]" :min="0" :controls="false" />
+            <el-select v-else-if="k.options" v-model="values[k.key]" style="width: 280px">
+              <el-option v-for="o in k.options" :key="o.value" :value="o.value" :label="o.label" />
+            </el-select>
             <el-input v-else v-model="values[k.key]" />
             <el-button link type="primary" style="margin-left: 8px" @click="save(k.key)">{{ t('保存') }}</el-button>
             <div class="help">{{ k.help }}</div>
@@ -50,11 +53,18 @@ import { t } from '@/i18n'
 import { session } from '@/store'
 import PageHead from '@/components/PageHead.vue'
 
-const keys = [
+const keys: { key: string; label: string; type: string; help: string; options?: { value: string; label: string }[] }[] = [
   { key: 'report.org_name', label: t('报告署名单位'), type: 'text', help: t('出现在台账和报告页眉') },
   { key: 'report.cma_no', label: t('检验检测机构资质证书编号'), type: 'text', help: t('检测机构填写；企业自行检测可留空') },
   { key: 'qc.min_dwell_seconds', label: t('单点最短检测时长（秒）'), type: 'number', help: t('合规自查 C5：短于此时长的记录提示复核（默认 10 秒，约为响应时间的 2 倍）') },
   { key: 'qc.min_gap_seconds', label: t('相邻两点最短间隔（秒）'), type: 'number', help: t('合规自查 C6：同一检测人员相邻两点间隔短于此值时提示（默认 5 秒）') },
+  { key: 'qc.frequency_basis', label: t('检测频次怎么算'), type: 'choice',
+    options: [
+      { value: 'either', label: t('两种都看（默认）') },
+      { value: 'interval', label: t('按相邻两次检测的间隔') },
+      { value: 'calendar', label: t('按自然周期至少一次') },
+    ],
+    help: t('合规自查 C2：标准写“每 3 个月（6 个月）检测一次”，没有说明是相邻两次的间隔，还是每个自然季度（半年）至少一次。“两种都看”时，两种都不满足判不合格，只满足一种只提示。主管部门有明确要求的，改成对应的一种。') },
 ]
 const values = reactive<Record<string, any>>({})
 const ai = ref<any>(null)
@@ -71,7 +81,7 @@ async function save(k: string) {
 
 onMounted(async () => {
   const s = await api.get('/api/admin/settings')
-  Object.assign(values, s.values)
+  Object.assign(values, { 'qc.frequency_basis': 'either' }, s.values)
   ai.value = await api.get('/api/admin/ai').catch(() => null)
   params.value = await api.get('/api/params').catch(() => [])
 })

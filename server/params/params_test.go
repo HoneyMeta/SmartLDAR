@@ -1,6 +1,8 @@
 package params
 
 import (
+	"errors"
+	"strings"
 	"testing"
 	"time"
 )
@@ -172,5 +174,85 @@ func TestDriftBand(t *testing.T) {
 	lo, hi, ok = DriftRetestBand(500, 20)
 	if !ok || lo != 500 || hi != 600 {
 		t.Errorf("positive drift band %g..%g", lo, hi)
+	}
+}
+
+// Exemptions: the unit's standard, the standard it refers to, or HJ 1230 has to provide for the case.
+func TestExemptions(t *testing.T) {
+	l := MustLoad()
+	ok := []struct{ std, reason, comp, medium, by, clause, note string }{
+		{"GB37822", "negative_pressure", "flange", "gas", "GB37822", "8.3.2 a)", ""},
+		{"GB37822", "sealless", "pump", "light_liquid", "GB37822", "8.3.2 b)", ""},
+		{"GB37822", "sealless", "valve", "gas", "GB37822", "8.3.2 e)", ""},
+		{"GB37822", "sealless", "relief", "gas", "GB37822", "8.3.2 e)", ""},
+		// GB 3157x 5.3.3 f): what GB 37822 provides for, and liquids below 10 % VOC.
+		{"GB31570", "sealless", "compressor", "gas", "GB31570", "5.3.3 f)", "8.3.2 c)"},
+		{"GB31571", "low_voc_liquid", "flange", "heavy_liquid", "GB31571", "5.3.3 f)", ""},
+		{"GB31572", "vapor_collection", "valve", "gas", "GB31572", "5.3.3 f)", "8.3.2 h)"},
+		// No more than 15 days a year: only HJ 1230 5.3 says so.
+		{"GB31570", "short_contact", "valve", "gas", "HJ1230", "5.3", ""},
+		{"GB37822", "short_contact", "flange", "light_liquid", "HJ1230", "5.3", ""},
+	}
+	for _, c := range ok {
+		ref, err := l.Exemption(c.std, c.reason, c.comp, c.medium)
+		if err != nil {
+			t.Errorf("%s %s %s: %v", c.std, c.reason, c.comp, err)
+			continue
+		}
+		if ref.Standard != c.by || ref.Clause != c.clause || ref.Code == "" || !strings.Contains(ref.Note, c.note) || (c.note == "") != (ref.Note == "") {
+			t.Errorf("%s %s %s: %+v", c.std, c.reason, c.comp, ref)
+		}
+	}
+	no := []struct{ std, reason, comp, medium string }{
+		{"GB37822", "sealless", "flange", "gas"},               // no sealless flanges in 8.3.2
+		{"GB31570", "sealless", "open_ended", "gas"},           // nor through 5.3.3 f)
+		{"GB31570", "low_voc_liquid", "valve", "gas"},          // liquids only
+		{"GB37822", "low_voc_liquid", "valve", "light_liquid"}, // a rule of GB 3157x
+		{"GB37822", "made_up", "valve", "gas"},
+	}
+	for _, c := range no {
+		_, err := l.Exemption(c.std, c.reason, c.comp, c.medium)
+		var ne *NotExempt
+		if !errors.As(err, &ne) || ne.Code == "" {
+			t.Errorf("%s %s %s %s: %v", c.std, c.reason, c.comp, c.medium, err)
+		}
+	}
+	var ne *NotExempt
+	if _, err := l.Exemption("GB37822+GONE", "sealless", "pump", "gas"); err == nil || errors.As(err, &ne) {
+		t.Error("a missing local standard is an error of its own", err)
+	}
+	// Every national standard can answer (some take the list over from another one).
+	for _, s := range l.Standards() {
+		if s.Layer != "national" {
+			continue
+		}
+		if _, err := l.Exemption(s.Key, "negative_pressure", "valve", "gas"); err != nil && s.Status != "reference" {
+			t.Errorf("%s: %v", s.Key, err)
+		}
+	}
+	if d := l.Describe("GB31570"); !strings.Contains(d, "免予泄漏检测（GB 31570") || !strings.Contains(d, "GB 37822") || !strings.Contains(d, "10%") {
+		t.Error("describe", d)
+	}
+}
+
+func TestExemptReasons(t *testing.T) {
+	for _, r := range ExemptReasons {
+		if exemptLabels[r] == "" {
+			t.Errorf("%s has no name", r)
+		}
+		for _, s := range []string{r, " " + ExemptLabel(r) + " "} {
+			if got, ok := ParseExemptReason(s); !ok || got != r {
+				t.Errorf("parse %q: %q %v", s, got, ok)
+			}
+		}
+	}
+	if len(exemptLabels) != len(ExemptReasons) {
+		t.Error("names without a reason")
+	}
+	if got, ok := ParseExemptReason("  "); !ok || got != "" {
+		t.Error("empty")
+	}
+	if _, ok := ParseExemptReason("不想测"); ok {
+		t.Error("unknown reason accepted")
 	}
 }

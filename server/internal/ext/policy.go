@@ -134,7 +134,7 @@ func init() {
 			"response_factor", "background", "sv", "leak_threshold", "is_leak", "source_level", "rule_ref", "counts_for_emission"},
 		map[string]string{"method": meta.Text}, map[string]rel{"point": {"point_id", "point"}})
 	addSource("point", "enterprise", "",
-		[]string{"unit_id", "group_id", "material_id", "code", "component", "medium", "size_mm", "insulated", "accessible", "controlled",
+		[]string{"unit_id", "group_id", "material_id", "code", "component", "medium", "size_mm", "insulated", "accessible", "exempt_reason", "controlled",
 			"special", "in_service_from", "removed", "removed_on", "origin", "created_at"},
 		nil, map[string]rel{"unit": {"unit_id", "unit"}, "group": {"group_id", "point_group"}, "material": {"material_id", "material"}})
 	addSource("point_group", "enterprise", notArchived,

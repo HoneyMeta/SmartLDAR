@@ -1,5 +1,5 @@
 <template>
-  <el-dialog :model-value="modelValue" :title="(row?.id ? t('编辑') : t('新建')) + entity.label" width="640px" destroy-on-close @update:model-value="(v: boolean) => emit('update:modelValue', v)">
+  <el-dialog :model-value="modelValue" :title="(row?.id ? t('编辑') : t('新建')) + (isEn ? ' ' : '') + entity.label" width="640px" destroy-on-close @update:model-value="(v: boolean) => emit('update:modelValue', v)">
     <el-form ref="formRef" :model="data" label-width="140px" @submit.prevent>
       <el-form-item v-for="f in fields" :key="f.name" :label="f.label" :required="f.required" :error="errors[f.name]">
         <template v-if="f.type === 'ref'">
@@ -46,7 +46,7 @@ import RefSelect from './RefSelect.vue'
 import { api, ApiError, errMsg } from '@/api'
 import { session, type Entity, type Field } from '@/store'
 import { label } from '@/labels'
-import { t } from '@/i18n'
+import { isEn, t } from '@/i18n'
 import { unitTemplates, pick } from '@/templates'
 
 const props = defineProps<{ modelValue: boolean; entity: Entity; row?: Record<string, any> | null; defaults?: Record<string, any> }>()

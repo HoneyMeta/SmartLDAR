@@ -189,7 +189,7 @@ func addTo(st *state, p *Pack) error {
 		}
 		if s.Status == "" {
 			s.Status = "verified"
-			if s.Leak == nil && len(s.Frequency) == 0 && s.Repair == nil && s.Initial == nil && s.RecordYears == nil {
+			if s.Leak == nil && len(s.Frequency) == 0 && s.Repair == nil && s.Initial == nil && s.RecordYears == nil && len(s.Exemptions) == 0 {
 				s.Status = "reference"
 			}
 		}
@@ -274,6 +274,22 @@ func checkStandard(byKey map[string]*Standard, s *Standard, inPack map[string]bo
 	}
 	if r := s.Repair; r != nil && r.Urgent != nil && (r.Urgent.Hours <= 0 || r.Urgent.SV <= 0 || r.Urgent.Clause == "") {
 		return errors.New("repair.urgent needs sv, hours and clause")
+	}
+	for _, x := range s.Exemptions {
+		if !contains(ExemptReasons, x.Reason) {
+			return fmt.Errorf("exemptions: unknown reason %q", x.Reason)
+		}
+		if x.Clause == "" || x.Text == "" {
+			return errors.New("exemptions need clause and text")
+		}
+		for _, c := range x.Components {
+			if !contains(Components, c) {
+				return fmt.Errorf("exemptions: unknown component %q", c)
+			}
+		}
+	}
+	if s.ExemptAs != nil {
+		return errors.New("exempt_as is only for the national standards")
 	}
 	if i := s.Initial; i != nil && (i.Days <= 0 || i.Clause == "") {
 		return errors.New("initial needs days and clause")

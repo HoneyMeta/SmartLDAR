@@ -23,7 +23,7 @@
         <div class="toolbar" style="padding: 12px 12px 0">
           <el-radio-group v-model="rule" size="small" @change="page(0)">
             <el-radio-button value="">{{ t('全部（{p0}）', { p0: r.items_all }) }}</el-radio-button>
-            <el-radio-button v-for="k in ruleKeys" :key="k" :value="k">{{ k }}{{ paren(r.summary[k]) }}</el-radio-button>
+            <el-radio-button v-for="k in ruleKeys" :key="k" :value="k">{{ ruleName(k) }}{{ paren(r.summary[k]) }}</el-radio-button>
           </el-radio-group>
         </div>
         <el-table v-loading="paging" :data="r.items" size="small" max-height="calc(100vh - 400px)">
@@ -34,7 +34,7 @@
           <el-table-column :label="t('核算方法')" width="110"><template #default="{ row }">{{ row.method === 'average' ? t('平均系数法') : t('相关方程法') }}</template></el-table-column>
           <el-table-column :label="t('发现')" min-width="380">
             <template #default="{ row }">
-              <div v-for="f in row.findings" :key="f.rule" class="small">
+              <div v-for="f in row.findings" :key="f.rule" class="small" style="white-space: normal">
                 <el-tag size="small" :type="f.severity === 'fail' ? 'danger' : f.severity === 'warn' ? 'warning' : 'info'" effect="plain">{{ ruleName(f.rule) }}</el-tag>
                 {{ msg(f) }} <span class="muted">{{ t(f.ref) }}</span>
                 <el-tag v-if="f.override" size="small" type="info">{{ t('已复核：{p0}', { p0: f.override === 'accept' ? t('采信') : t('不采信') }) }}</el-tag>
@@ -73,11 +73,11 @@ function explain() {
 const r = ref<any>(null)
 const loading = ref(false)
 const rule = ref('')
-const ruleName = (k: string) => (k === 'inaccessible' ? t('不可达') : k)
+const ruleName = (k: string) => (k === 'inaccessible' ? t('不可达') : k === 'exempt' ? t('免检') : k)
 // Findings carry a message template and its values (key, args); older stored runs only have the Chinese text.
 const msg = (x: { message: string; key?: string; args?: string[] }) =>
   x.key ? t(x.key, Object.fromEntries((x.args ?? []).map((v, i) => ['p' + i, v]))) : t(x.message)
-const ruleKeys = computed(() => Object.keys(r.value?.summary ?? {}).filter((k) => /^C\d/.test(k)).sort())
+const ruleKeys = computed(() => Object.keys(r.value?.summary ?? {}).filter((k) => /^C\d|^exempt$/.test(k)).sort())
 const paging = ref(false)
 
 async function run() {

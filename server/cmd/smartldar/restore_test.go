@@ -66,7 +66,7 @@ func TestBackupRestore(t *testing.T) {
 	backups := t.TempDir()
 
 	// A backup made at schema 9 (before migration 0010), with a file and a pack.
-	freshDB(t, "smartldar_test_b1")
+	freshDB(t, testDB("_b1"))
 	onApp(t, func(a *app.App) {
 		if err := db.UpgradeTo(ctx, a.DB, 9, nil); err != nil {
 			t.Fatal(err)
@@ -105,7 +105,7 @@ func TestBackupRestore(t *testing.T) {
 
 	// Restore with this program: schema 9, the data, then 0010; files and packs back in place.
 	t.Setenv("SMARTLDAR_DB_URL", dev)
-	freshDB(t, "smartldar_test_b2")
+	freshDB(t, testDB("_b2"))
 	if err := restoreCmd([]string{old}); err != nil {
 		t.Fatal("restore:", err)
 	}
@@ -129,7 +129,7 @@ func TestBackupRestore(t *testing.T) {
 
 	// Refused: a database that already has a newer schema than the backup; a backup from a newer program.
 	t.Setenv("SMARTLDAR_DB_URL", dev)
-	freshDB(t, "smartldar_test_b3")
+	freshDB(t, testDB("_b3"))
 	onApp(t, func(a *app.App) {
 		if err := db.Upgrade(ctx, a.DB, nil); err != nil {
 			t.Fatal(err)
@@ -141,14 +141,14 @@ func TestBackupRestore(t *testing.T) {
 	newer := filepath.Join(backups, "newer.zip")
 	rewriteManifest(t, old, newer, map[string]any{"schema": 999, "version": "9.9.9"})
 	t.Setenv("SMARTLDAR_DB_URL", dev)
-	freshDB(t, "smartldar_test_b4")
+	freshDB(t, testDB("_b4"))
 	if err := restoreCmd([]string{newer}); err == nil || !strings.Contains(err.Error(), "newer program") {
 		t.Fatal("restore of a newer backup:", err)
 	}
 	t.Setenv("SMARTLDAR_DB_URL", dev)
 	conn, err := pgx.Connect(ctx, os.Getenv("SMARTLDAR_TEST_ADMIN_DB_URL"))
 	if err == nil {
-		for _, n := range []string{"smartldar_test_b1", "smartldar_test_b2", "smartldar_test_b3", "smartldar_test_b4"} {
+		for _, n := range []string{testDB("_b1"), testDB("_b2"), testDB("_b3"), testDB("_b4")} {
 			_, _ = conn.Exec(ctx, `DROP DATABASE IF EXISTS `+n+` WITH (FORCE)`)
 		}
 		conn.Close(ctx)

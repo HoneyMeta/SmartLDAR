@@ -6,6 +6,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"math"
 	"slices"
@@ -24,7 +25,7 @@ import (
 )
 
 // CheckRulesVersion identifies the compliance self-check rule set stored with every run.
-const CheckRulesVersion = "selfcheck-2026.1"
+const CheckRulesVersion = "selfcheck-2026.2"
 
 // Finding is one self-check result for a point.
 type Finding struct {
@@ -67,7 +68,8 @@ type PointCheck struct {
 	UnitName   string    `json:"unit_name"`
 	Component  string    `json:"component"`
 	Accessible bool      `json:"accessible"`
-	Method     string    `json:"method"` // correlation or average
+	Exempt     bool      `json:"exempt,omitempty"` // exempt from detection under the unit's standards
+	Method     string    `json:"method"`           // correlation or average
 	Detections int       `json:"detections"`
 	Findings   []Finding `json:"findings"`
 }
@@ -75,7 +77,7 @@ type PointCheck struct {
 type pointRow struct {
 	key                                                     uid
 	id, code, unitID, unitName, comp, medium, std, industry string
-	material, group                                         string
+	material, group, exempt                                 string
 	accessible                                              bool
 	wfTOC, wfCH4                                            float64
 	inService, removedOn                                    *time.Time
@@ -121,6 +123,7 @@ type dataset struct {
 	overrides map[string]map[string]string
 	minDwell  float64
 	minGap    float64
+	freqBasis string // how C2 reads the detection frequency, see FrequencyBases
 }
 
 type freqMemo struct {
@@ -320,18 +323,19 @@ func (s *Service) load(ctx context.Context, ent string, year int, asOf time.Time
 		fns = append(fns, func() error {
 			in := interner{}
 			err := s.each(ctx, `SELECT p.id, p.code, p.unit_id::text, p.component, p.medium, p.accessible, coalesce(m.wf_toc, 1)::float8, coalesce(m.wf_ch4, 0)::float8,
-					p.in_service_from, p.removed_on, p.created_at, coalesce(p.material_id::text, ''), p.group_id::text
+					p.in_service_from, p.removed_on, p.created_at, coalesce(p.material_id::text, ''), p.group_id::text, p.exempt_reason
 				FROM point p LEFT JOIN material m ON m.id = p.material_id
 				WHERE p.enterprise_id = $1 AND p.controlled AND (NOT p.removed OR p.removed_on >= $2::date) AND get_byte(uuid_send(p.id), 15) % 4 = $3`,
 				[]any{ent, y0, i}, func(rows pgx.Rows) error {
 					var r pointRow
 					if err := rows.Scan(&r.key, &r.code, nil, nil, nil, &r.accessible, &r.wfTOC, &r.wfCH4,
-						&r.inService, &r.removedOn, &r.createdAt, nil, nil); err != nil {
+						&r.inService, &r.removedOn, &r.createdAt, nil, nil, nil); err != nil {
 						return err
 					}
 					raw := rows.RawValues()
 					r.id = uidString(r.key)
 					r.unitID, r.comp, r.medium, r.material, r.group = in.get(raw[2]), in.get(raw[3]), in.get(raw[4]), in.get(raw[11]), in.get(raw[12])
+					r.exempt = in.get(raw[13])
 					ptParts[i] = append(ptParts[i], r)
 					return nil
 				})
@@ -367,7 +371,7 @@ func (s *Service) load(ctx context.Context, ent string, year int, asOf time.Time
 		},
 		func() error {
 			return s.each(ctx, `SELECT unit_id::text, coalesce(group_id::text, ''), coalesce(point_id::text, ''), started_at, coalesce(ended_at, $3)
-				FROM no_medium_period WHERE enterprise_id = $1 AND started_at < $3 AND (ended_at IS NULL OR ended_at > $2)`, []any{ent, y0, y1}, func(rows pgx.Rows) error {
+				FROM no_medium_period WHERE enterprise_id = $1 AND started_at < $3 AND (ended_at IS NULL OR ended_at > $2)`, []any{ent, prevFrom, y1}, func(rows pgx.Rows) error {
 				var u, g, pt string
 				var w emission.Window
 				if err := rows.Scan(&u, &g, &pt, &w.From, &w.To); err != nil {
@@ -427,6 +431,7 @@ func (s *Service) load(ctx context.Context, ent string, year int, asOf time.Time
 		func() error {
 			d.minDwell = s.settingFloat(ctx, ent, "qc.min_dwell_seconds", 10)
 			d.minGap = s.settingFloat(ctx, ent, "qc.min_gap_seconds", 5)
+			d.freqBasis = s.frequencyBasis(ctx, ent)
 			return nil
 		},
 	)...)
@@ -505,6 +510,95 @@ func (s *Service) settingFloat(ctx context.Context, ent, key string, def float64
 	return v
 }
 
+// FrequencyBases are the values of the setting qc.frequency_basis: how C2 reads "at least once
+// every N months". The standards do not say, and HJ 1230 6.4.1 speaks of both the interval
+// between rounds and the number of rounds a year.
+//
+//	either    fail when neither reading is met, a notice when only one is (default)
+//	interval  no more than N months between two adjacent detections
+//	calendar  at least one detection in every calendar period of N months
+var FrequencyBases = []string{"either", "interval", "calendar"}
+
+func (s *Service) frequencyBasis(ctx context.Context, ent string) string {
+	var v string
+	if err := s.A.DB.QueryRow(ctx, `SELECT value #>> '{}' FROM org_setting
+		WHERE org_id = (SELECT org_id FROM enterprise WHERE id = $1) AND key = 'qc.frequency_basis'`, ent).Scan(&v); err != nil || !slices.Contains(FrequencyBases, v) {
+		return FrequencyBases[0]
+	}
+	return v
+}
+
+// idle is the time in [from, to) that the windows cover; they may overlap each other.
+func idle(ws []emission.Window, from, to time.Time) time.Duration {
+	var in []emission.Window
+	for _, w := range ws {
+		a, b := w.From, w.To
+		if a.Before(from) {
+			a = from
+		}
+		if b.After(to) {
+			b = to
+		}
+		if a.Before(b) {
+			in = append(in, emission.Window{From: a, To: b})
+		}
+	}
+	slices.SortFunc(in, func(a, b emission.Window) int { return a.From.Compare(b.From) })
+	var sum time.Duration
+	at := from
+	for _, w := range in {
+		if w.From.After(at) {
+			at = w.From
+		}
+		if w.To.After(at) {
+			sum += w.To.Sub(at)
+			at = w.To
+		}
+	}
+	return sum
+}
+
+// lateInterval reports whether two adjacent detections, or the last one and end, are more than
+// months apart (plus one day). Time without process medium does not count (HJ 1230 6.4.2).
+func lateInterval(from, end time.Time, dets []time.Time, months int, noMedium []emission.Window) bool {
+	over := func(a, b time.Time) bool {
+		return b.After(a.AddDate(0, months, 1).Add(idle(noMedium, a, b)))
+	}
+	cursor := from
+	for _, x := range dets {
+		if over(cursor, x) {
+			return true
+		}
+		cursor = x
+	}
+	return over(cursor, end)
+}
+
+// missedPeriod reports whether a calendar period of months (quarter, half-year, year …) of the
+// year starting at y0 has no detection. Only periods the point was in service for from start to
+// end, that are over by end and that were not entirely without process medium count. ok is
+// false when the interval does not divide a year, so there are no such periods.
+func missedPeriod(y0, from, end time.Time, dets []time.Time, months int, noMedium []emission.Window) (missed, ok bool) {
+	if months <= 0 || 12%months != 0 {
+		return false, false
+	}
+	for m := 0; m < 12; m += months {
+		a, b := y0.AddDate(0, m, 0), y0.AddDate(0, m+months, 0)
+		if a.Before(from) || b.After(end) || idle(noMedium, a, b) >= b.Sub(a) {
+			continue
+		}
+		if !slices.ContainsFunc(dets, func(t time.Time) bool { return !t.Before(a) && t.Before(b) }) {
+			return true, true
+		}
+	}
+	return false, true
+}
+
+// windows are the times a point was without process medium: its own, its group's and its unit's.
+func (d *dataset) windows(pt pointRow) []emission.Window {
+	return append(append(append([]emission.Window{}, d.noMedium[pt.id]...), d.grpNoMed[pt.group]...), d.unitNoMed[pt.unitID]...)
+}
+
 func dayOf(t time.Time, loc *time.Location) time.Time {
 	t = t.In(loc)
 	return time.Date(t.Year(), t.Month(), t.Day(), 0, 0, 0, 0, loc)
@@ -528,20 +622,37 @@ func (s *Service) checkPoint(d *dataset, pt pointRow) PointCheck {
 		add("inaccessible", "info", tk("修改单 10.2.3、10.3"), tk("不可达点，按平均排放系数法核算"))
 		return pc
 	}
+	// Exempt points: whether the reason holds is judged by the standards the unit follows now.
+	if pt.exempt != "" {
+		ref, err := s.A.Params.Exemption(pt.std, pt.exempt, pt.comp, pt.medium)
+		var no *params.NotExempt
+		switch {
+		case err == nil && len(dets) == 0:
+			pc.Exempt, pc.Method = true, "average"
+			add("exempt", "info", ref.String(), tk("免予检测，本年没有检测值，按平均排放系数法核算（修改单 10.3）"))
+			return pc
+		case err == nil:
+			pc.Exempt = true
+			add("exempt", "info", ref.String(), tk("免予检测；本年有检测值，按检测值核算"))
+		case errors.As(err, &no):
+			add("exempt", "warn", no.Code, tk("登记的豁免理由不属于所执行标准的免检情形，按应检密封点处理"))
+		}
+	}
 	// C1 periodic values exist
 	if len(dets) == 0 {
 		add("C1", "fail", tk("修改单 10.1、10.3"), tk("本年没有周期性检测值"))
 	}
-	// C2 frequency
-	if f, err := s.frequency(d, pt.std, pt.comp, pt.medium); err == nil && len(dets) > 0 {
-		start := d.y0
-		if pt.inService != nil && pt.inService.After(start) {
-			start = *pt.inService
+	// C2 frequency, in the two readings of "at least once every N months" (see FrequencyBases)
+	if f, err := s.frequency(d, pt.std, pt.comp, pt.medium); err == nil && len(dets) > 0 && !pc.Exempt {
+		life := d.y0 // since when the point could be detected this year
+		if pt.inService != nil && pt.inService.After(life) {
+			life = *pt.inService
 		}
+		start := life
 		if prev, ok := d.prevLast[pt.key]; ok {
 			start = prev.at(s.A.Loc)
 		} else if pt.createdAt.After(start) {
-			start = pt.createdAt
+			start, life = pt.createdAt, pt.createdAt
 		}
 		end := d.y1
 		if d.asOf.Before(end) {
@@ -550,20 +661,28 @@ func (s *Service) checkPoint(d *dataset, pt pointRow) PointCheck {
 		if pt.removedOn != nil && pt.removedOn.Before(end) {
 			end = *pt.removedOn
 		}
-		cursor := start
-		late := false
-		for _, x := range dets {
-			xs := x.at(s.A.Loc)
-			if xs.After(cursor.AddDate(0, f.Months, 1)) {
-				late = true
+		at := make([]time.Time, len(dets))
+		for i, x := range dets {
+			at[i] = x.at(s.A.Loc)
+		}
+		idleTimes := d.windows(pt)
+		late := lateInterval(start, end, at, f.Months, idleTimes)
+		missed, calendar := missedPeriod(d.y0, life, end, at, f.Months, idleTimes)
+		switch {
+		case d.freqBasis == "interval" || !calendar:
+			if late {
+				add("C2", "fail", f.Ref.String(), tk("检测间隔超过 {p0} 个月"), f.Months)
 			}
-			cursor = xs
-		}
-		if end.After(cursor.AddDate(0, f.Months, 1)) {
-			late = true
-		}
-		if late {
-			add("C2", "fail", f.Ref.String(), tk("检测间隔超过 {p0} 个月"), f.Months)
+		case d.freqBasis == "calendar":
+			if missed {
+				add("C2", "fail", f.Ref.String(), tk("有自然周期（每 {p0} 个月）没有检测"), f.Months)
+			}
+		case late && missed:
+			add("C2", "fail", f.Ref.String(), tk("检测间隔超过 {p0} 个月，且有自然周期没有检测"), f.Months)
+		case late:
+			add("C2", "warn", f.Ref.String(), tk("相邻两次检测间隔超过 {p0} 个月，但每个自然周期都检测过；主管部门按间隔认定时不合格"), f.Months)
+		case missed:
+			add("C2", "warn", f.Ref.String(), tk("有自然周期（每 {p0} 个月）没有检测，但相邻间隔没有超期；主管部门按自然周期认定时不合格"), f.Months)
 		}
 	}
 	// C3 record completeness, C4 daily instrument check, C5 dwell
@@ -645,6 +764,9 @@ func (s *Service) SelfCheck(ctx context.Context, p *auth.Principal, ent string, 
 		summary[pc.Method]++
 		for _, f := range pc.Findings {
 			summary[f.Rule]++
+			if f.Rule == "C2" && f.Severity == "warn" {
+				summary["notice_C2"]++ // met in one reading of the frequency only
+			}
 		}
 		if len(pc.Findings) > 0 {
 			out = append(out, pc)
@@ -675,7 +797,7 @@ func (s *Service) SelfCheck(ctx context.Context, p *auth.Principal, ent string, 
 	_ = s.A.DB.QueryRow(ctx, `SELECT count(*) FROM repair WHERE enterprise_id = $1 AND status IN ('open', 'attempted') AND repair_due < now() AND NOT delayed`, ent).Scan(&overdue)
 	slices.SortStableFunc(out, func(a, b PointCheck) int { return strings.Compare(a.Code, b.Code) })
 	return map[string]any{
-		"rules_version": CheckRulesVersion, "year": year, "points": len(d.points), "summary": summary,
+		"rules_version": CheckRulesVersion, "frequency_basis": d.freqBasis, "year": year, "points": len(d.points), "summary": summary,
 		"process": []map[string]any{
 			processRule("C6", tooClose, tk("同一检测人员相邻两点间隔少于 {p0} 秒的次数"), fmt.Sprintf("%.0f", d.minGap)),
 			processRule("C7", reused, tk("同一张照片用于多个密封点的次数")),
@@ -730,10 +852,13 @@ func (s *Service) RunEmission(ctx context.Context, p *auth.Principal, in RunInpu
 		}
 		pin := emission.PointInput{PointID: pt.id, Industry: ind, Component: emission.Component(pt.comp), Medium: emission.Medium(pt.medium),
 			Accessible: pt.accessible, WFTOC: pt.wfTOC, WFCH4: pt.wfCH4, ForceAverage: pc.Method == "average" && pt.accessible}
+		if pc.Exempt && pc.Detections == 0 {
+			pin.ForceAverage = false // nothing wrong with its data, there is none: the engine uses the average method
+		}
 		if pin.ForceAverage {
 			var reasons []string
 			for _, f := range pc.Findings {
-				if f.Severity == "fail" && f.Override != "accept" {
+				if (f.Severity == "fail" && f.Override != "accept") || (f.Severity != "fail" && f.Override == "reject") {
 					reasons = append(reasons, f.Rule+" "+f.Message)
 				}
 			}
@@ -747,7 +872,7 @@ func (s *Service) RunEmission(ctx context.Context, p *auth.Principal, in RunInpu
 		}
 		// Provisional run early in the year: a point not yet detected this year keeps last
 		// year's last periodic value as an estimate instead of falling to the average method.
-		if in.Kind == "provisional" && len(pin.Periodic) == 0 && pt.accessible {
+		if in.Kind == "provisional" && len(pin.Periodic) == 0 && pt.accessible && !pc.Exempt {
 			if prev, ok := d.prevLast[pt.key]; ok && prev.hasSV && onlyMissing(pc) {
 				pin.Periodic = []emission.Measurement{{At: d.y0, SV: prev.sv, Leak: prev.isLeak, RecordID: uidString(prev.id)}}
 				pin.ForceAverage = false
@@ -767,7 +892,7 @@ func (s *Service) RunEmission(ctx context.Context, p *auth.Principal, in RunInpu
 		if !from.Equal(d.y0) || !to.Equal(d.y1) {
 			pin.Active = []emission.Window{{From: from, To: to}}
 		}
-		pin.NoMedium = append(append(append([]emission.Window{}, d.noMedium[pt.id]...), d.grpNoMed[pt.group]...), d.unitNoMed[pt.unitID]...)
+		pin.NoMedium = d.windows(pt)
 		r := ms.ComputePoint(d.year, s.A.Loc, pin)
 		results = append(results, r)
 		methodCount[string(r.Category)]++
@@ -788,6 +913,9 @@ func (s *Service) RunEmission(ctx context.Context, p *auth.Principal, in RunInpu
 			}
 		}
 		fmt.Fprintf(h, "%s|%v|%d|%d\n", pt.id, pin.Accessible, len(pin.Periodic), len(pin.Retests))
+		if pc.Exempt {
+			fmt.Fprintf(h, "exempt|%s\n", pt.exempt)
+		}
 		for _, m := range pin.Periodic {
 			fmt.Fprintf(h, "%s|%s|%v\n", m.RecordID, m.At.UTC().Format(time.RFC3339), m.SV)
 		}
@@ -798,7 +926,7 @@ func (s *Service) RunEmission(ctx context.Context, p *auth.Principal, in RunInpu
 		unitOut[id] = map[string]any{"name": unitNames[id], "totals": t}
 	}
 	paramsSnap := map[string]any{"method": ms.ID, "method_title": ms.Title, "method_source": ms.Source, "params_version": s.A.Params.Version,
-		"check_rules": CheckRulesVersion, "zero_below": ms.ZeroBelow, "pegged_from": ms.PeggedFrom, "fixed_wf_toc": ms.FixedWFTOC, "methane_cap": ms.MethaneCap,
+		"check_rules": CheckRulesVersion, "frequency_basis": d.freqBasis, "zero_below": ms.ZeroBelow, "pegged_from": ms.PeggedFrom, "fixed_wf_toc": ms.FixedWFTOC, "methane_cap": ms.MethaneCap,
 		"assumptions": Assumptions, "categories": methodCount}
 	totalsOut := map[string]any{"no_leak_kg": totals.NoLeakKG, "leak_kg": totals.LeakKG, "average_kg": totals.AverageKG, "total_kg": totals.TotalKG,
 		"points": totals.Points, "deductible_substances_kg": substances}
@@ -851,6 +979,7 @@ var Assumptions = []string{
 	"A4 年中投用、永久移除的密封点按日期裁剪排放时间",
 	"A5 上年泄漏在本年首次周期检测前修复的，1 月 1 日至修复时间按上年泄漏检测值计（附录 F 注 3）",
 	"A6 季度结果为暂估，年度结束后按中点法整体重算；暂估时本年尚未检测的点沿用上年末次检测值",
+	"A7 免予检测的密封点本年没有检测值的，按修改单 10.3 对无检测值密封点的规定用平均排放系数法",
 }
 
 // Deductible are the 18 substances of 财税〔2026〕50号 第九条, keyed as in material composition.

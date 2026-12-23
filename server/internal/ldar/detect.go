@@ -32,6 +32,9 @@ type PlanInput struct {
 	Months       []int    `json:"months"` // include points whose frequency is one of these (e.g. [3] for a quarterly round)
 	SplitBy      string   `json:"split_by"`
 	Assignees    []string `json:"assignees"`
+	// IncludeExempt adds the points exempt from detection to a periodic plan, for a voluntary
+	// survey: with detection values they are accounted by the correlation method.
+	IncludeExempt bool `json:"include_exempt"`
 }
 
 // CreatePlan creates a plan with one task per unit (or per area) and freezes the point lists
@@ -65,7 +68,7 @@ func (s *Service) CreatePlan(ctx context.Context, p *auth.Principal, in PlanInpu
 	planID := app.NewID()
 	tasks := 0
 	err := s.A.Tx(ctx, func(tx pgx.Tx) error {
-		rule, _ := json.Marshal(map[string]any{"months": in.Months, "split_by": in.SplitBy, "kind": kind})
+		rule, _ := json.Marshal(map[string]any{"months": in.Months, "split_by": in.SplitBy, "kind": kind, "include_exempt": in.IncludeExempt})
 		if _, err := tx.Exec(ctx, `INSERT INTO detect_plan(id, enterprise_id, name, year, period, starts_on, due_on, unit_ids, rule, status, created_by)
 			VALUES ($1,$2,$3,$4,$5,$6,$7,$8::uuid[],$9,'released',$10)`, planID, in.EnterpriseID, in.Name, in.Year, in.Period, in.StartsOn, in.DueOn, in.UnitIDs, string(rule), p.UserID); err != nil {
 			return err
@@ -77,10 +80,10 @@ func (s *Service) CreatePlan(ctx context.Context, p *auth.Principal, in PlanInpu
 				return app.Fail("unit", "装置不属于该企业")
 			}
 			type pt struct {
-				id, code, comp, med, area string
-				acc                       bool
+				id, code, comp, med, area, exempt string
+				acc                               bool
 			}
-			rows, err := tx.Query(ctx, `SELECT p.id::text, p.code, p.component, p.medium, p.accessible, coalesce(g.area_id::text, '')
+			rows, err := tx.Query(ctx, `SELECT p.id::text, p.code, p.component, p.medium, p.accessible, coalesce(g.area_id::text, ''), p.exempt_reason
 				FROM point p JOIN point_group g ON g.id = p.group_id
 				WHERE p.unit_id = $1 AND NOT p.removed AND p.controlled ORDER BY p.code`, unitID)
 			if err != nil {
@@ -89,7 +92,7 @@ func (s *Service) CreatePlan(ctx context.Context, p *auth.Principal, in PlanInpu
 			var pts []pt
 			for rows.Next() {
 				var x pt
-				if err := rows.Scan(&x.id, &x.code, &x.comp, &x.med, &x.acc, &x.area); err != nil {
+				if err := rows.Scan(&x.id, &x.code, &x.comp, &x.med, &x.acc, &x.area, &x.exempt); err != nil {
 					rows.Close()
 					return err
 				}
@@ -99,6 +102,11 @@ func (s *Service) CreatePlan(ctx context.Context, p *auth.Principal, in PlanInpu
 			byTask := map[string][]pt{}
 			var order []string
 			for _, x := range pts {
+				if kind == "periodic" && x.exempt != "" && !in.IncludeExempt {
+					if _, err := s.A.Params.Exemption(std, x.exempt, x.comp, x.med); err == nil {
+						continue
+					}
+				}
 				if kind == "periodic" && len(in.Months) > 0 {
 					f, err := s.A.Params.Frequency(std, x.comp, x.med)
 					if err != nil || !containsInt(in.Months, f.Months) {

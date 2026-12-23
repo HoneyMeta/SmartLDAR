@@ -4,6 +4,7 @@ import (
 	"crypto/ed25519"
 	"crypto/rand"
 	"encoding/base64"
+	"errors"
 	"os"
 	"path/filepath"
 	"strings"
@@ -356,4 +357,73 @@ func countPacks(l *Library, key string) []*Pack {
 		}
 	}
 	return out
+}
+
+// A local standard with a list of its own restricts the exemptions; one without leaves them.
+func TestPackExemptions(t *testing.T) {
+	const pack = `
+key: testexempt
+name: 测试免检情形
+kind: province
+region: 测试省
+version: "1"
+checked: "2026-12-21"
+standards:
+  - key: TEST_EX
+    code: "DB99/ 8—2026"
+    title: 测试用地方标准
+    applies_to: [GB37822]
+    exemptions:
+      - {reason: sealless, components: [pump], clause: "7.1", text: 屏蔽泵}
+  - key: TEST_SILENT
+    code: "DB99/ 9—2026"
+    title: 没有写免检情形的标准
+    repair: {first_days: 5, complete_days: 10, clause: "6.1"}
+`
+	l, err := parse()
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, err := ParsePack([]byte(pack))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := l.AddPack(p); err != nil {
+		t.Fatal(err)
+	}
+	if s, _ := l.Standard("TEST_EX"); s.Status != "verified" {
+		t.Error("status", s.Status)
+	}
+	if ref, err := l.Exemption("GB37822+TEST_EX", "sealless", "pump", "gas"); err != nil || !strings.Contains(ref.String(), "8.3.2 b)") || !strings.Contains(ref.Note, "DB99/ 8—2026 7.1") {
+		t.Error("both provide", ref, err)
+	}
+	for _, c := range [][2]string{{"sealless", "valve"}, {"negative_pressure", "pump"}, {"short_contact", "pump"}} {
+		var no *NotExempt
+		if _, err := l.Exemption("GB37822+TEST_EX", c[0], c[1], "gas"); !errors.As(err, &no) || no.Code != "DB99/ 8—2026" {
+			t.Error("restricted", c, err)
+		}
+	}
+	if _, err := l.Exemption("GB37822+TEST_SILENT", "sealless", "valve", "gas"); err != nil {
+		t.Error("a silent local standard does not restrict", err)
+	}
+	if _, err := l.Exemption("GB31571+TEST_EX", "sealless", "valve", "gas"); err != nil {
+		t.Error("applies_to", err)
+	}
+	for _, bad := range []string{
+		`      - {reason: made_up, clause: "7.1", text: x}`,
+		`      - {reason: sealless, clause: "", text: x}`,
+		`      - {reason: sealless, clause: "7.1", text: ""}`,
+		`      - {reason: sealless, components: [teapot], clause: "7.1", text: x}`,
+		"      - {reason: sealless, clause: \"7.1\", text: x}\n    exempt_as: {standard: GB37822, clause: \"7\"}",
+	} {
+		s := strings.Replace(pack, `      - {reason: sealless, components: [pump], clause: "7.1", text: 屏蔽泵}`, bad, 1)
+		l, _ := parse()
+		p, err := ParsePack([]byte(s))
+		if err == nil {
+			err = l.AddPack(p)
+		}
+		if err == nil {
+			t.Error("accepted", bad)
+		}
+	}
 }

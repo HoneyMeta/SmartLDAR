@@ -775,9 +775,19 @@ func (s *Service) AnnualReport(ctx context.Context, p *auth.Principal, ent strin
 		sr := [][]string{}
 		sum, _ := sc["summary"].(map[string]int)
 		for _, k := range []string{"C1", "C2", "C3", "C4", "C5"} {
-			sr = append(sr, []string{k, ruleText[k], itoa(sum[k])})
+			n := sum[k]
+			if k == "C2" {
+				n -= sum["notice_C2"]
+			}
+			sr = append(sr, []string{k, ruleText[k], itoa(n)})
+			if k == "C2" && sum["notice_C2"] > 0 {
+				sr = append(sr, []string{k, ruleText["notice_C2"], itoa(sum["notice_C2"])})
+			}
 		}
 		sr = append(sr, []string{"—", ruleText["inaccessible"], itoa(sum["inaccessible"])})
+		if sum["exempt"] > 0 {
+			sr = append(sr, []string{"—", ruleText["exempt"], itoa(sum["exempt"])})
+		}
 		if pr, ok := sc["process"].([]map[string]any); ok {
 			for _, x := range pr {
 				sr = append(sr, []string{fmt.Sprint(x["rule"]), fmt.Sprint(x["message"]), fmt.Sprint(x["count"])})
@@ -827,7 +837,9 @@ func (s *Service) AnnualReport(ctx context.Context, p *auth.Principal, ent strin
 var ruleText = map[string]string{
 	"inaccessible": "不可达密封点（按平均排放系数法核算）",
 	"C1":           "本年没有周期性检测值的密封点",
-	"C2":           "检测间隔超过规定频次的密封点",
+	"exempt":       "登记了豁免原因的密封点（免检条件成立且本年没有检测值的，按平均排放系数法核算）",
+	"C2":           "检测频次不符合规定的密封点",
+	"notice_C2":    "检测频次只满足“相邻间隔”或“自然周期”一种读法的密封点（提示，数据照常采用）",
 	"C3":           "检测记录缺仪器型号、编号、示值或本底值的密封点",
 	"C4":           "当日检测前没有合格仪器检查的密封点",
 	"C5":           "单点检测耗时过短的密封点",

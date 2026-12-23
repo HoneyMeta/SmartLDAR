@@ -9,7 +9,7 @@
 #   other_liquid    重液   → 液态 VOCs 物料中的“其他”
 # 比较方式（comparator）：gt = “超过”（等于认定浓度不算泄漏）；ge = “大于等于”。
 
-version: "2026.12.1"
+version: "2026.12.2"
 
 standards:
   - key: GB37822
@@ -51,6 +51,29 @@ standards:
       delay_text: 延迟修复方案报生态环境主管部门备案，并于下次停车（工）检修期间完成修复
       delay_conditions: [装置停车（工）条件下才能修复, 立即修复存在安全风险, 其他特殊情况]
     record_years: {value: 3, clause: "8.5"}
+    # 免予泄漏检测的条件（满足其一即可）；是否符合由企业认定并留依据
+    exemptions:
+      - {reason: negative_pressure, clause: "8.3.2 a)", text: 正常工作状态，系统处于负压状态}
+      - reason: sealless
+        components: [pump]
+        clause: "8.3.2 b)"
+        text: 采用屏蔽泵、磁力泵、隔膜泵、波纹管泵、密封隔离液所受压力高于工艺压力的双端面机械密封泵或具有同等效能的泵
+      - reason: sealless
+        components: [compressor]
+        clause: "8.3.2 c)"
+        text: 采用屏蔽压缩机、磁力压缩机、隔膜压缩机、密封隔离液所受压力高于工艺压力的双端面机械密封压缩机或具有同等效能的压缩机
+      - reason: sealless
+        components: [agitator]
+        clause: "8.3.2 d)"
+        text: 采用屏蔽搅拌机、磁力搅拌机、密封隔离液所受压力高于工艺压力的双端面机械密封搅拌机或具有同等效能的搅拌机
+      - reason: sealless
+        components: [valve, relief]
+        clause: "8.3.2 e)"
+        text: 采用屏蔽阀、隔膜阀、波纹管阀或具有同等效能的阀，以及上游配有爆破片的泄压阀
+      - {reason: seal_monitoring, clause: "8.3.2 f)", text: 配备密封失效检测和报警系统的设备与管线组件}
+      - {reason: unmeasurable, clause: "8.3.2 g)", text: 浸入式（半浸入式）泵等因浸入或埋于地下以及管道保温等原因无法测量的设备与管线组件}
+      - {reason: vapor_collection, clause: "8.3.2 h)", text: 安装了 VOCs 废气收集处理系统，可捕集、输送泄漏的 VOCs 至处理设施}
+      - {reason: other_measure, clause: "8.3.2 i)", text: 采取了其他等效措施}
     spot_check: {sample_max: 100, leak_points_over: 2, clause: "13.4 c)"}
     positive_pressure_duct: {limit: 500, clause: "10.2.3", comparator: gt}
 
@@ -94,7 +117,12 @@ standards:
         assumption: true
         text: 原文只写“气体/蒸气泄压设备”；液体泄压设备按 3 个月组取值（就严），可在企业参数中调整
     extension: {after_periods: 3, max_factor: 2, clause: "5.3.3 e)", text: 同一密封点连续三个检测周期无泄漏的，检测周期可延长且最多延长一倍；再出现泄漏恢复原频次}
-    exemption_low_voc_liquid: {below: 0.10, clause: "5.3.3 f)"}
+    exempt_as: {standard: GB37822, clause: "5.3.3 f)"} # “符合 GB 37822 相关规定的……免于泄漏检测”
+    exemptions:
+      - reason: low_voc_liquid
+        media: [light_liquid, heavy_liquid]
+        clause: "5.3.3 f)"
+        text: 设备与管线组件中的流体含挥发性有机物质量分数占比小于 10% 的液体
     visual: {days: 7, clause: "5.3.3 d)", scope: 挥发性有机液体流经的设备和管线组件}
     initial: {days: 30, clause: "5.3.3 c)", text: 初次开工开始运转的设备和管线组件开工后 30 d 内第一次检测}
     repair: &gb3157x_repair
@@ -117,7 +145,12 @@ standards:
     leak: *gb3157x_leak
     frequency: *gb3157x_freq
     extension: {after_periods: 3, max_factor: 2, clause: "5.3.3 e)", text: 同一密封点连续三个检测周期无泄漏的，检测周期可延长且最多延长一倍；再出现泄漏恢复原频次}
-    exemption_low_voc_liquid: {below: 0.10, clause: "5.3.3 f)"}
+    exempt_as: {standard: GB37822, clause: "5.3.3 f)"} # “符合 GB 37822 相关规定的……免于泄漏检测”
+    exemptions:
+      - reason: low_voc_liquid
+        media: [light_liquid, heavy_liquid]
+        clause: "5.3.3 f)"
+        text: 设备与管线组件中的流体含挥发性有机物质量分数占比小于 10% 的液体
     visual: {days: 7, clause: "5.3.3 d)", scope: 挥发性有机液体流经的设备和管线组件}
     initial: {days: 30, clause: "5.3.3 c)", text: 初次开工开始运转的设备和管线组件开工后 30 d 内第一次检测}
     repair: *gb3157x_repair
@@ -134,7 +167,12 @@ standards:
     leak: *gb3157x_leak
     frequency: *gb3157x_freq
     extension: {after_periods: 3, max_factor: 2, clause: "5.3.3 e)", text: 同一密封点连续三个检测周期无泄漏的，检测周期可延长且最多延长一倍；再出现泄漏恢复原频次}
-    exemption_low_voc_liquid: {below: 0.10, clause: "5.3.3 f)"}
+    exempt_as: {standard: GB37822, clause: "5.3.3 f)"} # “符合 GB 37822 相关规定的……免于泄漏检测”
+    exemptions:
+      - reason: low_voc_liquid
+        media: [light_liquid, heavy_liquid]
+        clause: "5.3.3 f)"
+        text: 设备与管线组件中的流体含挥发性有机物质量分数占比小于 10% 的液体
     visual: {days: 7, clause: "5.3.3 d)", scope: 挥发性有机液体流经的设备和管线组件}
     initial: {days: 30, clause: "5.3.3 c)", text: 初次开工开始运转的设备和管线组件开工后 30 d 内第一次检测}
     repair: *gb3157x_repair
@@ -223,6 +261,10 @@ hj1230:
   record_years: {value: 3, clause: "8.4.1"}
   # 2026 修改单征求意见稿：台账留存 5 年（编制说明），非现行条文
   record_years_draft_2026: {value: 5, source: 环办标征函〔2026〕33号 附件3 编制说明}
+
+# HJ 1230 5.3 列出而各排放标准没有列的豁免条件（其余条件与 GB 37822 8.3.2 相同）。
+hj1230_exemptions:
+  - {reason: short_contact, clause: "5.3", text: 仅在开停工、故障、应急响应或临时投用期间载有 VOCs 物料的设备与管线组件，且 1 年内接触时间不超过 15 日}
 
 # 泄漏检测值的计算链：不是任何一项标准的单一公式，由以下条款推出（标注为推论）
 sv_chain:

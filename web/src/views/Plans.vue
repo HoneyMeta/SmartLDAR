@@ -52,6 +52,10 @@
           </el-checkbox-group>
           <div class="help">{{ t('检测频次按各装置执行标准和密封点类型自动判断（如 GB 31570：泵、阀门等每季度，法兰、连接件每半年）。不勾选则包含全部受控密封点。') }}</div>
         </el-form-item>
+        <el-form-item v-if="form.kind === 'periodic'" :label="t('免检点')">
+          <el-checkbox v-model="form.include_exempt">{{ t('免检点也检测') }}</el-checkbox>
+          <div class="help">{{ t('免检点默认不排。自愿检测后，排放量可以按检测值核算，不必用平均排放系数法。') }}</div>
+        </el-form-item>
         <el-form-item :label="t('周期')"><el-input v-model="form.period" :placeholder="t('如 2027Q1')" style="width: 160px" /></el-form-item>
         <el-form-item :label="t('起止日期')" required>
           <el-date-picker v-model="form.range" type="daterange" value-format="YYYY-MM-DD" :start-placeholder="t('开始')" :end-placeholder="t('截止')" />
@@ -126,7 +130,7 @@ async function openCreate() {
   Object.assign(form, {
     enterprise_id: session.enterprise || (session.enterprises.length === 1 ? session.enterprises[0].id : ''), unit_ids: [], kind: 'periodic',
     months: [3], period: `${start.year()}Q${q + 1}`, range: [start.format('YYYY-MM-DD'), start.add(3, 'month').subtract(1, 'day').format('YYYY-MM-DD')],
-    split_by: '', assignees: [], name: '',
+    split_by: '', assignees: [], name: '', include_exempt: false,
   })
   await loadUnits()
   detectors.value = (await api.get('/api/users/lookup').catch(() => ({ items: [] }))).items.filter((u: any) => u.roles.includes('detector'))
@@ -140,6 +144,7 @@ async function create() {
     const r = await api.post('/api/plans', {
       enterprise_id: form.enterprise_id, name: form.name, year: dayjs(form.range[0]).year(), period: form.period, starts_on: form.range[0], due_on: form.range[1],
       unit_ids: form.unit_ids, kind: form.kind, months: form.kind === 'periodic' ? form.months : [], split_by: form.split_by, assignees: form.assignees,
+      include_exempt: form.kind === 'periodic' && !!form.include_exempt,
     })
     ElMessage.success(t('已生成 {p0} 个检测任务', { p0: r.tasks }))
     createOpen.value = false

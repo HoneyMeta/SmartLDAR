@@ -1,5 +1,7 @@
 package meta
 
+import "github.com/HoneyMeta/SmartLDAR/server/params"
+
 var components = []string{"pump", "compressor", "agitator", "valve", "relief", "sampling", "open_ended", "flange", "connector", "other"}
 var media = []string{"gas", "light_liquid", "heavy_liquid"}
 
@@ -130,6 +132,8 @@ func init() {
 				{Name: "accessible", Type: Bool, Label: "可达", LabelEN: "Accessible", List: true, Sensitive: true},
 				{Name: "inaccessible_reason", Type: Text, Label: "不可达原因", LabelEN: "Inaccessible reason", Sensitive: true, Help: "须满足 HJ 1230 5.7 的认定条件"},
 				{Name: "inaccessible_evidence", Type: Text, Label: "不可达证据", LabelEN: "Evidence"},
+				{Name: "exempt_reason", Type: Enum, Enum: append([]string{""}, params.ExemptReasons...), Label: "豁免原因", LabelEN: "Exemption", Sensitive: true, Help: "免予泄漏检测：GB 37822 8.3.2、HJ 1230 5.3、GB 31570 等 5.3.3 f)；是否成立按装置执行的标准判断"},
+				{Name: "exempt_evidence", Type: Text, Label: "豁免依据", LabelEN: "Exemption evidence", Sensitive: true, Help: "选了豁免原因就必填，如设备铭牌、P&ID 位号、批准文号"},
 				{Name: "controlled", Type: Bool, Label: "受控", LabelEN: "Controlled", Sensitive: true},
 				{Name: "special", Type: Enum, Enum: []string{"", "vent_line", "breather_valve", "emergency_relief", "exhaust_duct"}, Label: "特殊类型", LabelEN: "Special type", Help: "HJ 1230 6.5：备用排空管线、呼吸阀、紧急泄压阀；GB 37822 10.2.3：正压状态的废气输送管道"},
 				{Name: "in_service_from", Type: Date, Label: "投用日期", LabelEN: "In service from"},

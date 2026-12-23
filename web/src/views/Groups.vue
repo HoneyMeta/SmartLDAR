@@ -26,6 +26,7 @@
             <div class="v">{{ (stats.inaccessible_ratio * 100).toFixed(2) }}%</div>
             <div class="small muted" :title="stats.ratio_ref">{{ t('{p0} 个；新建装置不宜超过 3%', { p0: stats.inaccessible }) }}</div>
           </div>
+          <div v-if="stats.exempt" class="kpi-tile"><div class="k">{{ t('登记豁免') }}</div><div class="v">{{ stats.exempt }}</div></div>
         </div>
         <div class="card" style="padding: 0">
           <el-table :data="rows" v-loading="loading" @row-click="(r: any) => router.push('/groups/' + r.id)" style="width: 100%">

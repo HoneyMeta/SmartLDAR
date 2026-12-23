@@ -168,7 +168,7 @@ unit_types:
 - 模板管理是单独一页“系统 › 报告模板”（系统设置页有入口），不是系统设置里的一个标签页。按任务出检测报告放在检测任务页；设备建档时“类别”从设备类别库提示（仍可自由填写）。
 - 工单号取维修单 UUIDv7 的末 10 位（随机部分）；头部是创建时间，同一分钟内建的维修单会相同。维修详情页显示同一个工单号。
 - PDF 转换的时限由 60 秒改为 3 分钟，与年度报告一致。原因：在测试用的 Windows Server 上（经 SSH 或服务会话运行）， LibreOffice 每次启动都有约 49 秒的固定等待，进程空闲、没有网络连接，转换本身不到 1 秒；已排除打印机、DNS、字体缓存、Skia/OpenGL、用户配置目录。Linux 和 Docker 部署未见此现象。部署说明里要写明：Windows 服务器上出 PDF 每份约 50 秒，建议优先用 Docker 部署，或先下载 Word。
-- 真实 Word 的打开检查还没做：Word 和 WPS 风格的夹具、LibreOffice 另存的模板都已通过（`tests/word-check.ps1`）；Word 经 SSH 用 COM 打开会卡在不可见的对话框上，需要在有桌面的会话里运行 `tests/word-check.ps1 -Word`。
+- 真实 Word 的打开检查（2026-12-23，Microsoft Word（Office16），桌面会话，只读打开）：年度报告、检测报告、维修工单、仪器与本底记录，三份内置模板，以及由 LibreOffice 模板和合成夹具填出的文档都能打开，并读出文字和表格。夹具原来的文本框缺 `wps:cNvSpPr`、`wps:spPr`，Word 拒绝打开，已补上；这是夹具的问题，不是填充代码的问题。还没做：由 Word 另存的模板（`tests/word-check.ps1 -Word`；只读打开用 `-WordRead`）。
 
 ## 附：第 1 版评审阻断的处理
 

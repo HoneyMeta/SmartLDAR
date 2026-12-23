@@ -3,6 +3,7 @@ package main
 // Black-box tests of the HTTP API against a real PostgreSQL. They run when
 // SMARTLDAR_TEST_ADMIN_DB_URL points to a server where the test may create and drop the
 // database smartldar_test (and SMARTLDAR_DB_URL names the role that will own it).
+// SMARTLDAR_TEST_DB gives the database another name, so that several runs can go side by side.
 
 import (
 	"bytes"
@@ -43,6 +44,16 @@ import (
 
 const testPW = "test-password-1"
 
+// testDB is the name of a test database: smartldar_test, or SMARTLDAR_TEST_DB if it begins with
+// that, and a suffix. No other database is ever dropped.
+func testDB(suffix string) string {
+	name := os.Getenv("SMARTLDAR_TEST_DB")
+	if !regexp.MustCompile(`^smartldar_test[a-z0-9_]*$`).MatchString(name) {
+		name = "smartldar_test"
+	}
+	return name + suffix
+}
+
 func testApp(t *testing.T) (*app.App, *httptest.Server) {
 	t.Helper()
 	adminURL := os.Getenv("SMARTLDAR_TEST_ADMIN_DB_URL")
@@ -59,13 +70,13 @@ func testApp(t *testing.T) (*app.App, *httptest.Server) {
 	if err != nil {
 		t.Fatal("connect admin:", err)
 	}
-	for _, q := range []string{`DROP DATABASE IF EXISTS smartldar_test WITH (FORCE)`, `CREATE DATABASE smartldar_test OWNER "` + m[1] + `"`} {
+	for _, q := range []string{`DROP DATABASE IF EXISTS ` + testDB("") + ` WITH (FORCE)`, `CREATE DATABASE ` + testDB("") + ` OWNER "` + m[1] + `"`} {
 		if _, err := conn.Exec(ctx, q); err != nil {
 			t.Fatal(q, err)
 		}
 	}
 	conn.Close(ctx)
-	testURL := regexp.MustCompile(`/smartldar(\?|$)`).ReplaceAllString(devURL, "/smartldar_test$1")
+	testURL := regexp.MustCompile(`/smartldar(\?|$)`).ReplaceAllString(devURL, "/"+testDB("")+"$1")
 	t.Setenv("SMARTLDAR_DB_URL", testURL)
 	t.Setenv("SMARTLDAR_DATA", t.TempDir())
 	llm := httptest.NewServer(http.HandlerFunc(fakeLLM))

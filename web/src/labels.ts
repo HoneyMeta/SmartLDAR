@@ -31,6 +31,9 @@ export const enumLabels: Record<string, string> = tr({
   agency: '检测机构', enterprise: '企业',
   add: '新增', modify: '修改', remove: '移除', mixed: '综合', submitted: '已提交', applied: '已生效',
   vent_line: '备用排空管线', breather_valve: '呼吸阀', emergency_relief: '紧急泄压阀', exhaust_duct: '正压废气输送管道',
+  // exemption from detection (params.ExemptReasons)
+  negative_pressure: '负压状态', sealless: '无（低）泄漏设备', seal_monitoring: '密封失效检测和报警', unmeasurable: '浸入、埋地或保温无法测量',
+  vapor_collection: '废气收集处理', other_measure: '其他等效措施', low_voc_liquid: 'VOCs 低于 10% 的液体', short_contact: '一年接触不超过 15 日',
   expec3100: 'EXPEC 3100（WiFi）', thb8021: 'THB8021（蓝牙）', tva2020: 'TVA2020（经典蓝牙）', phx42: 'phx42（经典蓝牙）',
 })
 

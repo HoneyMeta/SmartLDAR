@@ -13,6 +13,34 @@ var labels = map[string]string{
 	"special:vent_line": "备用排空管线", "special:breather_valve": "呼吸阀", "special:emergency_relief": "紧急泄压阀",
 }
 
+// exemptLabels name the reasons a point is exempt from detection.
+var exemptLabels = map[string]string{
+	"negative_pressure": "负压状态", "sealless": "无（低）泄漏设备", "seal_monitoring": "密封失效检测和报警", "unmeasurable": "浸入、埋地或保温无法测量",
+	"vapor_collection": "废气收集处理", "other_measure": "其他等效措施", "low_voc_liquid": "VOCs 低于 10% 的液体", "short_contact": "一年接触不超过 15 日",
+}
+
+// ExemptLabel returns the Chinese name of an exemption reason.
+func ExemptLabel(reason string) string {
+	if v, ok := exemptLabels[reason]; ok {
+		return v
+	}
+	return reason
+}
+
+// ParseExemptReason maps the Chinese name (or the code) of an exemption reason to its code.
+func ParseExemptReason(s string) (string, bool) {
+	s = strings.ReplaceAll(strings.TrimSpace(s), " ", "")
+	if s == "" {
+		return "", true
+	}
+	for _, code := range ExemptReasons {
+		if s == code || s == strings.ReplaceAll(exemptLabels[code], " ", "") {
+			return code, true
+		}
+	}
+	return "", false
+}
+
 // Label returns the Chinese name of a component, medium class, medium or flag; unknown keys
 // are returned unchanged.
 func Label(key string) string {

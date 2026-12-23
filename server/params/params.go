@@ -106,6 +106,20 @@ func PointFlags(special string, lowHAP bool) []string {
 	return f
 }
 
+// Exemption is a case in which a standard lets a point go without leak detection. Whether a
+// point meets it is a person's judgement, recorded with the point together with the evidence.
+type Exemption struct {
+	Reason     string   `yaml:"reason" json:"reason"`                   // one of ExemptReasons
+	Components []string `yaml:"components" json:"components,omitempty"` // empty: all components
+	Media      []string `yaml:"media" json:"media,omitempty"`
+	Clause     string   `yaml:"clause" json:"clause"`
+	Text       string   `yaml:"text" json:"text"`
+}
+
+// ExemptReasons are the reasons a point can carry (point.exempt_reason).
+var ExemptReasons = []string{"negative_pressure", "sealless", "seal_monitoring", "unmeasurable", "vapor_collection", "other_measure",
+	"low_voc_liquid", "short_contact"}
+
 // Valued is a number with its clause.
 type Valued struct {
 	Value  float64 `yaml:"value" json:"value"`
@@ -151,6 +165,13 @@ type Standard struct {
 	} `yaml:"extension" json:"extension,omitempty"`
 	Repair      *Repair `yaml:"repair" json:"repair,omitempty"`
 	RecordYears *Valued `yaml:"record_years" json:"record_years,omitempty"`
+	// Exemptions are the cases exempt from detection. ExemptAs also takes over those of another
+	// standard, as GB 31570 5.3.3 f) refers to GB 37822.
+	Exemptions []Exemption `yaml:"exemptions" json:"exemptions,omitempty"`
+	ExemptAs   *struct {
+		Standard string `yaml:"standard" json:"standard"`
+		Clause   string `yaml:"clause" json:"clause"`
+	} `yaml:"exempt_as" json:"exempt_as,omitempty"`
 }
 
 // Library is the loaded parameter library.
@@ -159,6 +180,8 @@ type Library struct {
 	National []*Standard    `yaml:"standards" json:"-"` // as read from national.yaml
 	HJ1230   map[string]any `yaml:"hj1230" json:"hj1230"`
 	SVChain  map[string]any `yaml:"sv_chain" json:"sv_chain"`
+	// Exemptions of HJ 1230 5.3 that the emission standards do not list themselves.
+	HJExemptions []Exemption `yaml:"hj1230_exemptions" json:"hj1230_exemptions"`
 
 	// The standards and packs in force. Packs can be installed and removed while the server
 	// runs: writers build a new state under mu and swap it in; readers never lock.
@@ -486,6 +509,81 @@ func (l *Library) frequencyOne(stdKey, component, medium string) (FrequencyRule,
 	return FrequencyRule{}, fmt.Errorf("%s 未规定 %s 的检测频次", s.Code, component)
 }
 
+// NotExempt reports that a standard in force does not provide for an exemption.
+type NotExempt struct{ Code string }
+
+func (e *NotExempt) Error() string { return e.Code + " 没有这种免检情形" }
+
+// ExemptText lists the exemptions of a standard with their clauses; empty when it lists none.
+func (l *Library) ExemptText(s *Standard) string {
+	var parts []string
+	if s.ExemptAs != nil {
+		parts = append(parts, l.Codes([]string{s.ExemptAs.Standard})+" 规定的免检情形（"+s.ExemptAs.Clause+"）")
+	}
+	for _, x := range s.Exemptions {
+		parts = append(parts, x.Text+"（"+x.Clause+"）")
+	}
+	if len(parts) == 0 {
+		return ""
+	}
+	return strings.Join(parts, "；") + "。"
+}
+
+func findExemption(list []Exemption, reason, component, medium string) *Exemption {
+	for i, x := range list {
+		if x.Reason == reason && (len(x.Components) == 0 || contains(x.Components, component)) && (len(x.Media) == 0 || contains(x.Media, medium)) {
+			return &list[i]
+		}
+	}
+	return nil
+}
+
+// Exemption returns the clause under which a point with this reason needs no leak detection.
+// The unit's national standard (or HJ 1230 5.3) has to provide for the case, and so does every
+// local standard in force that lists its own exemptions: the strictest applies. A local
+// standard without a list does not restrict it. The error is a *NotExempt when one does not.
+func (l *Library) Exemption(stdKey, reason, component, medium string) (Ref, error) {
+	base, locals := SplitKey(stdKey)
+	s, err := l.resolve(base, func(s *Standard) bool { return len(s.Exemptions) > 0 || s.ExemptAs != nil })
+	if err != nil {
+		return Ref{}, fmt.Errorf("exemptions for %s: %w", base, err)
+	}
+	var ref Ref
+	if x := findExemption(s.Exemptions, reason, component, medium); x != nil {
+		ref = Ref{Standard: s.Key, Code: s.Code, Clause: x.Clause}
+	} else if s.ExemptAs != nil {
+		if o, ok := l.get(s.ExemptAs.Standard); ok {
+			if x := findExemption(o.Exemptions, reason, component, medium); x != nil {
+				ref = Ref{Standard: s.Key, Code: s.Code, Clause: s.ExemptAs.Clause, Note: o.Code + " " + x.Clause}
+			}
+		}
+	}
+	if ref.Code == "" {
+		x := findExemption(l.HJExemptions, reason, component, medium)
+		if x == nil {
+			return Ref{}, &NotExempt{Code: s.Code}
+		}
+		code, _ := l.HJ1230["code"].(string)
+		ref = Ref{Standard: "HJ1230", Code: code, Clause: x.Clause}
+	}
+	ls, err := l.layers(base, locals)
+	if err != nil {
+		return Ref{}, err
+	}
+	for _, a := range ls {
+		t, err := l.resolve(a.Key, func(s *Standard) bool { return len(s.Exemptions) > 0 })
+		if err != nil {
+			continue // it says nothing about exemptions
+		}
+		x := findExemption(t.Exemptions, reason, component, medium)
+		if x == nil {
+			return Ref{}, &NotExempt{Code: t.Code}
+		}
+		ref.Note = joinNote(ref.Note, t.Code+" "+x.Clause)
+	}
+	return ref, nil
+}
+
 // RepairRule returns the repair deadlines. For a composite key the shortest first-attempt and
 // completion deadlines apply (they may come from different standards); the delay provisions
 // follow the standard that sets the completion deadline.
@@ -782,6 +880,11 @@ func (l *Library) Describe(stdKey string) string {
 			b.WriteString("；延迟修复：" + rp.DelayText)
 		}
 		b.WriteString("。\n")
+	}
+	if fr, err := l.resolve(stdKey, func(s *Standard) bool { return len(s.Exemptions) > 0 || s.ExemptAs != nil }); err == nil {
+		if t := l.ExemptText(fr); t != "" {
+			b.WriteString("免予泄漏检测（" + fr.Code + "）：" + t + "\n")
+		}
 	}
 	if fr, err := l.resolve(stdKey, func(s *Standard) bool { return s.RecordYears != nil }); err == nil {
 		fmt.Fprintf(&b, "记录保存（%s %s）：至少 %s 年。\n", fr.Code, fr.RecordYears.Clause, strconv.FormatFloat(fr.RecordYears.Value, 'f', -1, 64))

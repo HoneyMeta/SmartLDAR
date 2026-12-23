@@ -92,6 +92,7 @@ These hold for every contribution. Reviewers check them; CI checks the ones it c
 ```bash
 # Server: unit tests, emission golden cases, parameter boundaries, API and cross-organization access,
 # AI with a fake model. The API tests create and drop a database named smartldar_test.
+# Set SMARTLDAR_TEST_DB=smartldar_test_xyz to run two suites side by side.
 cd server
 gofmt -l .
 go vet ./...
