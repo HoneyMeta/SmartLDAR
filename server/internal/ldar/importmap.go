@@ -3,6 +3,7 @@ package ldar
 import (
 	"bytes"
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/xuri/excelize/v2"
@@ -52,15 +53,20 @@ type SheetSample struct {
 
 // SampleSheet picks the sheet and header row that look like a ledger and samples them.
 func SampleSheet(data []byte) (*SheetSample, error) {
-	f, err := excelize.OpenReader(bytes.NewReader(data))
+	f, err := openSheet(data)
 	if err != nil {
-		return nil, app.Fail("file", "无法读取 Excel 文件（需要 .xlsx）")
+		return nil, err
 	}
 	defer f.Close()
 	var best *SheetSample
 	bestScore := 0
+	var bestRows [][]string
+	var readErr error
 	for _, sh := range f.GetSheetList() {
-		rows, err := f.GetRows(sh)
+		rows, err := sheetRows(f, sh, maxSheetRows)
+		if err != nil && readErr == nil {
+			readErr = sheetError(sh, err)
+		}
 		if err != nil || len(rows) < 2 {
 			continue
 		}
@@ -73,15 +79,18 @@ func SampleSheet(data []byte) (*SheetSample, error) {
 			}
 			score := n*10 + min(len(rows)-i, 1000)/50
 			if n >= 3 && score > bestScore {
-				bestScore = score
+				bestScore, bestRows = score, rows
 				best = &SheetSample{Sheet: sh, HeaderRow: i, Headers: rows[i], Rows: len(rows) - i - 1}
 			}
 		}
 	}
+	if best == nil && readErr != nil {
+		return nil, readErr
+	}
 	if best == nil {
 		return nil, app.Fail("header", "没有找到像表头的行（前 15 行里至少要有 3 个文字列）")
 	}
-	rows, _ := f.GetRows(best.Sheet)
+	rows := bestRows
 	for j := range best.Headers {
 		best.Headers[j] = strings.TrimSpace(strings.ReplaceAll(best.Headers[j], "\n", ""))
 	}
@@ -205,12 +214,15 @@ func (m *ColumnMapping) Validate(s *SheetSample) []string {
 
 // ConvertLedger writes the mapped rows into a workbook with the 表 B.1 headers.
 func ConvertLedger(data []byte, m ColumnMapping) ([]byte, int, error) {
-	f, err := excelize.OpenReader(bytes.NewReader(data))
+	f, err := openSheet(data)
 	if err != nil {
-		return nil, 0, app.Fail("file", "无法读取 Excel 文件（需要 .xlsx）")
+		return nil, 0, err
 	}
 	defer f.Close()
-	rows, err := f.GetRows(m.Sheet)
+	rows, err := sheetRows(f, m.Sheet, maxSheetRows)
+	if err != nil && slices.Contains(f.GetSheetList(), m.Sheet) {
+		return nil, 0, sheetError(m.Sheet, err)
+	}
 	if err != nil || m.HeaderRow < 0 || m.HeaderRow >= len(rows) {
 		return nil, 0, app.Fail("mapping", "工作表或表头行不存在")
 	}

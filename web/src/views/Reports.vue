@@ -47,6 +47,7 @@
           </el-upload>
         </div>
       </div>
+      <HistoryImport :ent="ent" @changed="load" />
     </div>
 
     <el-dialog v-model="mapDlg" :title="t('对应列：{p0}', { p0: ownName })" width="760px" top="6vh">
@@ -157,6 +158,7 @@ import { label } from '@/labels'
 import { MagicStick } from '@element-plus/icons-vue'
 import pro from '@pro'
 import PageHead from '@/components/PageHead.vue'
+import HistoryImport from '@/components/HistoryImport.vue'
 
 const ent = ref(session.enterprise || (session.enterprises.length === 1 ? session.enterprises[0].id : ''))
 const year = ref(new Date().getFullYear())

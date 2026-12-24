@@ -5,6 +5,7 @@
 //	smartldar db status          list pending migrations
 //	smartldar admin create       create the first organisation and administrator
 //	smartldar seed-demo          load the fictional demo enterprise
+//	smartldar trial              try it out: private database, demo data, browser (not for production)
 //	smartldar audit verify       recompute the audit hash chain
 //	smartldar backup <dir>       dump database and files
 //	smartldar restore <dir>      restore a backup into an empty database
@@ -21,6 +22,7 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"io"
 	"log/slog"
 	"net/http"
 	"os"
@@ -51,8 +53,11 @@ import (
 
 func main() {
 	if len(os.Args) < 2 {
-		usage()
-		os.Exit(2)
+		if !trialPackage() { // a double click in the trial package starts the trial
+			usage()
+			os.Exit(2)
+		}
+		os.Args = append(os.Args, "trial")
 	}
 	var err error
 	switch os.Args[1] {
@@ -71,6 +76,12 @@ func main() {
 			}
 			return seedDemo(context.Background(), a)
 		})
+	case "trial":
+		if err = trialCmd(os.Args[2:]); err != nil {
+			fmt.Fprintln(os.Stderr, "\n体验系统没有启动成功：", err)
+			holdWindow()
+			os.Exit(1)
+		}
 	case "audit":
 		err = withApp(func(a *app.App) error {
 			res, err := audit.Verify(context.Background(), a.DB)
@@ -113,8 +124,11 @@ func main() {
 	}
 }
 
+// logOut receives the log; the trial sends it to a file.
+var logOut io.Writer = os.Stderr
+
 func usage() {
-	fmt.Fprintln(os.Stderr, "usage: smartldar serve | db upgrade|status | admin create|reset-password | seed-demo | audit verify | backup DIR | restore FILE.zip | eval-marking | mcp | pack | health | version")
+	fmt.Fprintln(os.Stderr, "usage: smartldar serve | db upgrade|status | admin create|reset-password | seed-demo | trial | audit verify | backup DIR | restore FILE.zip | eval-marking | mcp | pack | health | version")
 }
 
 func newApp(ctx context.Context) (*app.App, error) {
@@ -138,7 +152,7 @@ func newApp(ctx context.Context) (*app.App, error) {
 		Cfg: cfg, DB: pool, Params: lib, Loc: cfg.Location,
 		Files: &files.Store{Dir: cfg.DataDir, DB: pool},
 		AI:    ai.New(cfg.AI, pool),
-		Log:   slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: logLevel})),
+		Log:   slog.New(slog.NewTextHandler(logOut, &slog.HandlerOptions{Level: logLevel})),
 		Now:   time.Now,
 	}
 	loaded, problems := lib.LoadDir(filepath.Join(cfg.DataDir, "packs"))

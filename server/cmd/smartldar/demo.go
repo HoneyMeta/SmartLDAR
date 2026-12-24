@@ -9,6 +9,7 @@ import (
 	"image"
 	"image/color"
 	"image/jpeg"
+	"io"
 	"math"
 	"math/rand"
 	"os"
@@ -32,6 +33,9 @@ const (
 	demoEnterprise = "示例炼化有限公司（演示）"
 	demoNote       = "演示数据"
 )
+
+// demoOut takes the progress messages of seedDemo.
+var demoOut io.Writer = os.Stdout
 
 type demoSeeder struct {
 	ctx   context.Context
@@ -71,7 +75,7 @@ func seedDemo(ctx context.Context, a *app.App) error {
 	var exists bool
 	_ = a.DB.QueryRow(ctx, `SELECT EXISTS (SELECT 1 FROM enterprise WHERE org_id = $1 AND name = $2)`, admin.OrgID, demoEnterprise).Scan(&exists)
 	if exists {
-		fmt.Println("demo data already present")
+		fmt.Fprintln(demoOut, "demo data already present")
 		return nil
 	}
 	d := &demoSeeder{ctx: ctx, a: a, st: &meta.Store{DB: a.DB}, L: &ldar.Service{A: a}, rng: rand.New(rand.NewSource(20260101)),
@@ -90,7 +94,7 @@ func seedDemo(ctx context.Context, a *app.App) error {
 		if err := s.f(); err != nil {
 			return fmt.Errorf("%s: %w", s.name, err)
 		}
-		fmt.Println("demo:", s.name, "done")
+		fmt.Fprintln(demoOut, "demo:", s.name, "done")
 	}
 	keys := make([]string, 0, len(d.stats))
 	for k := range d.stats {
@@ -98,7 +102,7 @@ func seedDemo(ctx context.Context, a *app.App) error {
 	}
 	sort.Strings(keys)
 	for _, k := range keys {
-		fmt.Printf("  %-22s %d\n", k, d.stats[k])
+		fmt.Fprintf(demoOut, "  %-22s %d\n", k, d.stats[k])
 	}
 	return nil
 }
@@ -695,7 +699,7 @@ func (d *demoSeeder) emission() error {
 	}
 	if t, ok := out["totals"]; ok {
 		b, _ := json.Marshal(t)
-		fmt.Println("demo: emission totals", string(b))
+		fmt.Fprintln(demoOut, "demo: emission totals", string(b))
 	}
 	return nil
 }

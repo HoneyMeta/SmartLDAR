@@ -1,6 +1,6 @@
 # 蜂元智能LDAR（SmartLDAR）部署说明
 
-适用于当前源码。项目仍在开发中，尚未发布正式版本，服务端、网页和手机端都要从源码构建。
+适用于 0.2.0。可执行文件、Android 安装包和 Windows 体验包在 [Releases](https://github.com/HoneyMeta/SmartLDAR/releases) 下载，也可以从源码构建。
 
 文中的命令、端口、环境变量和默认值都按仓库代码核对过。没有把握的地方列在第 11 节“待确认”。
 
@@ -18,6 +18,8 @@
 | 手机端（可选） | Android App：离线执行检测任务、直连仪器读数、维修复测、质控记录。 |
 
 ### 1.2 两种部署方式
+
+只是想看看系统长什么样，不用部署：下载 Windows 体验包（文件名带 `trial`），解压后双击即可，见 3.7。正式使用选下面一种：
 
 | 方式 | 适合 | 要点 |
 |---|---|---|
@@ -211,9 +213,10 @@ docker compose run --rm -e SMARTLDAR_ADMIN_PASSWORD='<演示账号密码>' app s
 | `smartldar-<版本>-linux-amd64.tar.gz`、`-linux-arm64.tar.gz` | 可执行文件（网页已编进去）、许可文件、文档；另有 `smartldar.service`、`smartldar.env.example`（见 3.4） |
 | `smartldar-<版本>-windows-amd64.zip` | 同上；另有 `run-smartldar.ps1`、`smartldar.env.example`（见 3.5） |
 | `smartldar-<版本>-src.tar.gz` | 源码，用于没有 git 时 Docker 构建 |
+| `smartldar-<版本>-windows-amd64-trial.zip` | Windows 体验包，自带 PostgreSQL 和演示数据（见 3.7） |
 | `SHA256SUMS` | 以上文件的 SHA-256，下载后先核对 |
 
-正式版本发布以前，按下面的步骤从源码构建：
+也可以从源码构建：
 
 ```sh
 git clone https://github.com/HoneyMeta/SmartLDAR.git
@@ -368,6 +371,24 @@ powershell -ExecutionPolicy Bypass -File run-smartldar.ps1 db status        # �
 - 每次用独立的临时目录和 LibreOffice 配置目录，转完删除。
 
 **Windows 服务器上的注意事项：** 在部分 Windows 服务器上，服务端以服务或 SSH 等远程会话方式运行时，LibreOffice 每次启动都有约 50 秒的固定等待，转换本身不到 1 秒。Linux 和 Docker 部署没有这个现象。所以在这类 Windows 服务器上每份 PDF 约需 50 秒，多人同时导出要依次等待。建议优先用 Docker 部署；在 Windows 上部署时，让用户先下载 Word 版。
+
+### 3.7 体验模式（`smartldar trial`）
+
+给想先看看的人用，不能当正式系统。它在一个文件夹里建一个私有的 PostgreSQL，写入虚构的演示数据，启动服务并打开浏览器；关掉窗口，数据库也一起停。
+
+- Windows：下载 `smartldar-<版本>-windows-amd64-trial.zip`，整个解压后双击“双击开始体验.cmd”。包里带 PostgreSQL 18 的必要文件，不需要管理员权限，不写注册表，不装服务。
+- Linux、macOS：装好 PostgreSQL 14 以上，运行 `smartldar trial`。找不到 PostgreSQL 程序时用 `SMARTLDAR_PG_BIN` 指定它的 `bin` 目录。
+
+| 参数 | 说明 |
+|---|---|
+| `-dir 文件夹` | 数据放在哪里，默认是程序旁边的 `trial-data`。要用空文件夹 |
+| `-port 端口` | 网页端口，默认 18650；被占用时自动用后面空闲的端口 |
+| `-lan` | 允许局域网里的其他设备连接，例如手机端。默认只有本机能访问 |
+| `-no-browser` | 不自动打开浏览器 |
+
+账号和密码显示在窗口里，也存在 `trial-data/trial.json`。运行日志在 `trial-data/logs`。要从头再来，关掉窗口，删掉 `trial-data`。
+
+Windows 上文件夹路径带中文时，数据库程序改用系统的短路径；磁盘没有开启短路径的，会在 `C:\ProgramData\SmartLDAR-trial` 临时建一个目录联接，正常退出时删除。
 
 ## 4. 环境变量
 
@@ -708,7 +729,7 @@ docker compose logs app | grep applied     # 每执行一个迁移有一行 appl
 ### 8.1 安装包
 
 - 手机端用 Flutter 开发，先做 Android，要求 Android 7.0（API 24）及以上。
-- 仓库只提供源码，没有发布安装包。按 `mobile/README.md` 构建（需要 Flutter（Dart 3.10 及以上）和 Android SDK）：
+- 签名的安装包在 [Releases](https://github.com/HoneyMeta/SmartLDAR/releases)，文件名以 `.apk` 结尾。也可以按 `mobile/README.md` 自己构建（需要 Flutter（Dart 3.10 及以上）和 Android SDK）：
 
 ```sh
 cd mobile
@@ -716,7 +737,7 @@ flutter pub get
 flutter build apk --debug
 ```
 
-- 目前 release 构建也用调试密钥签名（`mobile/android/app/build.gradle.kts`）。正式安装包的发布渠道和签名见“待确认”。
+- 自己构建的安装包用你自己的密钥签名，不能覆盖安装 Releases 里的那个；换装前先把未上传的记录传完，再卸载旧的。
 
 ### 8.2 连接服务器
 
@@ -857,9 +878,8 @@ SELECT at, feature, model, ok, error FROM ai_usage ORDER BY id DESC LIMIT 20;
 
 下列各项是写这份说明时代码或文档里没有定论、或与文档不一致的地方，需要核对后再定稿：
 
-1. **正式发布物。** `README.md` 写明尚未发布正式版本；仓库没有预编译的可执行文件、镜像或 APK。手机端 release 构建目前用调试密钥签名（`mobile/android/app/build.gradle.kts:32-35`）。正式 APK 的获取渠道和签名密钥待定；换签名密钥后旧安装不能直接覆盖升级。
-2. **硬件最低配置。** `docs/performance.md` 只有一台验收机器的数据，没有最低或推荐配置，也没有磁盘容量估算。
-3. **推荐模型。** 代码和文档没有给出推荐的文本模型和识图模型（包括本地部署时 Qwen 的具体型号）。`eval/` 下的照片不进 git，客户无法直接用 `eval-marking` 比较模型。
-4. **PostgreSQL 大版本升级。** Compose 固定用 `postgres:18-bookworm`。数据库大版本升级的做法没有文档；用 `smartldar backup`/`restore` 迁移时用的是二进制 `COPY`，跨 PostgreSQL 大版本是否可靠没有验证。
-5. **多实例部署。** `docs/performance.md` 提到多实例时合规自查缓存的情况，但没有部署说明（如数据目录、外部包是否需要共享）。本文没有写多实例。
-6. **未实测的配置示例。** `HTTP_PORT=127.0.0.1:18650` 的写法（Compose 端口语法，未在本项目实测）；Nginx 的 `client_max_body_size 64m`、`proxy_read_timeout 300s` 和登录限流参数是按代码里的上限推算的；systemd 单元文件和 cron 示例也未在本项目实测。
+1. **硬件最低配置。** `docs/performance.md` 只有一台验收机器的数据，没有最低或推荐配置，也没有磁盘容量估算。
+2. **推荐模型。** 代码和文档没有给出推荐的文本模型和识图模型（包括本地部署时 Qwen 的具体型号）。评测照片在 0.1.1 的 Releases 里（`eval-photos.zip`），可以用 `eval-marking` 自己比较。
+3. **PostgreSQL 大版本升级。** Compose 固定用 `postgres:18-bookworm`。数据库大版本升级的做法没有文档；用 `smartldar backup`/`restore` 迁移时用的是二进制 `COPY`，跨 PostgreSQL 大版本是否可靠没有验证。
+4. **多实例部署。** `docs/performance.md` 提到多实例时合规自查缓存的情况，但没有部署说明（如数据目录、外部包是否需要共享）。本文没有写多实例。
+5. **未实测的配置示例。** `HTTP_PORT=127.0.0.1:18650` 的写法（Compose 端口语法，未在本项目实测）；Nginx 的 `client_max_body_size 64m`、`proxy_read_timeout 300s` 和登录限流参数是按代码里的上限推算的；systemd 单元文件和 cron 示例也未在本项目实测。

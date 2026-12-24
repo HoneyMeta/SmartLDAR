@@ -63,7 +63,7 @@ var backupTables = []string{
 	"org", "enterprise", "app_user", "stored_file", "setting", "site", "unit", "area", "floor", "material",
 	"equipment", "pipeline", "point_group", "group_photo", "point", "no_medium_period", "point_change",
 	"instrument", "calibration_gas", "instrument_check", "background_record", "weather_record", "response_factor",
-	"detect_plan", "detect_task", "task_point", "detection", "repair", "repair_action", "emission_run",
+	"detect_plan", "detect_task", "task_point", "detection_import", "detection", "repair", "repair_action", "emission_run",
 	"emission_point", "check_override", "param_override", "ai_usage", "ai_draft", "audit_log",
 }
 
@@ -116,6 +116,15 @@ func backupCmd(args []string) error {
 		}
 		defer tx.Rollback(ctx) //nolint:errcheck
 		for _, t := range allBackupTables() {
+			// A backup before an upgrade is made with the new program on the old schema: tables of
+			// later migrations are not there yet.
+			var there bool
+			if err := tx.QueryRow(ctx, `SELECT to_regclass('public.' || $1) IS NOT NULL`, t).Scan(&there); err != nil {
+				return err
+			}
+			if !there {
+				continue
+			}
 			w, err := zw.Create("db/" + t + ".copy")
 			if err != nil {
 				return err

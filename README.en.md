@@ -32,7 +32,9 @@
 
 **SmartLDAR (蜂元智能LDAR)** is open-source leak detection and repair (LDAR) software for petrochemical and chemical plants and for the third-party testing agencies that serve them. It covers the whole chain in one system: registering components, field surveys, repairs and re-tests, compliance self-checks, emission accounting and the annual report.
 
-You run it on your own server and keep your data. Technicians work offline on a phone that reads the gas analyser directly. AI helps register components, plan work, look up regulations and draft reports, but readings come only from people and instruments. SmartLDAR follows Chinese regulations; the interface is available in Chinese and English. v0.1.0 is the first public release.
+You run it on your own server and keep your data. Technicians work offline on a phone that reads the gas analyser directly. AI helps register components, plan work, look up regulations and draft reports, but readings come only from people and instruments. SmartLDAR follows Chinese regulations; the interface is available in Chinese and English.
+
+**Want a quick look?** On a Windows PC, download the [no-install trial](https://github.com/HoneyMeta/SmartLDAR/releases/latest) (the file with `trial` in its name), unzip it and double-click: database and demo data included.
 
 <p align="center">
   <img src="docs/images/architecture-en.webp" alt="SmartLDAR architecture" width="100%" />
@@ -112,6 +114,16 @@ The animations below were recorded from the open-source edition with fictional d
 
 ## Quick start
 
+### Try it on Windows
+
+No database to install, no command line:
+
+1. From [Releases](https://github.com/HoneyMeta/SmartLDAR/releases/latest) download `smartldar-<version>-windows-amd64-trial.zip` (about 36 MB, 64-bit Windows 10 or 11).
+2. Extract the whole zip file and double-click the `.cmd` file in it. The first start takes about a minute, then the browser opens.
+3. Sign in with the account and password shown in the window; **EN** in the top bar switches to English. Close the window when you are done, delete the folder to remove everything.
+
+The program is not code-signed, so Windows may say it protected your PC: choose "More info", then "Run anyway". The trial runs on your computer only, its data is fictional, and it is not meant for production.
+
 ### Docker Compose
 
 Requires Docker 24+ and Docker Compose v2:
@@ -166,7 +178,7 @@ Go 1.26, Node.js 22+, pnpm 10 and PostgreSQL 14+; Flutter for the mobile app. Se
 
 | Area | Features |
 |---|---|
-| **Inventory and drawings** | • Plants, units, areas, groups and components, with site photos and component drawings; photos are versioned<br>• Spreadsheet import: AI maps columns to fields, a person reviews before the import<br>• Inaccessible and exempt components carry their reason and evidence; whether an exemption holds is judged by the clauses of the standards the unit follows<br>• Auto-marking (preview): AI finds the components to register on a site photo, a person confirms each one<br>• Equipment categories; a new unit can start from a unit template (the open-source edition includes a crude distillation example) |
+| **Inventory and drawings** | • Plants, units, areas, groups and components, with site photos and component drawings; photos are versioned<br>• Spreadsheet import: AI maps columns to fields, a person reviews before the import<br>• Past survey records from a Table B.2 sheet: preview first, values and times as in the sheet, marked as imported, a batch can be withdrawn as a whole<br>• Inaccessible and exempt components carry their reason and evidence; whether an exemption holds is judged by the clauses of the standards the unit follows<br>• Auto-marking (preview): AI finds the components to register on a site photo, a person confirms each one<br>• Equipment categories; a new unit can start from a unit template (the open-source edition includes a crude distillation example) |
 | **Surveys** | • Plans and tasks at the frequencies the standards require, assigned to technicians<br>• Offline mobile surveys with EXPEC 3100 (Wi-Fi) and THB8021 (Bluetooth), plus a simulator for training<br>• Dwell time, net readings, dilution factor, flame-out warnings; visual inspection of inaccessible components<br>• Device signatures; records cannot be edited, only voided with a reason; phone clock drift is recorded |
 | **Repairs** | • A leak opens a repair order with first-attempt and repair deadlines from the applicable standard<br>• Repair attempts, re-tests, delay requests and approvals, overdue flags |
 | **Quality control** | • Pre-survey zero and span checks, background readings<br>• Calibration gas expiry and instrument calibration reminders<br>• Compliance self-check: survey frequency, complete records, dwell time, survey intervals, reused photos, overdue repairs, each with its rule |
@@ -246,7 +258,7 @@ The commercial code is not in this repository. Both editions use the same databa
 ## Getting SmartLDAR
 
 - **Self-hosted, open source**: follow the [quick start](#quick-start) and run it on your own server under the AGPL-3.0.
-- **Commercial edition and licensing**: for provincial packs, regulator exports, more instrument drivers, or to integrate SmartLDAR into closed-source products or offer it as a hosted service without the AGPL obligations, see [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md), the [product page](https://www.honeymeta.com/smartldar/), or write to `dev@honeymeta.com`. There is no online trial yet; you can book a demo.
+- **Commercial edition and licensing**: for provincial packs, regulator exports, more instrument drivers, or to integrate SmartLDAR into closed-source products or offer it as a hosted service without the AGPL obligations, see [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md), the [product page](https://www.honeymeta.com/smartldar/), or write to `dev@honeymeta.com`. There is no online trial; use the [Windows trial](#try-it-on-windows) or book a demo.
 
 ## Roadmap and contributing
 

@@ -33,6 +33,15 @@ licenses (MIT, BSD, Apache-2.0, ISC, 0BSD) are accepted for components that ship
 
 The Go standard library and runtime (BSD-3-Clause, Copyright The Go Authors) are also compiled in.
 
+## Windows trial package
+
+The package `smartldar-<version>-windows-amd64-trial.zip` also contains, as separate programs and DLLs in `pgsql/`,
+unmodified files of PostgreSQL 18 for Windows and of the libraries it uses: ICU, OpenSSL, libxml2, zlib, Zstandard,
+LZ4, GNU libiconv, the GNU gettext runtime (both LGPL-2.1-or-later) and the Microsoft Visual C++ runtime. Their
+licenses are in the package's `licenses/` folder ([source](deploy/windows/trial/licenses/README.txt)); the sources of
+the two LGPL libraries are offered with each release as `smartldar-<version>-trial-lgpl-sources.zip`. None of them is
+linked into `smartldar`.
+
 ## Web UI (bundled into `smartldar`)
 
 Production dependencies of `web/` as reported by `pnpm licenses list --prod`. Some of them (the Vue compiler

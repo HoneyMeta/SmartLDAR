@@ -120,6 +120,43 @@ var B2Header = []string{"序号", "装置单元名称", "密封点群组编号",
 	"检测设备型号", "检测设备编号", "仪器示值（µmol/mol）", "响应因子", "环境本底值（µmol/mol）", "泄漏检测值（µmol/mol）", "修复完成时间（精确至小时）",
 	"复测时间（精确至秒）", "复测值（µmol/mol）", "是否延迟修复", "延迟修复原因"}
 
+// HistoryTemplate is an empty workbook for the import of past detection records: 表 B.2 and notes.
+func HistoryTemplate() ([]byte, error) {
+	f := excelize.NewFile()
+	defer f.Close()
+	if err := sheet(f, "表B.2 检测台账", "表 B.2 密封点检测台账（历史检测记录导入表）", "从第 4 行开始填写；填写要求见“填写说明”", B2Header,
+		[]float64{6, 18, 18, 9, 12, 19, 19, 10, 12, 12, 11, 8, 11, 11, 16, 19, 10, 7, 20}, func(func([]any) error) error { return nil }); err != nil {
+		return nil, err
+	}
+	notes := [][]any{
+		{"装置单元名称、群组编号、扩展号", "与系统台账一致；也可以删去这三列，改用一列“密封点编号”（完整编号）"},
+		{"检测开始、结束时间", "如 2026-03-04 10:21:35；必须有时刻，系统不会替你补"},
+		{"检测人、检测设备", "按原始记录填写；缺型号、编号、示值或本底值的，自查 C3 不合格，按平均排放系数法核算"},
+		{"仪器示值、泄漏检测值", "至少填一项；两项都有时以泄漏检测值为准，并核对两者是否一致"},
+		{"修复完成时间、复测时间、复测值", "只有泄漏点填写；没有合格复测的，系统会开出未关闭的维修单"},
+		{"复测", "填在发现泄漏那一行的复测时间、复测值，不单独成行"},
+		{"检测类型（可选，自己加一列）", "定期检测、初始检测或非常规检测；不写按定期检测"},
+		{"目视检查", "检测设备型号填“目视”的行不导入"},
+	}
+	if err := sheet(f, "填写说明", "填写说明", "列名可以保留或去掉括号里的单位；列的顺序不限", []string{"列", "要求"}, []float64{34, 90}, func(add func([]any) error) error {
+		for _, n := range notes {
+			if err := add(n); err != nil {
+				return err
+			}
+		}
+		return nil
+	}); err != nil {
+		return nil, err
+	}
+	_ = f.DeleteSheet("Sheet1")
+	f.SetActiveSheet(0)
+	buf, err := f.WriteToBuffer()
+	if err != nil {
+		return nil, err
+	}
+	return buf.Bytes(), nil
+}
+
 // B3Header is the column list of 表 B.3 未接触工艺介质密封点台账.
 var B3Header = []string{"序号", "装置单元名称", "密封点群组编号", "密封点扩展号", "未接触工艺介质开始时间（精确至小时）", "未接触工艺介质停止时间（精确至小时）"}
 
@@ -609,7 +646,7 @@ type Note struct {
 	AIDrafted  bool      `json:"ai_drafted"`
 }
 
-var levelName = map[string]string{"direct": "仪器直连原始读数", "file": "仪器数据文件导入", "manual": "手工录入"}
+var levelName = map[string]string{"direct": "仪器直连原始读数", "file": "仪器数据文件导入", "manual": "手工录入", "import": "历史表格导入（没有终端签名）"}
 
 // AnnualReport renders the annual report (HJ 1230 9.2) as .docx.
 func (s *Service) AnnualReport(ctx context.Context, p *auth.Principal, ent string, year int) ([]byte, string, error) {
@@ -819,7 +856,10 @@ func (s *Service) AnnualReport(ctx context.Context, p *auth.Principal, ent strin
 		total += v
 	}
 	srcRows := [][]string{}
-	for _, k := range []string{"direct", "file", "manual"} {
+	for _, k := range []string{"direct", "file", "manual", "import"} {
+		if k == "import" && a.Sources[k] == 0 {
+			continue
+		}
 		srcRows = append(srcRows, []string{levelName[k], itoa(a.Sources[k]), pct(a.Sources[k], total)})
 	}
 	d.Table([]string{"来源等级", "检测记录数", "占比"}, srcRows, []int{5000, 2000, 2000})

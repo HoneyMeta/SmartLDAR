@@ -412,7 +412,8 @@ func (s *Service) detectionByTask(ctx context.Context, p *auth.Principal, task s
 }
 
 // detection fills the detection report: a period (periodic, initial and non-routine instrument
-// detections, as in 表 D.3) or a task (every instrument detection of the task).
+// detections, as in 表 D.3) or a task (every instrument detection of the task). Records imported
+// from a sheet were not made by the organisation that signs the report: they are left out.
 func (s *Service) detection(ctx context.Context, ent string, t0, t1 time.Time, task string, d docxtpl.Data) error {
 	args := []any{ent, t0, t1}
 	scope := `t.started_at >= $2 AND t.started_at < $3 AND t.kind IN ('periodic', 'initial', 'nonroutine')`
@@ -421,7 +422,7 @@ func (s *Service) detection(ctx context.Context, ent string, t0, t1 time.Time, t
 		scope = `t.task_id = $4`
 	}
 	base := ` FROM detection t JOIN point p ON p.id = t.point_id JOIN unit u ON u.id = p.unit_id
-		WHERE t.enterprise_id = $1 AND NOT t.voided AND t.method = 'instrument' AND ` + scope
+		WHERE t.enterprise_id = $1 AND NOT t.voided AND t.import_id IS NULL AND t.method = 'instrument' AND ` + scope
 	if task != "" {
 		base += ` AND $2::timestamptz IS NOT NULL AND $3::timestamptz IS NOT NULL`
 	}

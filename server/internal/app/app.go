@@ -20,7 +20,7 @@ import (
 )
 
 // Version is set at build time with -ldflags "-X .../app.Version=…".
-var Version = "0.1.1-dev"
+var Version = "0.2.0-dev"
 
 // Errors shared by services.
 var (

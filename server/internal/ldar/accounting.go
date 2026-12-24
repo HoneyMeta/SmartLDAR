@@ -25,7 +25,7 @@ import (
 )
 
 // CheckRulesVersion identifies the compliance self-check rule set stored with every run.
-const CheckRulesVersion = "selfcheck-2026.2"
+const CheckRulesVersion = "selfcheck-2026.3"
 
 // Finding is one self-check result for a point.
 type Finding struct {
@@ -100,6 +100,8 @@ type detRow struct {
 	sv                              float64
 	hasSV, periodic, isLeak, counts bool
 	incomplete                      int8 // C3: missing model, serial or reading (1) and background (1)
+	imported                        int8 // from a sheet: 1 when the importer vouched for the daily instrument checks, else 2
+	mismatch                        bool // from a sheet whose value is not what its reading gives
 }
 
 func (x detRow) at(loc *time.Location) time.Time { return time.Unix(0, x.start).In(loc) }
@@ -270,22 +272,35 @@ func (s *Service) load(ctx context.Context, ent string, year int, asOf time.Time
 	prevParts := splitRange(prevFrom, y0, 2)
 	pp := make([]map[uid]detRow, len(prevParts))
 	byStart := func(a, b detRow) int { return cmp.Compare(a.start, b.start) }
+	vouched := []string{} // imports whose importer checked the original instrument check records
+	if err := s.each(ctx, `SELECT id::text FROM detection_import WHERE enterprise_id = $1 AND checks_confirmed AND NOT voided`, []any{ent}, func(rows pgx.Rows) error {
+		var id string
+		if err := rows.Scan(&id); err != nil {
+			return err
+		}
+		vouched = append(vouched, id)
+		return nil
+	}); err != nil {
+		return nil, err
+	}
 	var fns []func() error
 	for i, r := range yearParts {
 		fns = append(fns, func() error {
 			err := s.each(ctx, `SELECT id, point_id, coalesce(instrument_id, '00000000-0000-0000-0000-000000000000'::uuid), detector_id, kind = 'periodic',
 					started_at, ended_at, sv::float8, is_leak, counts_for_emission,
-					(CASE WHEN instrument_model = '' OR instrument_serial = '' OR reading IS NULL THEN 1 ELSE 0 END) + (CASE WHEN background IS NULL THEN 1 ELSE 0 END)
+					(CASE WHEN instrument_model = '' OR instrument_serial = '' OR reading IS NULL THEN 1 ELSE 0 END) + (CASE WHEN background IS NULL THEN 1 ELSE 0 END),
+					CASE WHEN import_id IS NULL THEN 0 WHEN import_id = ANY($4::uuid[]) THEN 1 ELSE 2 END, import_id IS NOT NULL AND raw ? 'mismatch'
 				FROM detection WHERE enterprise_id = $1 AND NOT voided AND method = 'instrument' AND kind IN ('periodic', 'retest') AND started_at >= $2 AND started_at < $3`,
-				[]any{ent, r[0], r[1]}, func(rows pgx.Rows) error {
+				[]any{ent, r[0], r[1], vouched}, func(rows pgx.Rows) error {
 					var x detRow
 					var t0, t1 time.Time
 					var sv pgtype.Float8
-					var inc int32
-					if err := rows.Scan(&x.id, &x.point, &x.instrument, &x.detector, &x.periodic, &t0, &t1, &sv, &x.isLeak, &x.counts, &inc); err != nil {
+					var inc, imp int32
+					if err := rows.Scan(&x.id, &x.point, &x.instrument, &x.detector, &x.periodic, &t0, &t1, &sv, &x.isLeak, &x.counts, &inc, &imp, &x.mismatch); err != nil {
 						return err
 					}
 					x.start, x.end, x.sv, x.hasSV, x.incomplete = t0.UnixNano(), t1.UnixNano(), sv.Float64, sv.Valid, int8(inc)
+					x.imported = int8(imp)
 					if x.periodic || (x.counts && !x.isLeak) {
 						yp[i] = append(yp[i], x)
 					}
@@ -651,7 +666,9 @@ func (s *Service) checkPoint(d *dataset, pt pointRow) PointCheck {
 		start := life
 		if prev, ok := d.prevLast[pt.key]; ok {
 			start = prev.at(s.A.Loc)
-		} else if pt.createdAt.After(start) {
+		} else if pt.createdAt.After(start) && !dets[0].at(s.A.Loc).Before(pt.createdAt) {
+			// Registered during the year. With detections from before that (imported records), the
+			// point was there all along and the whole year counts.
 			start, life = pt.createdAt, pt.createdAt
 		}
 		end := d.y1
@@ -689,9 +706,12 @@ func (s *Service) checkPoint(d *dataset, pt pointRow) PointCheck {
 	var incomplete, noCheck, shortDwell int
 	for _, x := range dets {
 		incomplete += int(x.incomplete)
-		if x.instrument != noUID {
+		// An imported record rests on the importer's word (counted in C9), unless a check in the system
+		// speaks against it.
+		if x.instrument != noUID || x.imported == 2 {
 			xs := x.at(s.A.Loc)
-			if !passedCheckBefore(d.checks[x.instrument][dayOf(xs, s.A.Loc).Unix()], xs) {
+			day := d.checks[x.instrument][dayOf(xs, s.A.Loc).Unix()]
+			if !passedCheckBefore(day, xs) && (x.imported != 1 || slices.ContainsFunc(day, func(c checkRow) bool { return !c.passed })) {
 				noCheck++
 			}
 		}
@@ -778,7 +798,7 @@ func (s *Service) SelfCheck(ctx context.Context, p *auth.Principal, ent string, 
 		point uid
 	}
 	lastBy := map[uid]ev{}
-	tooClose := 0
+	tooClose, imported, vouched, mismatch := 0, 0, 0, 0
 	for _, part := range d.rows {
 		for _, x := range part {
 			if !x.periodic {
@@ -788,6 +808,15 @@ func (s *Service) SelfCheck(ctx context.Context, p *auth.Principal, ent string, 
 				tooClose++
 			}
 			lastBy[x.detector] = ev{x.start, x.point}
+			if x.imported > 0 {
+				imported++
+			}
+			if x.imported == 1 {
+				vouched++
+			}
+			if x.mismatch {
+				mismatch++
+			}
 		}
 	}
 	if err := <-c7; err != nil {
@@ -796,15 +825,19 @@ func (s *Service) SelfCheck(ctx context.Context, p *auth.Principal, ent string, 
 	var overdue int
 	_ = s.A.DB.QueryRow(ctx, `SELECT count(*) FROM repair WHERE enterprise_id = $1 AND status IN ('open', 'attempted') AND repair_due < now() AND NOT delayed`, ent).Scan(&overdue)
 	slices.SortStableFunc(out, func(a, b PointCheck) int { return strings.Compare(a.Code, b.Code) })
+	process := []map[string]any{
+		processRule("C6", tooClose, tk("同一检测人员相邻两点间隔少于 {p0} 秒的次数"), fmt.Sprintf("%.0f", d.minGap)),
+		processRule("C7", reused, tk("同一张照片用于多个密封点的次数")),
+		processRule("C8", overdue, tk("超过修复时限仍未修复的泄漏点")),
+	}
+	if imported > 0 {
+		process = append(process, processRule("C9", imported, tk("由表格导入、没有终端签名的检测记录，请对照原始记录核实（其中 {p0} 条的当日仪器检查由导入人声明，{p1} 条的检测值与表中示值对不上）"), vouched, mismatch))
+	}
 	return map[string]any{
 		"rules_version": CheckRulesVersion, "frequency_basis": d.freqBasis, "year": year, "points": len(d.points), "summary": summary,
-		"process": []map[string]any{
-			processRule("C6", tooClose, tk("同一检测人员相邻两点间隔少于 {p0} 秒的次数"), fmt.Sprintf("%.0f", d.minGap)),
-			processRule("C7", reused, tk("同一张照片用于多个密封点的次数")),
-			processRule("C8", overdue, tk("超过修复时限仍未修复的泄漏点")),
-		},
-		"items": out,
-		"note":  tk("合规自查只反映系统按明示规则的判断；检测数据是否采信由主管部门认定。"),
+		"process": process,
+		"items":   out,
+		"note":    tk("合规自查只反映系统按明示规则的判断；检测数据是否采信由主管部门认定。"),
 	}, nil
 }
 

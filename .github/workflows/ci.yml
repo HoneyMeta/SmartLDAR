@@ -1,6 +1,7 @@
 # CI: server (gofmt, vet, unit tests, API black-box tests on PostgreSQL with a fake model service),
-# web (type check, build, English translations complete), mobile (analyze, unit tests) and a Docker smoke
-# test (build the image, start the Compose stack, create an administrator, load the demo data, sign in).
+# web (type check, build, English translations complete), mobile (analyze, unit tests), a Docker smoke
+# test (build the image, start the Compose stack, create an administrator, load the demo data, sign in)
+# and the Windows trial package (build, first start, sign-in, kill, start again).
 # The AI tests never call a real model.
 name: CI
 
@@ -133,3 +134,30 @@ jobs:
       - name: Stop
         if: always()
         run: docker compose down -v
+
+  trial:
+    name: Windows trial package
+    needs: web
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v7
+        with:
+          name: web-dist
+          path: server/internal/webui/dist
+      - name: Build
+        run: |
+          go -C server build -trimpath -o ../smartldar.exe ./cmd/smartldar
+          if ($LASTEXITCODE) { exit 1 }
+          node deploy/trial.mjs --version 0.0.0-ci --exe smartldar.exe --out dist
+          if ($LASTEXITCODE) { exit 1 }
+      - name: First start, sign-in, second start, kill, start again
+        run: ./deploy/windows/trial/smoke.ps1 -Zip dist/smartldar-0.0.0-ci-windows-amd64-trial.zip

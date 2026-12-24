@@ -42,10 +42,13 @@ type ImportResult struct {
 	Message   string         `json:"message,omitempty"`
 }
 
-var importColumns = []struct {
+// columnDef names a field and the headers it goes by.
+type columnDef struct {
 	field   string
 	headers []string
-}{
+}
+
+var importColumns = []columnDef{
 	{"unit", []string{"装置单元名称", "装置名称", "装置单元", "装置"}},
 	{"area", []string{"区域名称", "区域"}},
 	{"floor", []string{"楼层", "楼层/平台", "平台"}},
@@ -76,9 +79,59 @@ func normHeader(s string) string {
 	return strings.TrimSpace(s)
 }
 
-func mapColumns(header []string) map[string]int {
+const maxSheetRows = 100020 // 100,000 and the lines above and below the table
+
+// sheetError passes on a message meant for the user and explains any other reading error.
+func sheetError(sheet string, err error) error {
+	var known *app.UserError
+	if errors.As(err, &known) {
+		return err
+	}
+	return app.Fail("file", fmt.Sprintf("工作表“%s”读不出来，文件可能已损坏", sheet))
+}
+
+// openSheet opens an uploaded workbook. A small crafted file can unpack to a huge one, so the
+// unpacked size is limited; a sheet of 100,000 rows stays well below it.
+func openSheet(data []byte) (*excelize.File, error) {
+	f, err := excelize.OpenReader(bytes.NewReader(data), excelize.Options{UnzipSizeLimit: 300 << 20})
+	if err != nil {
+		return nil, app.Fail("file", "无法读取 Excel 文件（需要 .xlsx，解压后不超过 300 MB）")
+	}
+	return f, nil
+}
+
+// sheetRows reads a sheet row by row, at most limit rows and 200 columns, so that a crafted sheet
+// cannot take up the memory. Blank rows keep their place.
+func sheetRows(f *excelize.File, sheet string, limit int) ([][]string, error) {
+	it, err := f.Rows(sheet)
+	if err != nil {
+		return nil, err
+	}
+	defer it.Close()
+	var out [][]string
+	filled := 0
+	for it.Next() {
+		r, err := it.Columns()
+		if err != nil {
+			return nil, err
+		}
+		if len(out) >= limit {
+			return nil, app.Fail("size", "一次最多导入 10 万行")
+		}
+		out = append(out, r[:min(len(r), 200)])
+		if len(r) > 0 {
+			filled = len(out)
+		}
+	}
+	return out[:filled], it.Error()
+}
+
+func mapColumns(header []string) map[string]int { return mapHeaders(importColumns, header) }
+
+// mapHeaders finds the column of each field by its header text.
+func mapHeaders(defs []columnDef, header []string) map[string]int {
 	cols := map[string]int{}
-	for _, c := range importColumns {
+	for _, c := range defs {
 		for i, h := range header {
 			n := normHeader(h)
 			matched := false
@@ -108,18 +161,18 @@ func (s *Service) ImportLedger(ctx context.Context, p *auth.Principal, ent strin
 	if err := s.A.CheckEnterprise(ctx, p, ent); err != nil {
 		return nil, err
 	}
-	f, err := excelize.OpenReader(bytes.NewReader(data))
+	f, err := openSheet(data)
 	if err != nil {
-		return nil, app.Fail("file", "无法读取 Excel 文件（需要 .xlsx）")
+		return nil, err
 	}
 	defer f.Close()
 	res := &ImportResult{Summary: map[string]int{}}
 	var rows [][]string
 	headerAt := -1
 	for _, sh := range f.GetSheetList() {
-		rs, err := f.GetRows(sh)
+		rs, err := sheetRows(f, sh, maxSheetRows)
 		if err != nil {
-			continue
+			return nil, sheetError(sh, err)
 		}
 		for i := 0; i < len(rs) && i < 15; i++ {
 			cols := mapColumns(rs[i])
@@ -143,7 +196,7 @@ func (s *Service) ImportLedger(ctx context.Context, p *auth.Principal, ent strin
 			return nil, app.Fail("header", "缺少“密封点类型”或“物料状态”列")
 		}
 	}
-	if len(rows)-headerAt-1 > 100000 {
+	if len(rows)-headerAt-1 > maxSheetRows-20 {
 		return nil, app.Fail("size", "一次最多导入 10 万行")
 	}
 	sum := sha256.Sum256(data)

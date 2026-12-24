@@ -17,7 +17,7 @@ export const enumLabels: Record<string, string> = tr({
   // detection
   periodic: '定期检测', initial: '初始检测', nonroutine: '非常规检测', retest: '复测', visual: '目视检查',
   instrument: '仪器检测', ogi: '红外成像',
-  direct: '仪器直连', file: '仪器文件导入', manual: '手工录入',
+  direct: '仪器直连', file: '仪器文件导入', manual: '手工录入', import: '表格导入',
   // tasks / plans
   draft: '草稿', released: '已下达', closed: '已关闭', open: '待处理', in_progress: '进行中', done: '已完成', cancelled: '已取消',
   // repairs

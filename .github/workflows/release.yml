@@ -1,5 +1,5 @@
 # Release: on a v* tag, build the release archives (Linux amd64 and arm64, Windows amd64, source, SHA256SUMS)
-# into a draft GitHub release, and publish the Docker image to ghcr.io/honeymeta/smartldar.
+# and the Windows trial package into a draft GitHub release, and publish the Docker image to ghcr.io/honeymeta/smartldar.
 # A maintainer then adds the signed Android app and the PDF manuals to the draft, writes the notes and publishes it.
 name: Release
 
@@ -41,6 +41,36 @@ jobs:
           gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 ||
             gh release create "$GITHUB_REF_NAME" --draft $pre --verify-tag --title "SmartLDAR $GITHUB_REF_NAME" --notes "See CHANGELOG.md."
           gh release upload "$GITHUB_REF_NAME" dist/*.tar.gz dist/*.zip dist/SHA256SUMS --clobber
+
+  trial:
+    name: Windows trial package (draft release)
+    needs: archives
+    runs-on: windows-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Build around the released program
+        run: |
+          $v = $env:GITHUB_REF_NAME -replace '^v', ''
+          gh release download $env:GITHUB_REF_NAME --dir in --pattern "smartldar-$v-windows-amd64.zip" --pattern SHA256SUMS
+          if ($LASTEXITCODE) { exit 1 }
+          Expand-Archive "in/smartldar-$v-windows-amd64.zip" in/x
+          node deploy/trial.mjs --version $v --exe "in/x/smartldar-$v-windows-amd64/smartldar.exe" --out dist
+          if ($LASTEXITCODE) { exit 1 }
+          "VERSION=$v" >> $env:GITHUB_ENV
+      - name: First start, sign-in, second start, kill, start again
+        run: ./deploy/windows/trial/smoke.ps1 -Zip "dist/smartldar-$env:VERSION-windows-amd64-trial.zip"
+      - name: Add to the draft release
+        run: |
+          $sums = [IO.File]::ReadAllText("$PWD/in/SHA256SUMS")
+          foreach ($f in Get-ChildItem dist -Filter *.zip) { $sums += "$((Get-FileHash $f -Algorithm SHA256).Hash.ToLower())  $($f.Name)`n" }
+          [IO.File]::WriteAllText("$PWD/dist/SHA256SUMS", $sums)
+          gh release upload $env:GITHUB_REF_NAME (Get-ChildItem dist -File).FullName --clobber
 
   image:
     name: Docker image (ghcr.io)

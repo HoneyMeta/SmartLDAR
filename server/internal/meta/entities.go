@@ -267,7 +267,7 @@ func init() {
 				{Name: "sv", Type: Num, Label: "泄漏检测值", LabelEN: "Leak value", List: true},
 				{Name: "leak_threshold", Type: Num, Label: "泄漏认定浓度", LabelEN: "Leak definition"},
 				{Name: "is_leak", Type: Bool, Label: "泄漏", LabelEN: "Leak", List: true},
-				{Name: "source_level", Type: Enum, Enum: []string{"direct", "file", "manual"}, Label: "数据来源", LabelEN: "Source", List: true},
+				{Name: "source_level", Type: Enum, Enum: []string{"direct", "file", "manual", "import"}, Label: "数据来源", LabelEN: "Source", List: true},
 				{Name: "rule_ref", Type: Text, Label: "判定依据", LabelEN: "Rule"},
 				{Name: "counts_for_emission", Type: Bool, Label: "计入核算", LabelEN: "Counts for accounting"},
 				{Name: "voided", Type: Bool, Label: "作废", LabelEN: "Voided", List: true},
