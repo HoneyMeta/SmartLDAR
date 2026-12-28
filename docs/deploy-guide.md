@@ -1,6 +1,6 @@
 # 蜂元智能LDAR（SmartLDAR）部署说明
 
-适用于 0.2.0。可执行文件、Android 安装包和 Windows 体验包在 [Releases](https://github.com/HoneyMeta/SmartLDAR/releases) 下载，也可以从源码构建。
+适用于 0.3.0。可执行文件、Android 安装包和 Windows 体验包在 [Releases](https://github.com/HoneyMeta/SmartLDAR/releases) 下载，也可以从源码构建。
 
 文中的命令、端口、环境变量和默认值都按仓库代码核对过。没有把握的地方列在第 11 节“待确认”。
 
@@ -23,7 +23,7 @@
 
 | 方式 | 适合 | 要点 |
 |---|---|---|
-| Docker Compose（推荐） | 能运行 Linux 容器的服务器 | 一次启动 PostgreSQL 和服务端两个容器；镜像在本机从源码构建；`WITH_PDF=1` 时镜像自带 LibreOffice 和中文字体 |
+| Docker Compose（推荐） | 能运行 Linux 容器的服务器 | 一次启动 PostgreSQL 和服务端两个容器。用现成的镜像（2.10），或在本机从源码构建（2.1～2.3）；构建时 `WITH_PDF=1`，镜像自带 LibreOffice 和中文字体 |
 | 直接运行可执行文件 | 已有 PostgreSQL，或只能用 Windows 服务器 | 自己装 PostgreSQL、自己配开机启动；要出 PDF 需自己装 LibreOffice |
 
 在部分 Windows 服务器上，用 LibreOffice 转 PDF 每份约 50 秒（见 3.6）。经常要出 PDF 的，优先用 Docker 部署。
@@ -201,6 +201,25 @@ docker compose run --rm -e SMARTLDAR_ADMIN_PASSWORD='<演示账号密码>' app s
 - 已有演示数据时不会重复导入。
 - 数据全部虚构。**不要在生产库里运行。**
 - 演示环境可设 `SMARTLDAR_DEMO=1`（见 2.7），登录页和页面顶部会标“演示环境”。
+
+### 2.10 用现成的镜像
+
+每个版本都发布镜像 `ghcr.io/honeymeta/smartldar:<版本>`（amd64、arm64），可以匿名拉取。不用下载源码，也不用在服务器上构建：
+
+```sh
+mkdir smartldar && cd smartldar
+curl -fLO https://github.com/HoneyMeta/SmartLDAR/releases/latest/download/docker-compose.yml
+echo "DB_PASSWORD=$(openssl rand -hex 24)" > .env
+docker compose up -d
+```
+
+接着按 2.4 建管理员。和从源码构建的区别：
+
+- 镜像里没有 LibreOffice，不能直接出 PDF（可以下载 Word 版）。要出 PDF 的，从源码构建并设 `WITH_PDF=1`。
+- `.env` 里的变量与 2.2 相同，但没有 `WITH_PDF`；`VERSION` 是要用的镜像版本。Release 里下载的文件已经写好对应的版本，仓库里的 `deploy/quickstart/docker-compose.yml` 默认用 `latest`。
+- 另有两个变量用来换镜像地址：`IMAGE`（服务端，不带版本）和 `DB_IMAGE`（PostgreSQL，带版本）。拉不动镜像时换成能访问的镜像站，或单位内部的镜像仓库。镜像站由第三方提供，用之前先确认本单位允许。
+- 升级：先备份（7.2），把 `.env` 里的 `VERSION` 改成新版本号（没有这一行就加上），再运行 `docker compose pull && docker compose up -d`。
+- 数据卷和从源码构建的相同（`smartldar_pgdata`、`smartldar_appdata`）。同一台机器上两种方式只用一种，不要同时启动。
 
 ## 3. 不用 Docker
 

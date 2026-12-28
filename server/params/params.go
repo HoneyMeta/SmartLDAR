@@ -158,10 +158,11 @@ type Standard struct {
 		Text   string `yaml:"text" json:"text"`
 	} `yaml:"initial" json:"initial,omitempty"`
 	Extension *struct {
-		AfterPeriods int     `yaml:"after_periods" json:"after_periods"`
-		MaxFactor    float64 `yaml:"max_factor" json:"max_factor"`
-		Clause       string  `yaml:"clause" json:"clause"`
-		Text         string  `yaml:"text" json:"text"`
+		AfterPeriods int      `yaml:"after_periods" json:"after_periods"`
+		MaxFactor    float64  `yaml:"max_factor" json:"max_factor"`
+		Media        []string `yaml:"media" json:"media,omitempty"` // empty: all media (national standards only, see Longer)
+		Clause       string   `yaml:"clause" json:"clause"`
+		Text         string   `yaml:"text" json:"text"`
 	} `yaml:"extension" json:"extension,omitempty"`
 	Repair      *Repair `yaml:"repair" json:"repair,omitempty"`
 	RecordYears *Valued `yaml:"record_years" json:"record_years,omitempty"`
@@ -486,6 +487,53 @@ func (l *Library) Frequency(stdKey, component, medium string) (FrequencyRule, er
 		}
 	}
 	return best, err
+}
+
+// LongerInterval is the detection interval a point may go to after clean detection cycles.
+type LongerInterval struct {
+	Months int    `json:"months"`
+	After  int    `json:"after"` // consecutive cycles without a leak it takes
+	Ref    string `json:"ref"`
+}
+
+// Longer returns the longer detection interval of a component and medium, if the standards in
+// force provide for one. Every standard of a composite key keeps its own interval, longer or
+// not, and the shortest applies: a national standard cannot relax a local one. A local
+// standard's provision counts only if the pack says for which media it is.
+func (l *Library) Longer(stdKey, component, medium string) (LongerInterval, bool) {
+	base, locals := SplitKey(stdKey)
+	regular, err := l.Frequency(stdKey, component, medium)
+	if err != nil {
+		return LongerInterval{}, false
+	}
+	ls, err := l.layers(base, locals)
+	if err != nil {
+		return LongerInterval{}, false
+	}
+	keys := []string{base}
+	for _, s := range ls {
+		keys = append(keys, s.Key)
+	}
+	var out LongerInterval
+	var refs []string
+	for _, k := range keys {
+		f, err := l.frequencyOne(k, component, medium)
+		if err != nil {
+			continue
+		}
+		months := f.Months
+		s, _ := l.get(f.Ref.Standard)
+		if x := s.Extension; x != nil && (contains(x.Media, medium) || (len(x.Media) == 0 && s.Layer == "national")) {
+			months = int(float64(f.Months) * x.MaxFactor)
+			refs = append(refs, strings.TrimSpace(s.Code+" "+x.Clause))
+			out.After = max(out.After, x.AfterPeriods)
+		}
+		if out.Months == 0 || months < out.Months {
+			out.Months = months
+		}
+	}
+	out.Ref = strings.Join(refs, "；")
+	return out, out.Months > regular.Months && out.After > 0
 }
 
 func (l *Library) frequencyOne(stdKey, component, medium string) (FrequencyRule, error) {
@@ -869,6 +917,9 @@ func (l *Library) Describe(stdKey string) string {
 				c += "（" + Labels(f.Media) + "）"
 			}
 			fmt.Fprintf(&b, "检测频次（%s %s）：%s，每 %d 个月。\n", fr.Code, f.Clause, c, f.Months)
+		}
+		if x := fr.Extension; x != nil {
+			fmt.Fprintf(&b, "检测周期延长（%s %s）：%s。\n", fr.Code, x.Clause, x.Text)
 		}
 	}
 	if rp, ref, err := l.RepairRule(stdKey); err == nil {

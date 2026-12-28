@@ -497,15 +497,15 @@ func (d *demoSeeder) rounds() error {
 			break
 		}
 		q0 := time.Date(y, time.Month(3*ri+1), 1, 0, 0, 0, 0, d.a.Loc)
-		planID, tasks, err := d.L.CreatePlan(d.ctx, d.users["manager"], ldar.PlanInput{EnterpriseID: d.ent, Name: fmt.Sprintf("%d年%s 定期检测（演示）", y, r.period),
+		plan, err := d.L.CreatePlan(d.ctx, d.users["manager"], ldar.PlanInput{EnterpriseID: d.ent, Name: fmt.Sprintf("%d年%s 定期检测（演示）", y, r.period),
 			Year: y, Period: fmt.Sprintf("%d%s", y, r.period), StartsOn: q0.Format("2006-01-02"), DueOn: q0.AddDate(0, 3, -1).Format("2006-01-02"),
 			UnitIDs: unitIDs, Months: r.months, Assignees: []string{d.users["detector"].UserID}})
 		if err != nil {
 			return err
 		}
 		d.stats["plans"]++
-		d.stats["tasks"] += tasks
-		if err := d.detectPlan(planID, start, ri == len(all)-1 || start.AddDate(0, 3, 25).After(now)); err != nil {
+		d.stats["tasks"] += plan.Tasks
+		if err := d.detectPlan(plan.ID, start, ri == len(all)-1 || start.AddDate(0, 3, 25).After(now)); err != nil {
 			return fmt.Errorf("%s: %w", r.period, err)
 		}
 	}

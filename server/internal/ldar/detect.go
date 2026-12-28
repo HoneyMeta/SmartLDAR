@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"math"
+	"slices"
 	"strings"
 	"time"
 
@@ -35,121 +36,269 @@ type PlanInput struct {
 	// IncludeExempt adds the points exempt from detection to a periodic plan, for a voluntary
 	// survey: with detection values they are accounted by the correlation method.
 	IncludeExempt bool `json:"include_exempt"`
+	// SkipExtended leaves out the points that can wait until after the plan: no leak in enough
+	// detection cycles, and the longer interval of their standard is not over by DueOn.
+	SkipExtended bool `json:"skip_extended"`
 }
 
-// CreatePlan creates a plan with one task per unit (or per area) and freezes the point lists
-// in code order (route order).
-func (s *Service) CreatePlan(ctx context.Context, p *auth.Principal, in PlanInput) (string, int, error) {
+// PlanResult is what a plan contains, or would contain (PreviewPlan).
+type PlanResult struct {
+	ID     string `json:"id,omitempty"`
+	Tasks  int    `json:"tasks"`
+	Points int    `json:"points"`
+	Exempt int    `json:"exempt"` // left out as exempt from detection
+	// Points that may wait under the longer interval: left out with SkipExtended, else only
+	// counted, and that in the preview. CanWaitUntil is the last day for the first of them.
+	CanWait      int    `json:"can_wait"`
+	CanWaitUntil string `json:"can_wait_until,omitempty"`
+	Longer       bool   `json:"longer"` // a standard of the units has a longer interval, and it is used
+}
+
+type planPoint struct {
+	id, code, comp, med, area, group, exempt string
+	acc                                      bool
+	since                                    time.Time
+}
+
+// planTask is a task of a plan with its points in route order.
+type planTask struct {
+	unit, area, name string
+	points           []planPoint
+}
+
+// planTasks picks the points of a plan. It writes nothing. Which points can wait is worked out
+// from all their detections, so only when canWait asks for it.
+func (s *Service) planTasks(ctx context.Context, q querier, in PlanInput, due time.Time, canWait bool) ([]planTask, PlanResult, error) {
+	var out []planTask
+	var res PlanResult
+	periodic := in.Kind == "periodic"
+	basis := s.frequencyBasis(ctx, q, in.EnterpriseID)
+	now := s.A.Now()
+	allow := false
+	var windows idleTimes
+	var evid evidence
+	if canWait && periodic {
+		var err error
+		if allow, err = s.frequencyExtension(ctx, q, in.EnterpriseID); err != nil {
+			return nil, res, err
+		}
+		if allow {
+			if windows, err = readIdleTimes(ctx, q, in.EnterpriseID, now); err != nil {
+				return nil, res, err
+			}
+			if evid, err = readEvidence(ctx, q, s.A.Loc, in.EnterpriseID, now); err != nil {
+				return nil, res, err
+			}
+		}
+	}
+	afterPlan := due.AddDate(0, 0, 1)
+	var until time.Time // the first time one of the waiting points is due
+	for _, unitID := range in.UnitIDs {
+		var std, ent, unitName string
+		if err := one(ctx, q, `SELECT ldar_std(u.standard, e.local_standards), u.enterprise_id::text, u.code || ' ' || u.name
+			FROM unit u JOIN enterprise e ON e.id = u.enterprise_id WHERE u.id = $1`, []any{unitID}, &std, &ent, &unitName); err != nil || ent != in.EnterpriseID {
+			return nil, res, app.Fail("unit", "装置不属于该企业")
+		}
+		rows, err := q.Query(ctx, `SELECT p.id::text, p.code, p.component, p.medium, p.accessible, coalesce(g.area_id::text, ''), p.group_id::text, p.exempt_reason,
+				coalesce(p.in_service_from::timestamptz, p.created_at)
+			FROM point p JOIN point_group g ON g.id = p.group_id
+			WHERE p.unit_id = $1 AND NOT p.removed AND p.controlled ORDER BY p.code`, unitID)
+		if err != nil {
+			return nil, res, err
+		}
+		var pts []planPoint
+		var longer []string // the points a longer interval is possible for
+		rules := map[string]cycleRule{}
+		for rows.Next() {
+			var x planPoint
+			if err := rows.Scan(&x.id, &x.code, &x.comp, &x.med, &x.acc, &x.area, &x.group, &x.exempt, &x.since); err != nil {
+				rows.Close()
+				return nil, res, err
+			}
+			if periodic && x.exempt != "" && !in.IncludeExempt {
+				if _, err := s.A.Params.Exemption(std, x.exempt, x.comp, x.med); err == nil {
+					res.Exempt++
+					continue
+				}
+			}
+			if periodic {
+				k := x.comp + "|" + x.med
+				r, ok := rules[k]
+				if !ok {
+					r, _, _ = s.ruleOf(std, x.comp, x.med, basis, allow)
+					rules[k] = r
+				}
+				if len(in.Months) > 0 && !containsInt(in.Months, r.months) {
+					continue
+				}
+				if r.longer > 0 && x.acc {
+					longer = append(longer, x.id)
+				}
+			}
+			pts = append(pts, x)
+		}
+		rows.Close()
+		if err := rows.Err(); err != nil {
+			return nil, res, err
+		}
+		waits := map[string]bool{}
+		if len(longer) > 0 {
+			res.Longer = true
+			history, err := cycleHistory(ctx, q, evid, in.EnterpriseID, longer, now)
+			if err != nil {
+				return nil, res, err
+			}
+			for _, x := range pts {
+				ev := history[uuid.MustParse(x.id)]
+				if len(ev) == 0 {
+					continue
+				}
+				v := followCycles(ev, rules[x.comp+"|"+x.med], now, x.since, x.since, now, windows.of(x.id, x.group, unitID), s.A.Loc)
+				if v.extended && !v.due.Before(afterPlan) {
+					waits[x.id] = true
+					if until.IsZero() || v.due.Before(until) {
+						until = v.due
+					}
+				}
+			}
+			res.CanWait += len(waits)
+		}
+		first := len(out)
+		for _, x := range pts {
+			if in.SkipExtended && waits[x.id] {
+				continue
+			}
+			k := ""
+			if in.SplitBy == "area" {
+				k = x.area
+			}
+			i := slices.IndexFunc(out[first:], func(t planTask) bool { return t.area == k })
+			if i < 0 {
+				name := unitName
+				if k != "" {
+					var an string
+					_ = one(ctx, q, `SELECT name FROM area WHERE id = $1`, []any{k}, &an)
+					name += " / " + an
+				}
+				i = len(out) - first
+				out = append(out, planTask{unit: unitID, area: k, name: name})
+			}
+			out[first+i].points = append(out[first+i].points, x)
+			res.Points++
+		}
+	}
+	res.Tasks = len(out)
+	if !until.IsZero() {
+		res.CanWaitUntil = until.In(s.A.Loc).AddDate(0, 0, -1).Format("2006-01-02")
+	}
+	return out, res, nil
+}
+
+// one reads a single row.
+func one(ctx context.Context, q querier, sql string, args []any, dest ...any) error {
+	rows, err := q.Query(ctx, sql, args...)
+	if err != nil {
+		return err
+	}
+	defer rows.Close()
+	if !rows.Next() {
+		if err := rows.Err(); err != nil {
+			return err
+		}
+		return pgx.ErrNoRows
+	}
+	return rows.Scan(dest...)
+}
+
+// checkPlan checks the permission and the dates of a plan and fills in its defaults.
+func (s *Service) checkPlan(ctx context.Context, p *auth.Principal, in *PlanInput) (due time.Time, err error) {
 	if !p.Can(auth.PermPlanWrite) {
-		return "", 0, app.ErrForbidden
+		return due, app.ErrForbidden
 	}
 	if err := s.A.CheckEnterprise(ctx, p, in.EnterpriseID); err != nil {
-		return "", 0, err
+		return due, err
 	}
 	starts, err1 := time.ParseInLocation("2006-01-02", in.StartsOn, s.A.Loc)
 	due, err2 := time.ParseInLocation("2006-01-02", in.DueOn, s.A.Loc)
 	if err1 != nil || err2 != nil || due.Before(starts) {
-		return "", 0, app.Fail("date", "开始和截止日期无效")
+		return due, app.Fail("date", "开始和截止日期无效")
 	}
 	if in.Year == 0 {
 		in.Year = starts.Year()
 	}
-	kind := in.Kind
-	if kind != "visual" {
-		kind = "periodic"
+	if in.Kind != "visual" {
+		in.Kind = "periodic"
 	}
 	if strings.TrimSpace(in.Name) == "" {
 		in.Name = fmt.Sprintf("%d %s 检测计划", in.Year, in.Period)
 	}
-	var keyRegion bool
-	if err := s.A.DB.QueryRow(ctx, `SELECT key_region FROM enterprise WHERE id = $1`, in.EnterpriseID).Scan(&keyRegion); err != nil {
-		return "", 0, err
+	return due, nil
+}
+
+// PreviewPlan tells what CreatePlan would put into a plan.
+func (s *Service) PreviewPlan(ctx context.Context, p *auth.Principal, in PlanInput) (*PlanResult, error) {
+	due, err := s.checkPlan(ctx, p, &in)
+	if err != nil {
+		return nil, err
+	}
+	_, res, err := s.planTasks(ctx, s.A.DB, in, due, true)
+	if err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+// CreatePlan creates a plan with one task per unit (or per area) and freezes the point lists
+// in code order (route order).
+func (s *Service) CreatePlan(ctx context.Context, p *auth.Principal, in PlanInput) (*PlanResult, error) {
+	due, err := s.checkPlan(ctx, p, &in)
+	if err != nil {
+		return nil, err
 	}
 	planID := app.NewID()
-	tasks := 0
-	err := s.A.Tx(ctx, func(tx pgx.Tx) error {
-		rule, _ := json.Marshal(map[string]any{"months": in.Months, "split_by": in.SplitBy, "kind": kind, "include_exempt": in.IncludeExempt})
+	var res PlanResult
+	err = s.A.Tx(ctx, func(tx pgx.Tx) error {
+		tasks, r, err := s.planTasks(ctx, tx, in, due, in.SkipExtended)
+		if err != nil {
+			return err
+		}
+		res = r
+		res.ID = planID
+		// The rule tells later why points are not in the plan.
+		how := map[string]any{"months": in.Months, "split_by": in.SplitBy, "kind": in.Kind, "include_exempt": in.IncludeExempt, "skip_extended": in.SkipExtended}
+		if in.SkipExtended {
+			how["left_out_extended"], how["left_out_until"] = r.CanWait, r.CanWaitUntil
+		}
+		rule, _ := json.Marshal(how)
 		if _, err := tx.Exec(ctx, `INSERT INTO detect_plan(id, enterprise_id, name, year, period, starts_on, due_on, unit_ids, rule, status, created_by)
 			VALUES ($1,$2,$3,$4,$5,$6,$7,$8::uuid[],$9,'released',$10)`, planID, in.EnterpriseID, in.Name, in.Year, in.Period, in.StartsOn, in.DueOn, in.UnitIDs, string(rule), p.UserID); err != nil {
 			return err
 		}
-		for _, unitID := range in.UnitIDs {
-			var std, ent, unitName string
-			if err := tx.QueryRow(ctx, `SELECT ldar_std(u.standard, e.local_standards), u.enterprise_id::text, u.code || ' ' || u.name
-				FROM unit u JOIN enterprise e ON e.id = u.enterprise_id WHERE u.id = $1`, unitID).Scan(&std, &ent, &unitName); err != nil || ent != in.EnterpriseID {
-				return app.Fail("unit", "装置不属于该企业")
+		for _, t := range tasks {
+			taskID := app.NewID()
+			var areaID any
+			if t.area != "" {
+				areaID = t.area
 			}
-			type pt struct {
-				id, code, comp, med, area, exempt string
-				acc                               bool
-			}
-			rows, err := tx.Query(ctx, `SELECT p.id::text, p.code, p.component, p.medium, p.accessible, coalesce(g.area_id::text, ''), p.exempt_reason
-				FROM point p JOIN point_group g ON g.id = p.group_id
-				WHERE p.unit_id = $1 AND NOT p.removed AND p.controlled ORDER BY p.code`, unitID)
-			if err != nil {
+			if _, err := tx.Exec(ctx, `INSERT INTO detect_task(id, enterprise_id, plan_id, name, kind, unit_id, area_id, assignees, due_on)
+				VALUES ($1,$2,$3,$4,$5,$6,$7,$8::uuid[],$9)`, taskID, in.EnterpriseID, planID, t.name, in.Kind, t.unit, areaID, nonNil(in.Assignees), in.DueOn); err != nil {
 				return err
 			}
-			var pts []pt
-			for rows.Next() {
-				var x pt
-				if err := rows.Scan(&x.id, &x.code, &x.comp, &x.med, &x.acc, &x.area, &x.exempt); err != nil {
-					rows.Close()
-					return err
-				}
-				pts = append(pts, x)
+			batch := &pgx.Batch{}
+			for i, x := range t.points {
+				batch.Queue(`INSERT INTO task_point(task_id, point_id, seq, code, component, medium, accessible) VALUES ($1,$2,$3,$4,$5,$6,$7)`,
+					taskID, x.id, i+1, x.code, x.comp, x.med, x.acc)
 			}
-			rows.Close()
-			byTask := map[string][]pt{}
-			var order []string
-			for _, x := range pts {
-				if kind == "periodic" && x.exempt != "" && !in.IncludeExempt {
-					if _, err := s.A.Params.Exemption(std, x.exempt, x.comp, x.med); err == nil {
-						continue
-					}
-				}
-				if kind == "periodic" && len(in.Months) > 0 {
-					f, err := s.A.Params.Frequency(std, x.comp, x.med)
-					if err != nil || !containsInt(in.Months, f.Months) {
-						continue
-					}
-				}
-				k := ""
-				if in.SplitBy == "area" {
-					k = x.area
-				}
-				if _, ok := byTask[k]; !ok {
-					order = append(order, k)
-				}
-				byTask[k] = append(byTask[k], x)
-			}
-			for _, k := range order {
-				taskID := app.NewID()
-				name := unitName
-				var areaID any
-				if k != "" {
-					var an string
-					_ = tx.QueryRow(ctx, `SELECT name FROM area WHERE id = $1`, k).Scan(&an)
-					name += " / " + an
-					areaID = k
-				}
-				if _, err := tx.Exec(ctx, `INSERT INTO detect_task(id, enterprise_id, plan_id, name, kind, unit_id, area_id, assignees, due_on)
-					VALUES ($1,$2,$3,$4,$5,$6,$7,$8::uuid[],$9)`, taskID, in.EnterpriseID, planID, name, kind, unitID, areaID, nonNil(in.Assignees), in.DueOn); err != nil {
-					return err
-				}
-				batch := &pgx.Batch{}
-				for i, x := range byTask[k] {
-					batch.Queue(`INSERT INTO task_point(task_id, point_id, seq, code, component, medium, accessible) VALUES ($1,$2,$3,$4,$5,$6,$7)`,
-						taskID, x.id, i+1, x.code, x.comp, x.med, x.acc)
-				}
-				if err := tx.SendBatch(ctx, batch).Close(); err != nil {
-					return err
-				}
-				tasks++
+			if err := tx.SendBatch(ctx, batch).Close(); err != nil {
+				return err
 			}
 		}
 		return s.A.Audit(ctx, tx, p, "create", "detect_plan", planID, in.EnterpriseID, in)
 	})
-	return planID, tasks, err
+	if err != nil {
+		return nil, err
+	}
+	return &res, nil
 }
 
 func nonNil(s []string) []string {

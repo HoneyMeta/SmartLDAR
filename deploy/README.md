@@ -1,6 +1,11 @@
 # 部署
 
-## Docker Compose（推荐）
+## 用现成的镜像
+
+`quickstart/docker-compose.yml` 用发布好的镜像 `ghcr.io/honeymeta/smartldar` 启动，不用源码，步骤写在文件开头。
+镜像不带 LibreOffice，要导出 PDF 年报的用下面的方法自己构建。
+
+## 从源码构建（Docker Compose）
 
 需要 Docker 24+ 和 Docker Compose v2。在本目录：
 

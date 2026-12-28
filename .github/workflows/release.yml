@@ -1,5 +1,6 @@
 # Release: on a v* tag, build the release archives (Linux amd64 and arm64, Windows amd64, source, SHA256SUMS)
 # and the Windows trial package into a draft GitHub release, and publish the Docker image to ghcr.io/honeymeta/smartldar.
+# The published image is then started with deploy/quickstart/docker-compose.yml, which goes into the draft too.
 # A maintainer then adds the signed Android app and the PDF manuals to the draft, writes the notes and publishes it.
 name: Release
 
@@ -121,3 +122,36 @@ jobs:
           annotations: ${{ steps.meta.outputs.annotations }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  quickstart:
+    name: Quick start file (draft release)
+    needs: [trial, image]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Pin the version
+        run: |
+          mkdir dist
+          sed "s/{VERSION:-latest}/{VERSION:-${GITHUB_REF_NAME#v}}/" deploy/quickstart/docker-compose.yml > dist/docker-compose.yml
+          grep -q "{VERSION:-${GITHUB_REF_NAME#v}}" dist/docker-compose.yml
+      - name: Start the published image, sign in with demo data
+        working-directory: dist
+        run: |
+          echo "DB_PASSWORD=$(openssl rand -hex 16)" > .env
+          export SMARTLDAR_ADMIN_PASSWORD="Ci-$(openssl rand -hex 10)"
+          docker compose up -d --wait --wait-timeout 300
+          docker compose run --rm -e SMARTLDAR_ADMIN_PASSWORD app admin create -org "CI testing agency" -kind agency -user admin
+          docker compose run --rm -e SMARTLDAR_ADMIN_PASSWORD app seed-demo
+          curl -fsS http://127.0.0.1:18650/api/health | grep -q "\"version\": *\"${GITHUB_REF_NAME#v}\""
+          curl -fsS -X POST http://127.0.0.1:18650/api/auth/login -H 'Content-Type: application/json' \
+            -d "{\"username\":\"demo-detector\",\"password\":\"${SMARTLDAR_ADMIN_PASSWORD}\"}" | grep -q 'demo-detector'
+          docker compose down -v
+          rm .env
+      - name: Add to the draft release
+        run: |
+          gh release download "$GITHUB_REF_NAME" --dir sums --pattern SHA256SUMS
+          (cd dist && sha256sum docker-compose.yml) >> sums/SHA256SUMS
+          gh release upload "$GITHUB_REF_NAME" dist/docker-compose.yml sums/SHA256SUMS --clobber

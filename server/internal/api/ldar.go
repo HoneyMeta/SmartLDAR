@@ -33,6 +33,7 @@ func ldarRoutes(s *Server, r chi.Router) {
 	r.Get("/api/units/{id}/stats", s.unitStats)
 
 	r.Post("/api/plans", s.createPlan)
+	r.Post("/api/plans/preview", s.previewPlan)
 	r.Get("/api/my/tasks", s.myTasks)
 	r.Post("/api/photos/{id}/ai-marking", func(w http.ResponseWriter, r *http.Request) {
 		out, err := s.L.SuggestMarking(r.Context(), principal(r), chi.URLParam(r, "id"))
@@ -236,12 +237,22 @@ func (s *Server) createPlan(w http.ResponseWriter, r *http.Request) {
 		s.fail(w, err)
 		return
 	}
-	id, n, err := s.L.CreatePlan(r.Context(), principal(r), in)
+	res, err := s.L.CreatePlan(r.Context(), principal(r), in)
 	if err != nil {
 		s.fail(w, err)
 		return
 	}
-	writeJSON(w, http.StatusCreated, map[string]any{"id": id, "tasks": n})
+	writeJSON(w, http.StatusCreated, res)
+}
+
+func (s *Server) previewPlan(w http.ResponseWriter, r *http.Request) {
+	var in ldar.PlanInput
+	if err := readJSON(r, &in); err != nil {
+		s.fail(w, err)
+		return
+	}
+	res, err := s.L.PreviewPlan(r.Context(), principal(r), in)
+	reply(s, w, res, err)
 }
 
 func (s *Server) myTasks(w http.ResponseWriter, r *http.Request) {

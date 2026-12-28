@@ -390,12 +390,13 @@ func (s *Server) verifyAudit(w http.ResponseWriter, r *http.Request) {
 
 // settingKeys lists the settings an administrator may change, with their checks.
 var settingKeys = map[string]func(json.RawMessage) bool{
-	"qc.min_dwell_seconds": isNumber,
-	"qc.min_gap_seconds":   isNumber,
-	"qc.frequency_basis":   isOneOf(ldar.FrequencyBases),
-	"report.org_name":      isString,
-	"report.cma_no":        isString,
-	"numbering.rule":       isString,
+	"qc.min_dwell_seconds":   isNumber,
+	"qc.min_gap_seconds":     isNumber,
+	"qc.frequency_basis":     isOneOf(ldar.FrequencyBases),
+	"qc.frequency_extension": isOneOf(ldar.FrequencyExtensions),
+	"report.org_name":        isString,
+	"report.cma_no":          isString,
+	"numbering.rule":         isString,
 }
 
 func isNumber(b json.RawMessage) bool { var v float64; return json.Unmarshal(b, &v) == nil && v >= 0 }

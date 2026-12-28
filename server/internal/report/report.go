@@ -814,11 +814,13 @@ func (s *Service) AnnualReport(ctx context.Context, p *auth.Principal, ent strin
 		for _, k := range []string{"C1", "C2", "C3", "C4", "C5"} {
 			n := sum[k]
 			if k == "C2" {
-				n -= sum["notice_C2"]
+				n -= sum["notice_C2"] + sum["longer_C2"]
 			}
 			sr = append(sr, []string{k, ruleText[k], itoa(n)})
-			if k == "C2" && sum["notice_C2"] > 0 {
-				sr = append(sr, []string{k, ruleText["notice_C2"], itoa(sum["notice_C2"])})
+			for _, notice := range []string{"notice_" + k, "longer_" + k} {
+				if sum[notice] > 0 {
+					sr = append(sr, []string{k, ruleText[notice], itoa(sum[notice])})
+				}
 			}
 		}
 		sr = append(sr, []string{"—", ruleText["inaccessible"], itoa(sum["inaccessible"])})
@@ -880,6 +882,7 @@ var ruleText = map[string]string{
 	"exempt":       "登记了豁免原因的密封点（免检条件成立且本年没有检测值的，按平均排放系数法核算）",
 	"C2":           "检测频次不符合规定的密封点",
 	"notice_C2":    "检测频次只满足“相邻间隔”或“自然周期”一种读法的密封点（提示，数据照常采用）",
+	"longer_C2":    "连续三个检测周期无泄漏、按延长后的检测周期没有超期的密封点（GB 31570、31571、31572 的 5.3.3 e) 或地方标准的同类条款；数据照常采用）",
 	"C3":           "检测记录缺仪器型号、编号、示值或本底值的密封点",
 	"C4":           "当日检测前没有合格仪器检查的密封点",
 	"C5":           "单点检测耗时过短的密封点",

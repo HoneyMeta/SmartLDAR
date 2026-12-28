@@ -11,6 +11,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 
 	"github.com/HoneyMeta/SmartLDAR/server/internal/app"
@@ -400,7 +401,90 @@ func (s *Service) GroupDetail(ctx context.Context, p *auth.Principal, groupID st
 	if openLeaks == nil {
 		openLeaks = []string{}
 	}
-	return map[string]any{"group": g, "photos": photos, "points": points, "open_leaks": openLeaks}, nil
+	cycles, err := s.groupCycles(ctx, groupID)
+	if err != nil {
+		return nil, err
+	}
+	return map[string]any{"group": g, "photos": photos, "points": points, "open_leaks": openLeaks, "cycles": cycles}, nil
+}
+
+// PointCycle is the detection interval of a point and when its next detection is due.
+type PointCycle struct {
+	Months   int    `json:"months"`             // regular interval
+	Longer   int    `json:"longer,omitempty"`   // interval after enough clean cycles, if a standard has one
+	After    int    `json:"after,omitempty"`    // clean cycles it takes
+	Clean    int    `json:"clean"`              // consecutive clean cycles up to now
+	Extended bool   `json:"extended,omitempty"` // the longer interval applies now
+	Last     string `json:"last,omitempty"`     // day of the last periodic detection
+	Due      string `json:"due,omitempty"`      // last day for the next one
+	Overdue  bool   `json:"overdue,omitempty"`
+	Ref      string `json:"ref"`
+}
+
+// groupCycles gives the detection cycle of the points of a group that need detection.
+func (s *Service) groupCycles(ctx context.Context, groupID string) (map[string]PointCycle, error) {
+	out := map[string]PointCycle{}
+	var std, ent, unit string
+	if err := s.A.DB.QueryRow(ctx, `SELECT ldar_std(u.standard, e.local_standards), e.id::text, u.id::text
+		FROM point_group g JOIN unit u ON u.id = g.unit_id JOIN enterprise e ON e.id = u.enterprise_id WHERE g.id = $1`, groupID).Scan(&std, &ent, &unit); err != nil {
+		return nil, err
+	}
+	type pt struct {
+		id, comp, medium string
+		since            time.Time
+	}
+	var pts []pt
+	var ids []string
+	if err := s.each(ctx, `SELECT id::text, component, medium, coalesce(in_service_from::timestamptz, created_at), exempt_reason
+		FROM point WHERE group_id = $1 AND NOT removed AND controlled AND accessible`, []any{groupID}, func(rows pgx.Rows) error {
+		var x pt
+		var exempt string
+		if err := rows.Scan(&x.id, &x.comp, &x.medium, &x.since, &exempt); err != nil {
+			return err
+		}
+		if exempt != "" {
+			if _, err := s.A.Params.Exemption(std, exempt, x.comp, x.medium); err == nil {
+				return nil
+			}
+		}
+		pts, ids = append(pts, x), append(ids, x.id)
+		return nil
+	}); err != nil || len(pts) == 0 {
+		return out, err
+	}
+	now := s.A.Now()
+	evid, err := readEvidence(ctx, s.A.DB, s.A.Loc, ent, now)
+	if err != nil {
+		return nil, err
+	}
+	history, err := cycleHistory(ctx, s.A.DB, evid, ent, ids, now)
+	if err != nil {
+		return nil, err
+	}
+	windows, err := readIdleTimes(ctx, s.A.DB, ent, now)
+	if err != nil {
+		return nil, err
+	}
+	basis := s.frequencyBasis(ctx, s.A.DB, ent)
+	allow, err := s.frequencyExtension(ctx, s.A.DB, ent)
+	if err != nil {
+		return nil, err
+	}
+	for _, x := range pts {
+		rule, longer, err := s.ruleOf(std, x.comp, x.medium, basis, allow)
+		if err != nil {
+			continue // the standard has no interval for it
+		}
+		v := followCycles(history[uuid.MustParse(x.id)], rule, now, x.since, x.since, now, windows.of(x.id, groupID, unit), s.A.Loc)
+		c := PointCycle{Months: rule.months, Longer: rule.longer, After: rule.after, Clean: v.cleanCycles, Extended: v.extended, Ref: longer.Ref}
+		if !v.last.IsZero() {
+			c.Last = v.last.In(s.A.Loc).Format("2006-01-02")
+			c.Due = v.due.In(s.A.Loc).AddDate(0, 0, -1).Format("2006-01-02")
+			c.Overdue = !now.Before(v.due)
+		}
+		out[x.id] = c
+	}
+	return out, nil
 }
 
 type querier interface {

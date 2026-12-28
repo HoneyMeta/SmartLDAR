@@ -56,6 +56,15 @@
           <el-checkbox v-model="form.include_exempt">{{ t('免检点也检测') }}</el-checkbox>
           <div class="help">{{ t('免检点默认不排。自愿检测后，排放量可以按检测值核算，不必用平均排放系数法。') }}</div>
         </el-form-item>
+        <el-form-item v-if="form.kind === 'periodic' && (preview?.longer || form.skip_extended)" :label="t('可延长周期的点')">
+          <el-checkbox v-model="form.skip_extended">{{ t('本轮不排') }}</el-checkbox>
+          <div class="help">
+            {{ t('连续三个检测周期没有泄漏的点，标准允许把检测周期延长一倍（GB 31570 等 5.3.3 e)）。') }}
+            <template v-if="preview?.can_wait">{{ t('本轮有 {p0} 个点可以不测，其中最早的要在 {p1} 前检测。', { p0: preview.can_wait, p1: preview.can_wait_until }) }}</template>
+            <template v-else-if="preview">{{ t('本轮没有这样的点。') }}</template>
+            {{ t('排污许可证或主管部门规定了固定频次的，不要勾选。') }}
+          </div>
+        </el-form-item>
         <el-form-item :label="t('周期')"><el-input v-model="form.period" :placeholder="t('如 2027Q1')" style="width: 160px" /></el-form-item>
         <el-form-item :label="t('起止日期')" required>
           <el-date-picker v-model="form.range" type="daterange" value-format="YYYY-MM-DD" :start-placeholder="t('开始')" :end-placeholder="t('截止')" />
@@ -74,6 +83,8 @@
         <el-form-item :label="t('计划名称')"><el-input v-model="form.name" :placeholder="t('留空自动生成')" /></el-form-item>
       </el-form>
       <template #footer>
+        <span v-if="preview" class="muted small" style="float: left; line-height: 32px">{{ t('{p0} 个任务，{p1} 个密封点', { p0: preview.tasks, p1: preview.points })
+          }}<template v-if="preview.exempt">{{ t('，免检 {p0} 个不排', { p0: preview.exempt }) }}</template></span>
         <el-button @click="createOpen = false">{{ t('取消') }}</el-button>
         <el-button type="primary" :loading="busy" @click="create">{{ t('生成计划和任务') }}</el-button>
       </template>
@@ -82,7 +93,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, reactive, ref } from 'vue'
+import { onMounted, reactive, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import dayjs from 'dayjs'
 import { ElMessage } from 'element-plus'
@@ -130,22 +141,42 @@ async function openCreate() {
   Object.assign(form, {
     enterprise_id: session.enterprise || (session.enterprises.length === 1 ? session.enterprises[0].id : ''), unit_ids: [], kind: 'periodic',
     months: [3], period: `${start.year()}Q${q + 1}`, range: [start.format('YYYY-MM-DD'), start.add(3, 'month').subtract(1, 'day').format('YYYY-MM-DD')],
-    split_by: '', assignees: [], name: '', include_exempt: false,
+    split_by: '', assignees: [], name: '', include_exempt: false, skip_extended: false,
   })
   await loadUnits()
   detectors.value = (await api.get('/api/users/lookup').catch(() => ({ items: [] }))).items.filter((u: any) => u.roles.includes('detector'))
   createOpen.value = true
 }
 
+const input = () => ({
+  enterprise_id: form.enterprise_id, name: form.name, year: dayjs(form.range[0]).year(), period: form.period, starts_on: form.range[0], due_on: form.range[1],
+  unit_ids: form.unit_ids, kind: form.kind, months: form.kind === 'periodic' ? form.months : [], split_by: form.split_by, assignees: form.assignees,
+  include_exempt: form.kind === 'periodic' && !!form.include_exempt, skip_extended: form.kind === 'periodic' && !!form.skip_extended,
+})
+
+// What the plan would contain, for the choices made so far.
+const preview = ref<any>(null)
+let timer = 0
+let asked = 0
+watch(() => createOpen.value && form.enterprise_id && form.unit_ids?.length && form.range
+  && JSON.stringify([form.enterprise_id, form.unit_ids, form.kind, form.months, form.range, form.split_by, form.include_exempt, form.skip_extended]), (key) => {
+  window.clearTimeout(timer)
+  const n = ++asked
+  if (!key) {
+    preview.value = null
+    return
+  }
+  timer = window.setTimeout(async () => {
+    const r = await api.post('/api/plans/preview', input()).catch(() => null)
+    if (n === asked) preview.value = r
+  }, 300)
+})
+
 async function create() {
   if (!form.enterprise_id || !form.unit_ids.length || !form.range) return ElMessage.error(t('请选择企业、装置和起止日期'))
   busy.value = true
   try {
-    const r = await api.post('/api/plans', {
-      enterprise_id: form.enterprise_id, name: form.name, year: dayjs(form.range[0]).year(), period: form.period, starts_on: form.range[0], due_on: form.range[1],
-      unit_ids: form.unit_ids, kind: form.kind, months: form.kind === 'periodic' ? form.months : [], split_by: form.split_by, assignees: form.assignees,
-      include_exempt: form.kind === 'periodic' && !!form.include_exempt,
-    })
+    const r = await api.post('/api/plans', input())
     ElMessage.success(t('已生成 {p0} 个检测任务', { p0: r.tasks }))
     createOpen.value = false
     load()

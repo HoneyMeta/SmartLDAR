@@ -269,6 +269,16 @@ func checkStandard(byKey map[string]*Standard, s *Standard, inPack map[string]bo
 			}
 		}
 	}
+	if x := s.Extension; x != nil {
+		if x.AfterPeriods <= 0 || x.MaxFactor < 1 || x.MaxFactor > 2 || x.Clause == "" || x.Text == "" {
+			return errors.New("extension needs after_periods, max_factor (1 to 2), clause and text")
+		}
+		for _, m := range x.Media {
+			if !contains([]string{"gas", "light_liquid", "heavy_liquid"}, m) {
+				return fmt.Errorf("extension: unknown medium %q", m)
+			}
+		}
+	}
 	if r := s.Repair; r != nil && (r.FirstDays <= 0 || r.CompleteDays < r.FirstDays || r.Clause == "") {
 		return errors.New("repair needs first_days ≤ complete_days and clause")
 	}

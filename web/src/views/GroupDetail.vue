@@ -53,6 +53,17 @@
                 <el-tag v-if="row.exempt_reason && !row.removed" size="small" type="info" effect="plain" :title="label(row.exempt_reason) + '：' + row.exempt_evidence">{{ t('登记豁免') }}</el-tag>
               </template>
             </el-table-column>
+            <el-table-column :label="t('检测周期')" width="190">
+              <template #default="{ row }">
+                <template v-if="g.cycles[row.id]">
+                  <span>{{ t('{p0} 个月', { p0: g.cycles[row.id].extended ? g.cycles[row.id].longer : g.cycles[row.id].months }) }}</span>
+                  <el-tag v-if="g.cycles[row.id].longer" size="small" :type="g.cycles[row.id].extended ? 'success' : 'info'" effect="plain" style="margin-left: 6px" :title="cycleHint(g.cycles[row.id])">
+                    {{ g.cycles[row.id].extended ? t('可延长') : t('无泄漏 {p0}/{p1}', { p0: Math.min(g.cycles[row.id].clean, g.cycles[row.id].after), p1: g.cycles[row.id].after }) }}
+                  </el-tag>
+                  <div v-if="g.cycles[row.id].due" class="small" :class="g.cycles[row.id].overdue ? 'leak' : 'muted'">{{ t('最迟 {p0} 检测', { p0: g.cycles[row.id].due }) }}</div>
+                </template>
+              </template>
+            </el-table-column>
             <el-table-column :label="t('来源')" width="80"><template #default="{ row }">{{ { manual: t('手工'), ai: 'AI', import: t('导入') }[row.origin as string] }}</template></el-table-column>
             <el-table-column :label="t('建档时间')" width="150"><template #default="{ row }"><span class="mono small">{{ fmtTime(row.created_at) }}</span></template></el-table-column>
           </el-table>
@@ -104,6 +115,7 @@ const photoChoices = computed(() => (g.value?.photos ?? []) as any[])
 const activePhoto = computed(() => photoChoices.value.find((p) => p.id === photoId.value) ?? null)
 const livePoints = computed(() => (g.value?.points ?? []).filter((p: any) => !p.removed))
 const removedCount = computed(() => (g.value?.points ?? []).length - livePoints.value.length)
+const cycleHint = (c: any) => t('连续 {p0} 个检测周期没有泄漏的，检测周期可以从 {p1} 个月延长到 {p2} 个月（{p3}）', { p0: c.after, p1: c.months, p2: c.longer, p3: c.ref })
 const unplaced = computed(() => livePoints.value.filter((p: any) => p.photo_id !== photoId.value || p.x == null))
 
 async function load() {

@@ -1,0 +1,54 @@
+# 蜂元智能LDAR：用发布好的镜像启动（PostgreSQL + 服务端），不用下载源码。
+#
+#   echo "DB_PASSWORD=$(openssl rand -hex 16)" > .env
+#   docker compose up -d
+#   docker compose run --rm -e SMARTLDAR_ADMIN_PASSWORD='换成强密码' app admin create -org "单位名称" -kind agency -user admin
+#
+# 然后打开 http://服务器:18650。可选的设置都写在同一目录的 .env 里，说明见 deploy/.env.example。
+# 镜像不带 LibreOffice，要导出 PDF 年报请用 deploy/docker-compose.yml 自己构建（WITH_PDF=1）。
+#
+# 拉不动镜像时，在 .env 里换成镜像站，例如：
+#   IMAGE=ghcr.nju.edu.cn/honeymeta/smartldar
+#   DB_IMAGE=docker.m.daocloud.io/library/postgres:18-bookworm
+name: smartldar
+
+services:
+  db:
+    image: ${DB_IMAGE:-postgres:18-bookworm}
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: smartldar
+      POSTGRES_USER: smartldar
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?在 .env 里设置 DB_PASSWORD}
+      TZ: Asia/Shanghai
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartldar -d smartldar"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  app:
+    image: ${IMAGE:-ghcr.io/honeymeta/smartldar}:${VERSION:-latest}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SMARTLDAR_DB_URL: postgres://smartldar:${DB_PASSWORD}@db:5432/smartldar?sslmode=disable
+      SMARTLDAR_PUBLIC_URL: ${PUBLIC_URL:-}
+      SMARTLDAR_SECURE_COOKIE: ${SECURE_COOKIE:-}
+      SMARTLDAR_AI_BASE_URL: ${AI_BASE_URL:-}
+      SMARTLDAR_AI_API_KEY: ${AI_API_KEY:-}
+      SMARTLDAR_AI_MODEL: ${AI_MODEL:-}
+      SMARTLDAR_AI_VISION_MODEL: ${AI_VISION_MODEL:-}
+      SMARTLDAR_AI_MONTHLY_TOKENS: ${AI_MONTHLY_TOKENS:-0}
+    volumes:
+      - appdata:/data
+    ports:
+      - "${HTTP_PORT:-18650}:18650"
+
+volumes:
+  pgdata:
+  appdata:

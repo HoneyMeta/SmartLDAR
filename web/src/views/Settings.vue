@@ -65,6 +65,12 @@ const keys: { key: string; label: string; type: string; help: string; options?: 
       { value: 'calendar', label: t('按自然周期至少一次') },
     ],
     help: t('合规自查 C2：标准写“每 3 个月（6 个月）检测一次”，没有说明是相邻两次的间隔，还是每个自然季度（半年）至少一次。“两种都看”时，两种都不满足判不合格，只满足一种只提示。主管部门有明确要求的，改成对应的一种。') },
+  { key: 'qc.frequency_extension', label: t('连续无泄漏后延长检测周期'), type: 'choice',
+    options: [
+      { value: 'allow', label: t('按标准允许延长（默认）') },
+      { value: 'off', label: t('不延长') },
+    ],
+    help: t('GB 31570、31571、31572 的 5.3.3 e)：同一密封点连续三个检测周期没有泄漏的，检测周期最多可以延长一倍，再测出泄漏就恢复。影响合规自查 C2、检测计划和密封点清单。排污许可证或主管部门规定了固定频次的，选“不延长”。') },
 ]
 const values = reactive<Record<string, any>>({})
 const ai = ref<any>(null)
@@ -81,7 +87,7 @@ async function save(k: string) {
 
 onMounted(async () => {
   const s = await api.get('/api/admin/settings')
-  Object.assign(values, { 'qc.frequency_basis': 'either' }, s.values)
+  Object.assign(values, { 'qc.frequency_basis': 'either', 'qc.frequency_extension': 'allow' }, s.values)
   ai.value = await api.get('/api/admin/ai').catch(() => null)
   params.value = await api.get('/api/params').catch(() => [])
 })

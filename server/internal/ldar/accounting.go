@@ -25,7 +25,7 @@ import (
 )
 
 // CheckRulesVersion identifies the compliance self-check rule set stored with every run.
-const CheckRulesVersion = "selfcheck-2026.3"
+const CheckRulesVersion = "selfcheck-2026.4"
 
 // Finding is one self-check result for a point.
 type Finding struct {
@@ -72,6 +72,8 @@ type PointCheck struct {
 	Method     string    `json:"method"`           // correlation or average
 	Detections int       `json:"detections"`
 	Findings   []Finding `json:"findings"`
+
+	needsHistory bool // C2 has to be judged with the longer interval, see checkAll
 }
 
 type pointRow struct {
@@ -125,23 +127,30 @@ type dataset struct {
 	overrides map[string]map[string]string
 	minDwell  float64
 	minGap    float64
-	freqBasis string // how C2 reads the detection frequency, see FrequencyBases
+	freqBasis string               // how C2 reads the detection frequency, see FrequencyBases
+	freqLong  bool                 // the longer interval after clean cycles is used, see FrequencyExtensions
+	history   map[uid][]cycleEvent // all detections of the points that C2 looks at again with it
+	idle      idleTimes            // for the same points, from the first detection on
 }
 
 type freqMemo struct {
-	rule params.FrequencyRule
-	err  error
+	rule   params.FrequencyRule
+	longer params.LongerInterval // zero: none
+	err    error
 }
 
 // frequency memoises the frequency rule per standard, component and medium for one run.
-func (s *Service) frequency(d *dataset, std, comp, medium string) (params.FrequencyRule, error) {
+func (s *Service) frequency(d *dataset, std, comp, medium string) freqMemo {
 	k := std + "|" + comp + "|" + medium
 	m, ok := d.freq[k]
 	if !ok {
 		m.rule, m.err = s.A.Params.Frequency(std, comp, medium)
+		if l, ok := s.A.Params.Longer(std, comp, medium); ok && d.freqLong {
+			m.longer = l
+		}
 		d.freq[k] = m
 	}
-	return m.rule, m.err
+	return m
 }
 
 type checkRow struct {
@@ -220,27 +229,90 @@ func splitRange(from, to time.Time, n int) [][2]time.Time {
 }
 
 // checkAll runs the per-point rules on every point, in chunks side by side; the result is in
-// point order.
-func (s *Service) checkAll(d *dataset) []PointCheck {
+// point order. The few points that break the regular detection interval where a standard allows
+// a longer one are checked again with all their earlier detections.
+func (s *Service) checkAll(ctx context.Context, d *dataset) ([]PointCheck, error) {
 	for _, pt := range d.points { // fill the frequency memo first: the workers only read it
-		_, _ = s.frequency(d, pt.std, pt.comp, pt.medium)
+		s.frequency(d, pt.std, pt.comp, pt.medium)
 	}
 	out := make([]PointCheck, len(d.points))
-	const chunks = 4
-	size := (len(d.points) + chunks - 1) / chunks
-	var wg sync.WaitGroup
-	for lo := 0; lo < len(d.points); lo += size {
-		hi := min(lo+size, len(d.points))
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
-			for i := lo; i < hi; i++ {
-				out[i] = s.checkPoint(d, d.points[i])
-			}
-		}()
+	todo := make([]int, len(d.points))
+	for i := range todo {
+		todo[i] = i
 	}
-	wg.Wait()
-	return out
+	run := func(list []int) {
+		const chunks = 4
+		size := (len(list) + chunks - 1) / chunks
+		var wg sync.WaitGroup
+		for lo := 0; lo < len(list); lo += size {
+			part := list[lo:min(lo+size, len(list))]
+			wg.Add(1)
+			go func() {
+				defer wg.Done()
+				for _, i := range part {
+					out[i] = s.checkPoint(d, d.points[i])
+				}
+			}()
+		}
+		wg.Wait()
+	}
+	run(todo)
+	var again []int
+	for i := range out {
+		if out[i].needsHistory {
+			again = append(again, i)
+		}
+	}
+	if len(again) == 0 {
+		return out, nil
+	}
+	if err := s.loadHistory(ctx, d, again); err != nil {
+		return nil, err
+	}
+	run(again)
+	return out, nil
+}
+
+// loadHistory reads the detections before and in the year for the points at the given places,
+// in four parts side by side.
+func (s *Service) loadHistory(ctx context.Context, d *dataset, at []int) error {
+	end := d.y1
+	if d.asOf.Before(end) {
+		end = d.asOf
+	}
+	evid, err := readEvidence(ctx, s.A.DB, s.A.Loc, d.ent, end)
+	if err != nil {
+		return err
+	}
+	const parts = 4
+	got := make([]map[uid][]cycleEvent, parts)
+	fns := []func() error{func() (err error) {
+		d.idle, err = readIdleTimes(ctx, s.A.DB, d.ent, end)
+		return err
+	}}
+	for n := range parts {
+		var ids []string
+		for i := n; i < len(at); i += parts {
+			ids = append(ids, d.points[at[i]].id)
+		}
+		fns = append(fns, func() (err error) {
+			got[n], err = cycleHistory(ctx, s.A.DB, evid, d.ent, ids, end)
+			return err
+		})
+	}
+	if err := app.Parallel(parts+1, fns...); err != nil {
+		return err
+	}
+	d.history = make(map[uid][]cycleEvent, len(at))
+	for _, i := range at { // a point without a row is looked at, too: it is not asked for again
+		d.history[d.points[i].key] = nil
+	}
+	for _, m := range got {
+		for k, ev := range m {
+			d.history[k] = ev
+		}
+	}
+	return nil
 }
 
 type unitInfo struct{ name, std, industry string }
@@ -446,8 +518,10 @@ func (s *Service) load(ctx context.Context, ent string, year int, asOf time.Time
 		func() error {
 			d.minDwell = s.settingFloat(ctx, ent, "qc.min_dwell_seconds", 10)
 			d.minGap = s.settingFloat(ctx, ent, "qc.min_gap_seconds", 5)
-			d.freqBasis = s.frequencyBasis(ctx, ent)
-			return nil
+			d.freqBasis = s.frequencyBasis(ctx, s.A.DB, ent)
+			var err error
+			d.freqLong, err = s.frequencyExtension(ctx, s.A.DB, ent)
+			return err
 		},
 	)...)
 	if err != nil {
@@ -534,10 +608,10 @@ func (s *Service) settingFloat(ctx context.Context, ent, key string, def float64
 //	calendar  at least one detection in every calendar period of N months
 var FrequencyBases = []string{"either", "interval", "calendar"}
 
-func (s *Service) frequencyBasis(ctx context.Context, ent string) string {
+func (s *Service) frequencyBasis(ctx context.Context, q querier, ent string) string {
 	var v string
-	if err := s.A.DB.QueryRow(ctx, `SELECT value #>> '{}' FROM org_setting
-		WHERE org_id = (SELECT org_id FROM enterprise WHERE id = $1) AND key = 'qc.frequency_basis'`, ent).Scan(&v); err != nil || !slices.Contains(FrequencyBases, v) {
+	if err := one(ctx, q, `SELECT value #>> '{}' FROM org_setting
+		WHERE org_id = (SELECT org_id FROM enterprise WHERE id = $1) AND key = 'qc.frequency_basis'`, []any{ent}, &v); err != nil || !slices.Contains(FrequencyBases, v) {
 		return FrequencyBases[0]
 	}
 	return v
@@ -658,7 +732,8 @@ func (s *Service) checkPoint(d *dataset, pt pointRow) PointCheck {
 		add("C1", "fail", tk("修改单 10.1、10.3"), tk("本年没有周期性检测值"))
 	}
 	// C2 frequency, in the two readings of "at least once every N months" (see FrequencyBases)
-	if f, err := s.frequency(d, pt.std, pt.comp, pt.medium); err == nil && len(dets) > 0 && !pc.Exempt {
+	if m := s.frequency(d, pt.std, pt.comp, pt.medium); m.err == nil && len(dets) > 0 && !pc.Exempt {
+		f := m.rule
 		life := d.y0 // since when the point could be detected this year
 		if pt.inService != nil && pt.inService.After(life) {
 			life = *pt.inService
@@ -685,35 +760,54 @@ func (s *Service) checkPoint(d *dataset, pt pointRow) PointCheck {
 		idleTimes := d.windows(pt)
 		late := lateInterval(start, end, at, f.Months, idleTimes)
 		missed, calendar := missedPeriod(d.y0, life, end, at, f.Months, idleTimes)
+		// Only the readings asked for count.
+		byInterval, byPeriod := d.freqBasis != "calendar" || !calendar, d.freqBasis != "interval" && calendar
+		late, missed = late && byInterval, missed && byPeriod
+		months, ref, longer := f.Months, f.Ref.String(), false
+		// Only a breach that would cost the point its data is worth reading all its detections for.
+		if breach := (late || !byInterval) && (missed || !byPeriod); breach && m.longer.Months > 0 {
+			if ev, ok := d.history[pt.key]; ok {
+				v := followCycles(ev, cycleRule{f.Months, m.longer.Months, m.longer.After, d.freqBasis == "interval"}, d.y0, start, life, end, d.idle.of(pt.id, pt.group, pt.unitID), s.A.Loc)
+				v.late, v.missed = v.late && byInterval, v.missed && byPeriod
+				if longer = v.eased || (v.late && v.lateMonths > f.Months); longer {
+					late, missed, ref = v.late, v.missed, ref+"；"+m.longer.Ref
+					if late {
+						months = v.lateMonths
+					}
+				}
+			} else {
+				pc.needsHistory = true
+			}
+		}
 		switch {
+		case longer && !late && !missed:
+			add("C2", "warn", m.longer.Ref, longerNotice, f.Months, m.longer.After, m.longer.Months)
 		case d.freqBasis == "interval" || !calendar:
 			if late {
-				add("C2", "fail", f.Ref.String(), tk("检测间隔超过 {p0} 个月"), f.Months)
+				add("C2", "fail", ref, tk("检测间隔超过 {p0} 个月"), months)
 			}
 		case d.freqBasis == "calendar":
 			if missed {
-				add("C2", "fail", f.Ref.String(), tk("有自然周期（每 {p0} 个月）没有检测"), f.Months)
+				add("C2", "fail", ref, tk("有自然周期（每 {p0} 个月）没有检测"), f.Months)
 			}
 		case late && missed:
-			add("C2", "fail", f.Ref.String(), tk("检测间隔超过 {p0} 个月，且有自然周期没有检测"), f.Months)
+			add("C2", "fail", ref, tk("检测间隔超过 {p0} 个月，且有自然周期没有检测"), months)
+		case late && longer:
+			add("C2", "warn", ref, tk("用了延长后的检测周期，但仍有相邻两次检测间隔超过 {p0} 个月；主管部门按间隔认定时不合格"), months)
+		case missed && longer:
+			add("C2", "warn", ref, tk("用了延长后的检测周期，但仍有该检测的自然周期（每 {p0} 个月）没有检测；主管部门按自然周期认定时不合格"), f.Months)
 		case late:
-			add("C2", "warn", f.Ref.String(), tk("相邻两次检测间隔超过 {p0} 个月，但每个自然周期都检测过；主管部门按间隔认定时不合格"), f.Months)
+			add("C2", "warn", ref, tk("相邻两次检测间隔超过 {p0} 个月，但每个自然周期都检测过；主管部门按间隔认定时不合格"), months)
 		case missed:
-			add("C2", "warn", f.Ref.String(), tk("有自然周期（每 {p0} 个月）没有检测，但相邻间隔没有超期；主管部门按自然周期认定时不合格"), f.Months)
+			add("C2", "warn", ref, tk("有自然周期（每 {p0} 个月）没有检测，但相邻间隔没有超期；主管部门按自然周期认定时不合格"), f.Months)
 		}
 	}
 	// C3 record completeness, C4 daily instrument check, C5 dwell
 	var incomplete, noCheck, shortDwell int
 	for _, x := range dets {
 		incomplete += int(x.incomplete)
-		// An imported record rests on the importer's word (counted in C9), unless a check in the system
-		// speaks against it.
-		if x.instrument != noUID || x.imported == 2 {
-			xs := x.at(s.A.Loc)
-			day := d.checks[x.instrument][dayOf(xs, s.A.Loc).Unix()]
-			if !passedCheckBefore(day, xs) && (x.imported != 1 || slices.ContainsFunc(day, func(c checkRow) bool { return !c.passed })) {
-				noCheck++
-			}
+		if unchecked(d.checks, s.A.Loc, x.instrument, x.imported, x.at(s.A.Loc)) {
+			noCheck++
 		}
 		if float64(x.end-x.start)/1e9 < d.minDwell {
 			shortDwell++
@@ -742,6 +836,9 @@ func (s *Service) checkPoint(d *dataset, pt pointRow) PointCheck {
 	}
 	return pc
 }
+
+// longerNotice is the C2 notice of a point that is on time only with the longer interval.
+var longerNotice = tk("没有按每 {p0} 个月检测，但此前连续 {p1} 个检测周期没有泄漏，按延长后的 {p2} 个月没有超期；排污许可证或主管部门另有要求的，按要求执行")
 
 // passedCheckBefore reports whether one of the day's instrument checks passed before at.
 func passedCheckBefore(dayChecks []checkRow, at time.Time) bool {
@@ -780,11 +877,18 @@ func (s *Service) SelfCheck(ctx context.Context, p *auth.Principal, ent string, 
 	}()
 	var out []PointCheck
 	summary := map[string]int{}
-	for _, pc := range s.checkAll(d) {
+	checks, err := s.checkAll(ctx, d)
+	if err != nil {
+		return nil, err
+	}
+	for _, pc := range checks {
 		summary[pc.Method]++
 		for _, f := range pc.Findings {
 			summary[f.Rule]++
-			if f.Rule == "C2" && f.Severity == "warn" {
+			switch {
+			case f.Rule == "C2" && f.Key == longerNotice:
+				summary["longer_C2"]++ // on time with the longer interval
+			case f.Rule == "C2" && f.Severity == "warn":
 				summary["notice_C2"]++ // met in one reading of the frequency only
 			}
 		}
@@ -834,7 +938,7 @@ func (s *Service) SelfCheck(ctx context.Context, p *auth.Principal, ent string, 
 		process = append(process, processRule("C9", imported, tk("由表格导入、没有终端签名的检测记录，请对照原始记录核实（其中 {p0} 条的当日仪器检查由导入人声明，{p1} 条的检测值与表中示值对不上）"), vouched, mismatch))
 	}
 	return map[string]any{
-		"rules_version": CheckRulesVersion, "frequency_basis": d.freqBasis, "year": year, "points": len(d.points), "summary": summary,
+		"rules_version": CheckRulesVersion, "frequency_basis": d.freqBasis, "frequency_extension": extensionSetting(d.freqLong), "year": year, "points": len(d.points), "summary": summary,
 		"process": process,
 		"items":   out,
 		"note":    tk("合规自查只反映系统按明示规则的判断；检测数据是否采信由主管部门认定。"),
@@ -876,7 +980,10 @@ func (s *Service) RunEmission(ctx context.Context, p *auth.Principal, in RunInpu
 	methodCount := map[string]int{}
 	var substances float64
 	h := sha256.New()
-	checks := s.checkAll(d)
+	checks, err := s.checkAll(ctx, d)
+	if err != nil {
+		return nil, err
+	}
 	for i, pt := range d.points {
 		pc := checks[i]
 		ind := emission.OtherIndustry
@@ -959,7 +1066,7 @@ func (s *Service) RunEmission(ctx context.Context, p *auth.Principal, in RunInpu
 		unitOut[id] = map[string]any{"name": unitNames[id], "totals": t}
 	}
 	paramsSnap := map[string]any{"method": ms.ID, "method_title": ms.Title, "method_source": ms.Source, "params_version": s.A.Params.Version,
-		"check_rules": CheckRulesVersion, "frequency_basis": d.freqBasis, "zero_below": ms.ZeroBelow, "pegged_from": ms.PeggedFrom, "fixed_wf_toc": ms.FixedWFTOC, "methane_cap": ms.MethaneCap,
+		"check_rules": CheckRulesVersion, "frequency_basis": d.freqBasis, "frequency_extension": extensionSetting(d.freqLong), "zero_below": ms.ZeroBelow, "pegged_from": ms.PeggedFrom, "fixed_wf_toc": ms.FixedWFTOC, "methane_cap": ms.MethaneCap,
 		"assumptions": Assumptions, "categories": methodCount}
 	totalsOut := map[string]any{"no_leak_kg": totals.NoLeakKG, "leak_kg": totals.LeakKG, "average_kg": totals.AverageKG, "total_kg": totals.TotalKG,
 		"points": totals.Points, "deductible_substances_kg": substances}
@@ -1013,6 +1120,7 @@ var Assumptions = []string{
 	"A5 上年泄漏在本年首次周期检测前修复的，1 月 1 日至修复时间按上年泄漏检测值计（附录 F 注 3）",
 	"A6 季度结果为暂估，年度结束后按中点法整体重算；暂估时本年尚未检测的点沿用上年末次检测值",
 	"A7 免予检测的密封点本年没有检测值的，按修改单 10.3 对无检测值密封点的规定用平均排放系数法",
+	"A8 所执行标准允许延长检测周期的，同一密封点连续三个检测周期没有泄漏后，按延长后的周期判断检测频次；一个自然季度（半年）有检测记录算一个周期（系统设置里可以关闭）",
 }
 
 // Deductible are the 18 substances of 财税〔2026〕50号 第九条, keyed as in material composition.

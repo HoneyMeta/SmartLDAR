@@ -126,13 +126,13 @@ The program is not code-signed, so Windows may say it protected your PC: choose 
 
 ### Docker Compose
 
-Requires Docker 24+ and Docker Compose v2:
+Requires Docker 24+ and Docker Compose v2. This uses the published image (amd64, arm64); there is no source to download or build:
 
 ```sh
-git clone https://github.com/HoneyMeta/SmartLDAR.git
-cd SmartLDAR/deploy
-cp .env.example .env          # set DB_PASSWORD (a long random password); set AI_* to use AI
-docker compose up -d --build  # the first build takes 5 to 10 minutes
+mkdir smartldar && cd smartldar
+curl -fLO https://github.com/HoneyMeta/SmartLDAR/releases/latest/download/docker-compose.yml
+echo "DB_PASSWORD=$(openssl rand -hex 16)" > .env      # database password
+docker compose up -d
 docker compose run --rm -e SMARTLDAR_ADMIN_PASSWORD='use-a-strong-password' app admin create -org "Your organisation" -kind agency -user admin
 ```
 
@@ -145,6 +145,8 @@ docker compose run --rm -e SMARTLDAR_ADMIN_PASSWORD='use-a-strong-password' app 
 ```
 
 The demo data includes the accounts `demo-detector` (technician), `demo-qc` (QC officer), `demo-repair` (repairer), `demo-manager` (project manager) and `demo-client` (client plant, read-only), all with the password given in the command.
+
+To change the code, or to export annual reports as PDF (which needs LibreOffice in the image), build from source: `git clone https://github.com/HoneyMeta/SmartLDAR.git`, then in `deploy/` copy `.env.example` to `.env`, set `DB_PASSWORD` and run `docker compose up -d --build`. The first build takes 5 to 10 minutes.
 
 ### Release archives and the mobile app
 

@@ -50,6 +50,7 @@
 
 * **建档不从零开始**：导入 Excel 时，AI 先识别各列对应哪个字段，人复核后再导入；以往年度的检测记录也能按表 B.2 整批带进来，逐条标明来源；上传现场照片，AI 找出需要建档的密封点并标在图上，由人逐个确认（预览版）。
 * **检测记录经得起查**：手机端离线执行任务，直连谱育 EXPEC 3100（WiFi）、THB8021（蓝牙）读数，驻留时间不够不能结束检测。每条记录由终端签名，事后不能修改；确有错误只能写明原因作废，原记录保留在台账里。
+* **该测的不漏，能少测的算得清**：系统按标准排出每个点的检测周期。GB 31570/31571/31572 允许连续三个周期没有泄漏的点把检测周期延长一倍，排计划时会列出本轮有多少个点可以不测、最迟哪天要测，是否采用由企业决定。
 * **维修期限由系统盯着**：判定泄漏后自动开出维修单，按标准算出首次维修和修复期限；复测、延迟修复都有记录，快到期和已超期的会提醒。
 * **核算和报告随时能出**：按 HJ 1230 修改单（征求意见稿）第 10 章核算排放量，逐点写明用的方法和原因。附录 B 台账、年度报告、检测报告、维修工单按 Word 模板生成，可以换成本单位的模板。
 
@@ -126,13 +127,13 @@
 
 ### Docker Compose
 
-需要 Docker 24+ 和 Docker Compose v2：
+需要 Docker 24+ 和 Docker Compose v2。用发布好的镜像启动，不用下载源码：
 
 ```sh
-git clone https://github.com/HoneyMeta/SmartLDAR.git
-cd SmartLDAR/deploy
-cp .env.example .env          # 填 DB_PASSWORD（随机长密码）；要用 AI 就填 AI_*
-docker compose up -d --build  # 首次构建约 5～10 分钟
+mkdir smartldar && cd smartldar
+curl -fLO https://github.com/HoneyMeta/SmartLDAR/releases/latest/download/docker-compose.yml
+echo "DB_PASSWORD=$(openssl rand -hex 16)" > .env      # 数据库密码
+docker compose up -d
 docker compose run --rm -e SMARTLDAR_ADMIN_PASSWORD='换成强密码' app admin create -org "单位名称" -kind agency -user admin
 ```
 
@@ -146,7 +147,9 @@ docker compose run --rm -e SMARTLDAR_ADMIN_PASSWORD='换成强密码' app seed-d
 
 演示数据带 `demo-detector`（检测员）、`demo-qc`（质控员）、`demo-repair`（维修员）、`demo-manager`（项目经理）、`demo-client`（委托企业，只读）等账号，密码是命令里给的那个。
 
-> 国内访问 GitHub 较慢，可以用 Gitee 镜像：`git clone https://gitee.com/honeymeta/SmartLDAR.git`
+> 国内访问 GitHub 较慢时，Compose 文件可以从 Gitee 下载：`curl -fLO https://gitee.com/honeymeta/SmartLDAR/raw/main/deploy/quickstart/docker-compose.yml`。镜像拉不动的，在 `.env` 里换成镜像站，写法见这个文件开头的说明。
+
+要改代码、要导出 PDF 年报（镜像里要带 LibreOffice），或者要接 AI，见[部署说明](docs/deploy-guide.md)：从源码构建是 `git clone` 后在 `deploy/` 下运行 `docker compose up -d --build`，首次约 5～10 分钟。源码也有 Gitee 镜像：`git clone https://gitee.com/honeymeta/SmartLDAR.git`
 
 ### 发布包和手机端
 
