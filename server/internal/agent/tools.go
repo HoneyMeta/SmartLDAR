@@ -29,6 +29,9 @@ func boolean(desc string) map[string]any {
 func integer(desc string, min, max int) map[string]any {
 	return map[string]any{"type": "integer", "description": desc, "minimum": min, "maximum": max}
 }
+func number(desc string, min, max float64) map[string]any {
+	return map[string]any{"type": "number", "description": desc, "minimum": min, "maximum": max}
+}
 func enum(desc string, vals ...string) map[string]any {
 	return map[string]any{"type": "string", "description": desc, "enum": vals}
 }
@@ -38,8 +41,9 @@ var componentCodes = []string{"pump", "compressor", "agitator", "valve", "relief
 // pages the assistant may point to.
 var pages = map[string]Link{
 	"dashboard": {"工作台", "/"}, "groups": {"群组与标点", "/groups"}, "plans": {"检测计划", "/plans"}, "repairs": {"维修任务", "/repairs"},
-	"qc": {"仪器检查与本底", "/qc"}, "selfcheck": {"合规自查", "/selfcheck"}, "emission": {"排放核算", "/emission"}, "reports": {"报告与导出", "/reports"},
-	"drafts": {"AI 待批", "/ai/drafts"}, "workers": {"数字员工", "/ai/workers"}, "kb": {"法规知识库", "/ai/kb"}, "detections": {"检测记录", "/e/detection"},
+	"qc": {"仪器检查与本底", "/qc"}, "selfcheck": {"合规自查", "/selfcheck"}, "emission": {"排放核算", "/emission"}, "estimate": {"排放量试算", "/estimate"}, "leaks": {"泄漏分析", "/leaks"},
+	"reports": {"报告与导出", "/reports"},
+	"drafts":  {"AI 待批", "/ai/drafts"}, "workers": {"数字员工", "/ai/workers"}, "kb": {"法规知识库", "/ai/kb"}, "detections": {"检测记录", "/e/detection"},
 	"points": {"密封点", "/e/point"}, "instruments": {"检测仪器", "/e/instrument"}, "users": {"账号与角色", "/admin/users"},
 	"audit": {"审计日志", "/admin/audit"}, "settings": {"系统设置", "/admin/settings"},
 }
@@ -82,6 +86,16 @@ func (g *Agent) readTools() []*Tool {
 		{Name: "emission_summary", Title: "排放核算结果", Worker: "accountant", Level: "L0", Perm: auth.PermDetectRead,
 			Description: "某企业某年度最近一次排放核算：合计、三部分构成、按装置、按类型、排放最大的密封点。需要已选定企业。",
 			Params:      object(yearParam), Run: g.emissionSummary},
+		{Name: "leak_analysis", Title: "泄漏分析", Worker: "qc", Level: "L0", Perm: auth.PermDetectRead,
+			Description: "回看最近几年的泄漏规律：按季度、密封点类型、装置的检测点次和泄漏点次，修好后又漏的密封点清单，修复是否按期，各种维修方法修好后再次泄漏的情况。",
+			Params:      object(props{"years": integer("回看几年，默认 1", 1, 5)}), Run: g.leakAnalysis},
+		{Name: "estimate_emission", Title: "排放量试算", Worker: "accountant", Level: "L0", Perm: auth.PermEmissionRun,
+			Description: "只凭密封点数量试算年排放量和环保税范围，不需要台账，结果不保存。数量和检测值只能用用户给出的数，用户没说的不要替他假设，先问清楚。没有检测值的按平均排放系数法，有检测值的按相关方程法。",
+			Params: object(props{"industry": enum("核算行业：refining 石油炼制，other 其他行业", "refining", "other"), "hours": number("一年接触工艺介质的小时数，默认 8760", 1, 8784),
+				"methane_pct": number("物料中甲烷质量分数（%），默认 0", 0, 100), "tax_rate": number("当地税额标准，元/污染当量；不知道就不填，按 8～12 元给范围", 8, 12),
+				"rows": map[string]any{"type": "array", "description": "各类密封点", "maxItems": 100, "items": object(props{"component": enum("密封点类型", componentCodes...),
+					"medium": enum("物料状态：gas 气体，light_liquid 轻液，heavy_liquid 重液", "gas", "light_liquid", "heavy_liquid"), "count": integer("数量", 0, 1000000),
+					"sv": number("这些点的检测值 μmol/mol；没有就不填", 0, 1000000)}, "component", "medium", "count")}}, "industry", "rows"), Run: g.estimateEmission},
 		{Name: "instruments", Title: "仪器与质控", Worker: "qc", Level: "L0", Perm: auth.PermDetectRead,
 			Description: "检测仪器清单：型号、编号、检定/校准有效期、最近一次仪器检查结果。",
 			Params:      object(props{}), Run: g.instruments},
@@ -320,6 +334,38 @@ func (g *Agent) yearStatistics(ctx context.Context, p *auth.Principal, c Context
 		"by_component": a.Components, "open_leaks": len(a.OpenLeaks), "emission": a.Emission,
 		"columns": "a 受控密封点数，b 检测点次，c 泄漏点次，d ≥10000 点次，e 多次 ≥10000，f=c/b 平均泄漏率，g=d/b 严重泄漏率"},
 		Links: []Link{pages["reports"]}}, nil
+}
+
+func (g *Agent) leakAnalysis(ctx context.Context, p *auth.Principal, c Context, args json.RawMessage) (*Result, error) {
+	in := struct {
+		Years int `json:"years"`
+	}{1}
+	if err := parse(args, &in); err != nil {
+		return nil, err
+	}
+	a, err := g.L.AnalyseLeaks(ctx, p, c.Enterprise, max(in.Years, 1))
+	if err != nil {
+		return nil, err
+	}
+	if len(a.Repeats) > 15 {
+		a.Repeats = a.Repeats[:15]
+	}
+	if len(a.Units) > 20 {
+		a.Units = a.Units[:20]
+	}
+	return &Result{Data: map[string]any{"analysis": a, "note": "leaks/detected 是泄漏率；repeat 是修好后又漏的密封点数；repeats 最多列 15 个，总数见 repeat_total。检测点次少的类型，泄漏率不能当规律。"}, Links: []Link{pages["leaks"]}}, nil
+}
+
+func (g *Agent) estimateEmission(_ context.Context, p *auth.Principal, _ Context, args json.RawMessage) (*Result, error) {
+	var in ldar.EstimateInput
+	if err := parse(args, &in); err != nil {
+		return nil, err
+	}
+	e, err := g.L.EstimateEmission(p, in)
+	if err != nil {
+		return nil, err
+	}
+	return &Result{Data: map[string]any{"estimate": e, "note": "试算，不是申报依据。没有检测值的按平均排放系数法；用检测值的前提是检测数据满足修改单 10.1 的条件。未扣除 18 种单项物质。"}, Links: []Link{pages["estimate"]}}, nil
 }
 
 func (g *Agent) selfCheck(ctx context.Context, p *auth.Principal, c Context, args json.RawMessage) (*Result, error) {

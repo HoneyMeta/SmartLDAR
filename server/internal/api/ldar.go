@@ -73,6 +73,27 @@ func ldarRoutes(s *Server, r chi.Router) {
 	r.Post("/api/emission/runs", s.runEmission)
 	r.Get("/api/emission/runs/{id}", s.runDetail)
 	r.Get("/api/emission/runs/{id}/tax", s.taxEstimate)
+	r.Post("/api/emission/estimate", func(w http.ResponseWriter, r *http.Request) {
+		var in ldar.EstimateInput
+		if err := readJSON(r, &in); err != nil {
+			s.fail(w, err)
+			return
+		}
+		out, err := s.L.EstimateEmission(principal(r), in)
+		reply(s, w, out, err)
+	})
+	r.Get("/api/emission/estimate/ledger", func(w http.ResponseWriter, r *http.Request) {
+		out, err := s.L.LedgerCounts(r.Context(), principal(r), r.URL.Query().Get("enterprise_id"))
+		reply(s, w, out, err)
+	})
+	r.Get("/api/analysis/leaks", func(w http.ResponseWriter, r *http.Request) {
+		years := 1
+		if v := r.URL.Query().Get("years"); v != "" {
+			years, _ = strconv.Atoi(v)
+		}
+		out, err := s.L.AnalyseLeaks(r.Context(), principal(r), r.URL.Query().Get("enterprise_id"), years)
+		reply(s, w, out, err)
+	})
 
 	r.Get("/api/dashboard", s.dashboard)
 	r.Get("/api/pulse", func(w http.ResponseWriter, r *http.Request) {

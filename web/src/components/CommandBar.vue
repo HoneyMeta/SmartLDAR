@@ -54,7 +54,7 @@ const kindIcon: Record<string, Component> = { group: markRaw(Location), point: m
 const kindName = computed<Record<string, string>>(() => ({ group: t('群组'), point: t('密封点'), task: t('检测任务'), repair: t('维修任务') }))
 
 // Pages in menu order.
-const navOrder = ['/', '/groups', '/plans', '/repairs', '/qc', '/selfcheck', '/emission', '/reports', '/ai/drafts', '/ai/workers', '/ai/kb', '/packs', '/admin/users', '/admin/audit', '/admin/settings', '/account']
+const navOrder = ['/', '/groups', '/plans', '/repairs', '/leaks', '/qc', '/selfcheck', '/emission', '/estimate', '/reports', '/ai/drafts', '/ai/workers', '/ai/kb', '/packs', '/admin/users', '/admin/audit', '/admin/settings', '/account']
 const pages = computed<Item[]>(() => {
   const out: Item[] = []
   const routes = router.getRoutes().filter((r) => r.meta?.title && !r.path.includes(':') && r.path !== '/login')

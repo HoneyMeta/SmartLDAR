@@ -3,7 +3,7 @@
 // (see `smartldar trial`). Runs on Windows; needs Node.js 22+ and tar with xz support (part of Windows 11
 // and Windows Server 2025).
 //
-//   node deploy/trial.mjs --version 0.3.0 --exe path\smartldar.exe [--out dist]
+//   node deploy/trial.mjs --version 0.4.0 --exe path\smartldar.exe [--out dist]
 //                         [--crt DIR]       folder with vcruntime140.dll, vcruntime140_1.dll and msvcp140.dll
 //                                           (default: the redistributable files of an installed Visual Studio)
 //                         [--downloads DIR] keep the downloads here and use them again

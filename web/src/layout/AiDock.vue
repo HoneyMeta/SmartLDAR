@@ -147,6 +147,8 @@ function newChat() {
 const suggestions = computed(() => {
   const p = route.path
   if (p.startsWith('/repairs')) return [t('哪些维修任务已经超期或 3 天内到期？'), t('延迟修复要满足什么条件？')]
+  if (p.startsWith('/leaks')) return [t('近 3 年哪些密封点反复泄漏？'), t('哪类密封点的泄漏率最高？')]
+  if (p.startsWith('/estimate')) return [t('没有检测值的密封点怎么算排放量？'), t('检测数据满足什么条件才能用相关方程法？')]
   if (p.startsWith('/selfcheck')) return [t('解读今年的合规自查结果，优先处理什么？'), t('什么情况下要按平均排放系数法核算？')]
   if (p.startsWith('/emission')) return [t('今年排放最大的是哪些密封点和装置？'), t('泄漏和未泄漏的排放量分别是怎么算的？')]
   if (p.startsWith('/plans') || p.startsWith('/tasks')) return [t('哪些检测任务逾期或进度落后？'), t('不同密封点的检测频次要求是什么？')]

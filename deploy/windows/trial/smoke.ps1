@@ -1,5 +1,5 @@
 # Smoke test of the trial package on Windows: first start, sign-in, second start, a hard kill, start again.
-#   pwsh deploy/windows/trial/smoke.ps1 -Zip dist\smartldar-0.3.0-windows-amd64-trial.zip [-Folder DIR]
+#   pwsh deploy/windows/trial/smoke.ps1 -Zip dist\smartldar-0.4.0-windows-amd64-trial.zip [-Folder DIR]
 param([Parameter(Mandatory = $true)][string]$Zip, [string]$Folder = '')
 $ErrorActionPreference = 'Stop'
 # A path with a space and Chinese characters, as on many of the computers this is for.

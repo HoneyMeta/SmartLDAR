@@ -51,6 +51,22 @@ func (ms *MethodSet) AverageRate(ind Industry, c Component, m Medium, wfTOC, wfC
 	return r.Other * wfTOC, key, note
 }
 
+// VOCRate is the VOCs emission rate (kg/h) of one seal point for an estimate without a ledger:
+// by the correlation equations when a detection value is given, otherwise by the average emission
+// factors. ComputePoint applies the same formulas to a point of the ledger.
+func (ms *MethodSet) VOCRate(ind Industry, c Component, m Medium, wfCH4 float64, sv *float64) (rate float64, row, note string) {
+	wfTOC := ms.wfTOC(1)
+	if sv != nil {
+		r, _, row, note := ms.CorrelationRate(ind, c, m, *sv)
+		return r * vocFraction(wfTOC, wfCH4), row, note
+	}
+	rate, row, note = ms.AverageRate(ind, c, m, 1, wfCH4)
+	if ind == Refining {
+		wfCH4 = ms.capMethane(wfCH4)
+	}
+	return rate * vocFraction(wfTOC, wfCH4), row, note
+}
+
 func (ms *MethodSet) wfTOC(v float64) float64 {
 	if ms.FixedWFTOC > 0 {
 		return ms.FixedWFTOC

@@ -51,7 +51,8 @@ Many LDAR programmes still run on spreadsheets and paper: the inventory does not
 * **Registering components without starting from scratch**: when you import a spreadsheet, AI proposes which column maps to which field and a person reviews it; upload a site photo and AI marks the components that must be registered, for a person to confirm one by one (preview).
 * **Survey records that stand up to audits**: the mobile app runs surveys offline and reads EXPEC 3100 (Wi-Fi) and THB8021 (Bluetooth) analysers directly; a survey cannot end before the minimum dwell time. Each record is signed on the device and cannot be edited; a wrong record can only be voided with a reason, and the original stays in the ledger.
 * **Repair deadlines tracked by the system**: a leak opens a repair order with the first-attempt and final repair deadlines of the applicable standard; re-tests and delayed repairs are recorded, and orders that are due soon or overdue are flagged.
-* **Accounting and reports on demand**: emissions are calculated per chapter 10 of the draft HJ 1230 amendment, with the method and the reason recorded for every component. Ledgers, the annual report, survey reports and repair orders come from Word templates, which you can replace with your own.
+* **See what keeps leaking**: leak analysis looks back over one to five years: leak rates by component type and process unit, components that leaked again after a repair, and how often each repair method failed to hold.
+* **Accounting and reports on demand**: emissions are calculated per chapter 10 of the draft HJ 1230 amendment, with the method and the reason recorded for every component. Ledgers, the annual report, survey reports and repair orders come from Word templates, which you can replace with your own. No inventory yet? Enter how many components of each type you have for a first estimate of a year's emissions and the range of the tax.
 
 ## What we do differently
 
@@ -93,7 +94,7 @@ One Go binary and a PostgreSQL database; the web app is built into the binary. R
 
 ## Screenshots
 
-The animations below were recorded from the open-source edition with fictional demo data. The demo data itself is in Chinese.
+The animations and screenshots below come from the open-source edition with fictional demo data. The demo data itself is in Chinese.
 
 | | |
 |---|---|
@@ -103,6 +104,8 @@ The animations below were recorded from the open-source edition with fictional d
 | **Command palette**: press Ctrl K and type a component code, a page or what you want to do | **Repairs**: first attempt, deadlines, re-tests and delayed repairs, all on record |
 | ![Emission accounting by year and quarter, by unit and by component](docs/images/emission-en.gif) | ![AI assistant: answers with data and sources](docs/images/ai-en.gif) |
 | **Emission accounting**: by year and quarter, by unit and component type, down to each component | **AI assistant**: ask a question and get an answer with the data and the regulation it relies on |
+| ![Leak analysis: leak rates by quarter and component type, points that keep leaking](docs/images/leaks-en.webp) | ![Emission estimate: enter component counts, get a year's emissions and the range of the tax](docs/images/estimate-en.webp) |
+| **Leak analysis**: leak rates by component type and unit, and what leaked again after a repair | **Emission estimate**: no inventory needed; enter the counts for a year's emissions and the range of the tax |
 
 **Mobile app** (Flutter, open source): offline surveys, direct instrument readings, repair follow-up.
 
@@ -182,9 +185,9 @@ Go 1.26, Node.js 22+, pnpm 10 and PostgreSQL 14+; Flutter for the mobile app. Se
 |---|---|
 | **Inventory and drawings** | • Plants, units, areas, groups and components, with site photos and component drawings; photos are versioned<br>• Spreadsheet import: AI maps columns to fields, a person reviews before the import<br>• Past survey records from a Table B.2 sheet: preview first, values and times as in the sheet, marked as imported, a batch can be withdrawn as a whole<br>• Inaccessible and exempt components carry their reason and evidence; whether an exemption holds is judged by the clauses of the standards the unit follows<br>• Auto-marking (preview): AI finds the components to register on a site photo, a person confirms each one<br>• Equipment categories; a new unit can start from a unit template (the open-source edition includes a crude distillation example) |
 | **Surveys** | • Plans and tasks at the frequencies the standards require, assigned to technicians<br>• Offline mobile surveys with EXPEC 3100 (Wi-Fi) and THB8021 (Bluetooth), plus a simulator for training<br>• Dwell time, net readings, dilution factor, flame-out warnings; visual inspection of inaccessible components<br>• Device signatures; records cannot be edited, only voided with a reason; phone clock drift is recorded |
-| **Repairs** | • A leak opens a repair order with first-attempt and repair deadlines from the applicable standard<br>• Repair attempts, re-tests, delay requests and approvals, overdue flags |
+| **Repairs** | • A leak opens a repair order with first-attempt and repair deadlines from the applicable standard<br>• Repair attempts, re-tests, delay requests and approvals, overdue flags<br>• Leak analysis over one to five years: leak rates by quarter, component type and unit, components that keep leaking, repairs in time, and whether each repair method holds |
 | **Quality control** | • Pre-survey zero and span checks, background readings<br>• Calibration gas expiry and instrument calibration reminders<br>• Compliance self-check: survey frequency, complete records, dwell time, survey intervals, reused photos, overdue repairs, each with its rule |
-| **Emissions and reports** | • Accounting per chapter 10 of the draft HJ 1230 amendment: correlation equations, or average emission factors with the reason when data is not valid<br>• Totals by year and quarter, by unit and component type; an estimate of the environmental tax to check against the filed figures<br>• Appendix B ledger (Excel) and Appendix D annual report (Word, PDF optional)<br>• Word template engine: three general templates, upload your own (macros, embedded objects and external links are rejected), certification seal |
+| **Emissions and reports** | • Accounting per chapter 10 of the draft HJ 1230 amendment: correlation equations, or average emission factors with the reason when data is not valid<br>• Totals by year and quarter, by unit and component type; an estimate of the environmental tax to check against the filed figures<br>• Emission estimate from component counts alone, without an inventory<br>• Appendix B ledger (Excel) and Appendix D annual report (Word, PDF optional)<br>• Word template engine: three general templates, upload your own (macros, embedded objects and external links are rejected), certification seal |
 | **AI** | • Side-panel assistant, digital employees (archivist, dispatcher, QC officer, accountant), regulation library<br>• AI changes are drafts that people approve one by one; MCP endpoint<br>• Any OpenAI-compatible API, cloud or self-hosted; monthly usage limit |
 | **Platform** | • Tenant isolation, roles, read-only portal for client plants<br>• Standard packs: layering, strictest value, signature checks<br>• Change sets: custom fields, entities, rules, reports, assistant skills; dry run, approve, publish, roll back<br>• Hash-chained audit log, backup and restore, Chinese and English, light and dark themes |
 
@@ -237,7 +240,7 @@ Most documents are in Chinese.
 
 - The HJ 1230 amendment that the emission accounting follows is still a draft for comments; the accounting will follow the final text once it is published.
 - Auto-marking is a preview. On 30 synthetic photos with 405 components it found 71.4% of the components with 72.8% precision, below the acceptance thresholds, and the reference annotations were made by a language model without human review. See the [evaluation report](docs/report-auto-marking.md). That is why every component it proposes must be confirmed by a person.
-- Emission accounting and the tax estimate are for checking data and finding problems, not a way to pay less tax.
+- Emission accounting, the emission estimate and the tax estimate are for checking data and finding problems; they are not a basis for filing, nor a way to pay less tax.
 
 ---
 

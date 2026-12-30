@@ -43,6 +43,8 @@ type demoSeeder struct {
 	st    *meta.Store
 	L     *ldar.Service
 	rng   *rand.Rand
+	again *rand.Rand      // leaks at points repaired before: a sequence of its own, so the rest of the data stays as it was
+	fixed map[string]bool // points with a repaired leak
 	admin *auth.Principal
 	users map[string]*auth.Principal
 	ent   string
@@ -78,7 +80,7 @@ func seedDemo(ctx context.Context, a *app.App) error {
 		fmt.Fprintln(demoOut, "demo data already present")
 		return nil
 	}
-	d := &demoSeeder{ctx: ctx, a: a, st: &meta.Store{DB: a.DB}, L: &ldar.Service{A: a}, rng: rand.New(rand.NewSource(20260101)),
+	d := &demoSeeder{ctx: ctx, a: a, st: &meta.Store{DB: a.DB}, L: &ldar.Service{A: a}, rng: rand.New(rand.NewSource(20260101)), again: rand.New(rand.NewSource(20260102)), fixed: map[string]bool{},
 		admin: admin, users: map[string]*auth.Principal{}, gases: map[string]string{}, photo: os.Getenv("SMARTLDAR_DEMO_PHOTOS"), stats: map[string]int{}}
 	steps := []struct {
 		name string
@@ -577,7 +579,7 @@ func (d *demoSeeder) detectPlan(planID string, day time.Time, last bool) error {
 		repair string
 		at     time.Time
 	}
-	var leaks []leak
+	var leaks, repeats []leak
 	for _, x := range pts {
 		if !x.accessible {
 			continue
@@ -603,6 +605,11 @@ func (d *demoSeeder) detectPlan(planID string, day time.Time, last bool) error {
 				reading = 52000 + d.rng.Float64()*20000
 			}
 		}
+		// Some of the points repaired in an earlier round leak again.
+		repeat := reading < 2500 && d.fixed[x.point] && d.again.Float64() < 0.12
+		if repeat {
+			reading = 2500 + d.again.Float64()*9000
+		}
 		reading = math.Round(reading*10) / 10
 		in := ldar.DetectionInput{ID: uuid.Must(uuid.NewV7()).String(), PointID: x.point, TaskID: x.task, Kind: "periodic", Method: "instrument",
 			StartedAt: t, EndedAt: t.Add(dwell), InstrumentID: d.inst, Reading: &reading, Background: &b, Dilution: 1, SourceLevel: "manual",
@@ -614,7 +621,11 @@ func (d *demoSeeder) detectPlan(planID string, day time.Time, last bool) error {
 		d.stats["detections"]++
 		if res[0].IsLeak && res[0].RepairID != "" {
 			d.stats["leaks"]++
-			leaks = append(leaks, leak{res[0].RepairID, t.Add(dwell)})
+			if repeat {
+				repeats = append(repeats, leak{res[0].RepairID, t.Add(dwell)})
+			} else {
+				leaks = append(leaks, leak{res[0].RepairID, t.Add(dwell)})
+			}
 		}
 		t = t.Add(dwell + time.Duration(15+d.rng.Intn(40))*time.Second)
 	}
@@ -623,6 +634,13 @@ func (d *demoSeeder) detectPlan(planID string, day time.Time, last bool) error {
 	}
 	for i, l := range leaks {
 		if err := d.repair(l.repair, l.at, i, last && i == len(leaks)-1); err != nil {
+			return err
+		}
+	}
+	d.rng, d.again = d.again, d.rng
+	defer func() { d.rng, d.again = d.again, d.rng }()
+	for _, l := range repeats {
+		if err := d.repair(l.repair, l.at, -1, false); err != nil {
 			return err
 		}
 	}
@@ -652,12 +670,16 @@ func (d *demoSeeder) repair(id string, found time.Time, i int, leaveOpen bool) e
 		d.stats["repairs delayed"]++
 		return nil
 	}
-	fix := d.workHours(first.Add(time.Duration(24+d.rng.Intn(72)) * time.Hour))
-	if err := d.L.AddRepairAction(d.ctx, rp, id, ldar.RepairAction{At: fix, Method: "更换填料", Substantive: true, DoneBy: "维修员一（演示）", Note: demoNote}); err != nil {
+	var point, comp string
+	if err := d.a.DB.QueryRow(d.ctx, `SELECT p.id::text, p.component FROM repair r JOIN point p ON p.id = r.point_id WHERE r.id = $1`, id).Scan(&point, &comp); err != nil {
 		return err
 	}
-	var point string
-	if err := d.a.DB.QueryRow(d.ctx, `SELECT point_id::text FROM repair WHERE id = $1`, id).Scan(&point); err != nil {
+	method := map[string]string{"pump": "更换机械密封", "flange": "更换垫片", "connector": "重新缠绕密封带并紧固", "open_ended": "加装丝堵", "relief": "研磨密封面"}[comp]
+	if method == "" {
+		method = "更换填料"
+	}
+	fix := d.workHours(first.Add(time.Duration(24+d.rng.Intn(72)) * time.Hour))
+	if err := d.L.AddRepairAction(d.ctx, rp, id, ldar.RepairAction{At: fix, Method: method, Substantive: true, DoneBy: "维修员一（演示）", Note: demoNote}); err != nil {
 		return err
 	}
 	at := fix.Add(2 * time.Hour)
@@ -673,6 +695,7 @@ func (d *demoSeeder) repair(id string, found time.Time, i int, leaveOpen bool) e
 	if res[0].Status != "created" {
 		return fmt.Errorf("retest: %s %s", res[0].Status, res[0].Error)
 	}
+	d.fixed[point] = true
 	d.stats["repairs closed"]++
 	return nil
 }

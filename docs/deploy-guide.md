@@ -1,6 +1,6 @@
 # 蜂元智能LDAR（SmartLDAR）部署说明
 
-适用于 0.3.0。可执行文件、Android 安装包和 Windows 体验包在 [Releases](https://github.com/HoneyMeta/SmartLDAR/releases) 下载，也可以从源码构建。
+适用于 0.4.0。可执行文件、Android 安装包和 Windows 体验包在 [Releases](https://github.com/HoneyMeta/SmartLDAR/releases) 下载，也可以从源码构建。
 
 文中的命令、端口、环境变量和默认值都按仓库代码核对过。没有把握的地方列在第 11 节“待确认”。
 

@@ -61,7 +61,8 @@ export function navGroups(): NavGroup[] {
     },
     {
       key: 'repair', title: t('维修'), desc: t('泄漏修复、复测和延迟修复'), icon: markRaw(Tools),
-      items: clean([can('detect.read') && { path: '/repairs', title: t('维修任务'), desc: t('发现泄漏即生成维修任务，按修复时限跟踪到复测合格') }]),
+      items: clean([can('detect.read') && { path: '/repairs', title: t('维修任务'), desc: t('发现泄漏即生成维修任务，按修复时限跟踪到复测合格') },
+        can('detect.read') && { path: '/leaks', title: t('泄漏分析'), desc: t('各类密封点的泄漏率、反复泄漏的点、修复是否按期') }]),
     },
     {
       key: 'qc', title: t('质控'), desc: t('仪器检查、标气、本底和气象记录'), icon: markRaw(Checked),
@@ -71,6 +72,7 @@ export function navGroups(): NavGroup[] {
     {
       key: 'account', title: t('核算与报告'), desc: t('合规自查、排放核算、报告与导出'), icon: markRaw(DataAnalysis),
       items: clean([can('detect.read') && { path: '/selfcheck', title: t('合规自查'), desc: t('按明示规则检查检测数据是否完整、可信') }, can('emission.run') && { path: '/emission', title: t('排放核算'), desc: t('用相关方程法和平均排放系数法核算年度排放量') },
+        can('emission.run') && { path: '/estimate', title: t('排放量试算'), desc: t('没有台账也能算：填各类密封点的数量，估出一年的排放量和环保税范围') },
         ent('emission_run', t('核算记录')), can('ledger.read') && { path: '/reports', title: t('报告与导出'), desc: t('检测报告、年度 LDAR 报告、台账和记录导出') }]),
     },
     {

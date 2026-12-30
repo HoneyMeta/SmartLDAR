@@ -125,6 +125,9 @@ func seedPerf(args []string) error {
 					CASE WHEN d.started_at > now() - interval '20 days' THEN 'open' ELSE 'repaired' END,
 					CASE WHEN d.started_at > now() - interval '20 days' THEN NULL ELSE d.started_at + (1 + floor(random() * 12)) * interval '1 day' END
 				FROM detection d JOIN enterprise e ON e.id = d.enterprise_id WHERE e.org_id = $1 AND d.is_leak`, []any{orgID}},
+			{"repair actions", `INSERT INTO repair_action(id, repair_id, method, substantive, at, created_by)
+				SELECT gen_random_uuid(), r.id, (ARRAY['更换填料','紧固螺栓','更换垫片','研磨密封面'])[1 + floor(random() * 4)], true, r.repaired_at, $2::uuid
+				FROM repair r JOIN enterprise e ON e.id = r.enterprise_id WHERE e.org_id = $1 AND r.status = 'repaired'`, []any{orgID, userID}},
 			{"retests", `INSERT INTO detection(id, enterprise_id, point_id, repair_id, kind, started_at, ended_at, detector_id, detector_name, instrument_id,
 					instrument_model, instrument_serial, reading, background, sv, leak_threshold, is_leak, params_version, rule_ref, source_level, content_hash, created_by, counts_for_emission)
 				SELECT gen_random_uuid(), r.enterprise_id, r.point_id, r.id, 'retest', r.repaired_at + interval '2 hours', r.repaired_at + interval '2 hours 20 seconds',
@@ -230,6 +233,8 @@ func perfProbe(args []string) error {
 		{"任务密封点", "/api/tasks/" + task + "/points"},
 		{"维修任务列表", "/api/e/repair?page=1&size=20&f.enterprise_id=" + ent},
 		{"维修详情", "/api/repairs/" + repair},
+		{"泄漏分析 近 1 年", "/api/analysis/leaks?years=1&enterprise_id=" + ent},
+		{"泄漏分析 近 5 年", "/api/analysis/leaks?years=5&enterprise_id=" + ent},
 		{"合规自查", fmt.Sprintf("/api/selfcheck?enterprise_id=%s&year=%d", ent, year-1)},
 		{"年度报告预览", fmt.Sprintf("/api/reports/annual?enterprise_id=%s&year=%d", ent, year-1)},
 		{"命令栏搜索", "/api/search?q=" + q("201003-02-01")},

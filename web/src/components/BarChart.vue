@@ -27,8 +27,8 @@ echarts.use([BarChart, GridComponent, TooltipComponent, CanvasRenderer])
 
 // One series per chart: no legend; the title names it. Colour is the first categorical slot.
 const props = withDefaults(
-  defineProps<{ title: string; subtitle?: string; x: string[]; y: number[]; xLabel?: string; yLabel?: string; horizontal?: boolean; height?: number; unit?: string }>(),
-  { subtitle: '', xLabel: '', yLabel: t('数量'), horizontal: false, height: 240, unit: '' },
+  defineProps<{ title: string; subtitle?: string; x: string[]; y: number[]; xLabel?: string; yLabel?: string; horizontal?: boolean; height?: number; unit?: string; whole?: boolean }>(),
+  { subtitle: '', xLabel: '', yLabel: t('数量'), horizontal: false, height: 240, unit: '', whole: true },
 )
 const el = ref<HTMLDivElement>()
 const asTable = ref(false)
@@ -43,7 +43,7 @@ function option(): echarts.EChartsCoreOption {
   const c = isDark.value ? dark : light
   const { ink, ink2, grid } = c
   const cat = { type: 'category', data: props.x, axisTick: { show: false }, axisLine: { lineStyle: { color: c.axis } }, axisLabel: { color: ink2, fontSize: 11 } }
-  const val = { type: 'value', minInterval: 1, splitLine: { lineStyle: { color: grid } }, axisLabel: { color: ink2, fontSize: 11 } }
+  const val = { type: 'value', minInterval: props.whole ? 1 : 0, splitLine: { lineStyle: { color: grid } }, axisLabel: { color: ink2, fontSize: 11 } }
   return {
     animation: false,
     grid: { left: props.horizontal ? 8 : 4, right: 16, top: 12, bottom: 4, containLabel: true },
